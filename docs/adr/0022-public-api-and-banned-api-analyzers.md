@@ -21,6 +21,6 @@ Both are pinned to 4.14, the Roslyn version the rest of the build uses, so they 
 - Calling a banned API in `src/` fails the strict build (RS0030).
 - RS0026 and RS0027 (overloads with optional parameters) are switched off until the public API review in WP-8.4, because the current overloads follow the API sketches in design section 13.
 
-## Not decided here
+## Snapshot tests: no Verify
 
-Design section 15 names Verify for snapshot tests. Verify now requires a sponsorship or licence declaration in every consuming build, which is a licensing decision for the project owner. Until that is made, `Mender.Hl7.Testing` provides framework-neutral golden-file helpers (`Hl7Snapshot`, `Hl7Assert.MatchesGoldenFile`) instead.
+Design section 15 named Verify for snapshot tests. Verify now requires a sponsorship or licence declaration in every consuming build, so on 2026-12-12 the owner chose not to use it. `Mender.Hl7.Testing` provides framework-neutral golden-file helpers instead: `Hl7Snapshot` turns a message into stable text (one segment per line, MSH-7 and MSH-10 scrubbed by default) and `Hl7Assert.MatchesGoldenFile` compares it with a checked-in file, writing `<file>.received` on a mismatch. Setting `MENDER_ACCEPT_GOLDEN=1` rewrites the golden files after a reviewed change.

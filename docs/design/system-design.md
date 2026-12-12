@@ -691,7 +691,7 @@ Every layer is tested against synthetic data only, with reference implementation
 | Suite | Approach |
 | --- | --- |
 | Unit | xUnit v3; at least 90% line coverage on core parsers |
-| Golden files | Synthetic corpus per version and event; expected model JSON and re-serialised ER7 as Verify snapshots |
+| Golden files | Synthetic corpus per version and event; expected model JSON and re-serialised ER7 as golden files (`Hl7Assert.MatchesGoldenFile`, ADR-022) |
 | Round-trip | ER7 byte-identical; ER7 and v2.xml semantically equal |
 | Property-based | CsCheck or FsCheck over random delimiters, escapes, repetitions and character sets; `parse(serialize(x)) == x`; no crashes |
 | Edit properties | Random edit sequences with values containing delimiters, escapes and non-ASCII text; NF-EDIT-01 holds |
@@ -821,7 +821,7 @@ Critical path: 0.1 → 0.2 → 1.1 → 1.2 → 1.3 → 1.4 → 1.8 → 1.9 → 4
 | --- | --- | --- | --- |
 | 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | CI green on 3 OSes; AOT publish succeeds |
 | 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Unit tests; success path allocation-free |
-| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | Self-tests |
+| 0.3 ∥ | Testing kit: golden-file helpers, synthetic v2 builder | 0.1 | Self-tests |
 | 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | Analyzer tests |
 | 1.1 | `EncodingCharacters` and all escapes | 0.2 | Per-escape tests; `unescape(escape(s)) == s` |
 | 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | NF-PERF-01 baseline; fuzz harness builds |

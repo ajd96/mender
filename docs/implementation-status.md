@@ -7,7 +7,7 @@ This file is the live record of what is built. The plan, with every work package
 - **Last updated:** 2026-12-12
 - **Milestone in progress:** M1 (v2, basic editing and MLLP)
 - **First green build:** 2026-12-12. `./build.sh` passes: strict build, 350 tests and the Native AOT smoke test.
-- **M1 acceptance check:** 2026-12-12 (PR #3). 14 of 18 M1 packages are **Done**. Still open: WP-0.3 (Verify decision), WP-1.7 and WP-3.1 (first clean nightly fuzz run), WP-3.2 (p99 latency on 8 cores).
+- **M1 acceptance check:** 2026-12-12 (PR #3). 15 of 18 M1 packages are **Done**. Still open: WP-1.7 and WP-3.1 (first clean nightly fuzz run), WP-3.2 (p99 latency on 8 cores).
 - **External blocker:** none for M1 or the M2 core. The optional typed-models track needs the HL7 v2 database for WP-2.2 ([ADR-021](adr/0021-typed-models-optional.md)).
 
 ## Status values
@@ -39,7 +39,7 @@ Use only these values in the Status column.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | First green build on .NET SDK 10.0.1xx. PublicApiAnalyzers and BannedApiAnalyzers added (ADR-022); package versions checked and updated; `dotnet test` uses Microsoft.Testing.Platform (`global.json`). RS0026/RS0027 off until the WP-8.4 API review. |
 | 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. Pooled buffers live in `Mender.Hl7.V2` internals (`SharedText`, `ArrayPool`), not as a public Abstractions type. Success path proven allocation-free by test. |
-| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | Tests pass | #3 | 2026-12-12 | Claude (M1 acceptance thread) | `SyntheticMessages`, `Hl7Assert`, `Hl7Snapshot`, `Hl7Assert.MatchesGoldenFile`; self-tests in `tests/Mender.Hl7.Testing.Tests`. Verify not added: it now requires a sponsorship or licence declaration in every consuming build (owner decision, see ADR-022). |
+| 0.3 ∥ | Testing kit: golden-file helpers, synthetic v2 builder | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | `SyntheticMessages`, `Hl7Assert`, `Hl7Snapshot`, `Hl7Assert.MatchesGoldenFile`; self-tests in `tests/Mender.Hl7.Testing.Tests`. Verify dropped by owner decision on 2026-12-12 (licence declaration needed in every consuming build); built-in golden-file helpers instead (ADR-022). |
 | 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list in `eng/BannedSymbols.txt`, enforced on every `src` project. |
 | 1.1 | `EncodingCharacters` and all escapes | 0.2 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) |  |
 | 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | NF-PERF-01 baseline in `docs/benchmarks.md`: 2.26 µs and 7.3 KB, so not yet at target (WP-8.1). |
@@ -118,7 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
-| 2026-12-12 | M1 | Acceptance check: public API and banned-API analyzers (ADR-022), package updates, Testing kit self-tests and golden-file helpers, golden ACKs, large-file, stale-handle, serializer, mutual TLS, chaos, timeout and telemetry tests, nightly fuzz and benchmark workflow, benchmark baselines. 14 packages Done. | #3 |
+| 2026-12-12 | M1 | Acceptance check: public API and banned-API analyzers (ADR-022), package updates, Testing kit self-tests and golden-file helpers, golden ACKs, large-file, stale-handle, serializer, mutual TLS, chaos, timeout and telemetry tests, nightly fuzz and benchmark workflow, benchmark baselines. 15 packages Done (Verify dropped for built-in golden-file helpers). | #3 |
 | 2026-12-12 | 0.1, 1.9, M1 | First green build: fixed restore errors (NU1510, NU1701, NU1902/3), `ChangeEncodingCharacters` keeps value text, async disposal in a hosting test. M1 moved to Tests pass. | |
 | 2026-12-11 | 0.1 | Added `ArchitectureTests` enforcing ADR-021 (core never depends on optional typed-model packages). Written, not yet run. | |
 | 2026-12-11 | 2.x, 4.x | Typed models, spec metadata, validation and v2.xml moved to an optional M2 track (ADR-021); M2 split into core and optional; WP-4.9 added. | |
