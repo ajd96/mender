@@ -50,3 +50,5 @@ secrets.json
 
 # The purchased HL7 v2 database export must never be committed (see docs/design/system-design.md, section 12).
 spec-sources/private/
+*.received
+BenchmarkDotNet.Artifacts/

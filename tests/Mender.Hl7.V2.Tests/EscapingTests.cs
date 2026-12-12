@@ -114,4 +114,44 @@ public class EscapingTests
         Assert.False(Hl7Escaping.ContainsStructuralDelimiters(@"a\E\b", D));
         Assert.True(Hl7Escaping.ContainsStructuralDelimiters("a^b", D));
     }
+
+    [Theory]
+    [InlineData(@"<\F\>", "<|>")]
+    [InlineData(@"<\S\>", "<^>")]
+    [InlineData(@"<\T\>", "<&>")]
+    [InlineData(@"<\R\>", "<~>")]
+    [InlineData(@"<\E\>", @"<\>")]
+    [InlineData(@"<\X41\>", "<A>")]
+    [InlineData(@"<\X4142\>", "<AB>")]
+    [InlineData(@"<\H\>", "<>")]
+    [InlineData(@"<\N\>", "<>")]
+    [InlineData(@"<\.br\>", "<\n>")]
+    [InlineData(@"<\.sp\>", "<\n>")]
+    [InlineData(@"<\.sp 3\>", "<\n\n\n>")]
+    [InlineData(@"<\.sp +2\>", "<\n\n>")]
+    [InlineData(@"<\.sk 2\>", "<  >")]
+    [InlineData(@"<\.sk\>", "<>")]
+    [InlineData(@"<\.in 4\>", "<>")]
+    [InlineData(@"<\.ti -2\>", "<>")]
+    [InlineData(@"<\.fi\>", "<>")]
+    [InlineData(@"<\.nf\>", "<>")]
+    [InlineData(@"<\.ce\>", "<>")]
+    [InlineData(@"<\C2842\>", "<>")]
+    [InlineData(@"<\M2442\>", "<>")]
+    [InlineData(@"<\Zlocal\>", @"<\Zlocal\>")]
+    [InlineData(@"<\XZZ\>", @"<\XZZ\>")]
+    public void Each_escape_sequence_unescapes_as_specified(string raw, string expected)
+    {
+        Assert.Equal(expected, Hl7Escaping.Unescape(raw, D));
+    }
+
+    [Fact]
+    public void Each_delimiter_escapes_to_its_own_sequence()
+    {
+        Assert.Equal(@"\F\", Hl7Escaping.Escape("|", D));
+        Assert.Equal(@"\S\", Hl7Escaping.Escape("^", D));
+        Assert.Equal(@"\T\", Hl7Escaping.Escape("&", D));
+        Assert.Equal(@"\R\", Hl7Escaping.Escape("~", D));
+        Assert.Equal(@"\E\", Hl7Escaping.Escape(@"\", D));
+    }
 }

@@ -1,0 +1,122 @@
+#nullable enable
+const Mender.Hl7.Transport.Mllp.MllpDiagnosticCodes.AckMismatch = "MLLP-0004" -> string!
+const Mender.Hl7.Transport.Mllp.MllpDiagnosticCodes.AckUnparseable = "MLLP-0005" -> string!
+const Mender.Hl7.Transport.Mllp.MllpDiagnosticCodes.CircuitOpen = "MLLP-0003" -> string!
+const Mender.Hl7.Transport.Mllp.MllpDiagnosticCodes.DeliveryUnknown = "MLLP-0002" -> string!
+const Mender.Hl7.Transport.Mllp.MllpDiagnosticCodes.SendFailed = "MLLP-0001" -> string!
+const Mender.Hl7.Transport.Mllp.MllpFraming.CarriageReturn = 13 -> byte
+const Mender.Hl7.Transport.Mllp.MllpFraming.CommitAck = 6 -> byte
+const Mender.Hl7.Transport.Mllp.MllpFraming.CommitNak = 21 -> byte
+const Mender.Hl7.Transport.Mllp.MllpFraming.EndBlock = 28 -> byte
+const Mender.Hl7.Transport.Mllp.MllpFraming.StartBlock = 11 -> byte
+Mender.Hl7.Transport.Mllp.IMllpClient
+Mender.Hl7.Transport.Mllp.IMllpClient.SendAndReceiveAckAsync(Mender.Hl7.V2.IReadOnlyHl7Message! message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>
+Mender.Hl7.Transport.Mllp.MllpClient
+Mender.Hl7.Transport.Mllp.MllpClient.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Mender.Hl7.Transport.Mllp.MllpClient.MllpClient(Mender.Hl7.Transport.Mllp.MllpClientOptions! options, Mender.Hl7.V2.IHl7V2Parser? parser = null, Microsoft.Extensions.Logging.ILogger<Mender.Hl7.Transport.Mllp.MllpClient!>? logger = null, System.TimeProvider? timeProvider = null) -> void
+Mender.Hl7.Transport.Mllp.MllpClient.SendAndReceiveAckAsync(Mender.Hl7.V2.IReadOnlyHl7Message! message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>
+Mender.Hl7.Transport.Mllp.MllpClientOptions
+Mender.Hl7.Transport.Mllp.MllpClientOptions.AckTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpClientOptions.AckTimeout.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.AllowInsecureTransport.get -> bool
+Mender.Hl7.Transport.Mllp.MllpClientOptions.AllowInsecureTransport.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.CheckCertificateRevocation.get -> bool
+Mender.Hl7.Transport.Mllp.MllpClientOptions.CheckCertificateRevocation.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.CircuitBreakerDuration.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpClientOptions.CircuitBreakerDuration.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.CircuitBreakerThreshold.get -> int
+Mender.Hl7.Transport.Mllp.MllpClientOptions.CircuitBreakerThreshold.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ClientCertificates.get -> System.Security.Cryptography.X509Certificates.X509CertificateCollection?
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ClientCertificates.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ConnectTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ConnectTimeout.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.DefaultEncoding.get -> System.Text.Encoding!
+Mender.Hl7.Transport.Mllp.MllpClientOptions.DefaultEncoding.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Host.get -> string!
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Host.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.MaxConnections.get -> int
+Mender.Hl7.Transport.Mllp.MllpClientOptions.MaxConnections.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.MaxFrameBytes.get -> int
+Mender.Hl7.Transport.Mllp.MllpClientOptions.MaxFrameBytes.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.MaxRetries.get -> int
+Mender.Hl7.Transport.Mllp.MllpClientOptions.MaxRetries.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.MllpClientOptions() -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Name.get -> string!
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Name.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ParseOptions.get -> Mender.Hl7.V2.Hl7ParseOptions!
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ParseOptions.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Port.get -> int
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Port.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.RetryAfterSend.get -> bool
+Mender.Hl7.Transport.Mllp.MllpClientOptions.RetryAfterSend.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.RetryBaseDelay.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpClientOptions.RetryBaseDelay.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ServerCertificateValidator.get -> System.Net.Security.RemoteCertificateValidationCallback?
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ServerCertificateValidator.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.TargetHost.get -> string?
+Mender.Hl7.Transport.Mllp.MllpClientOptions.TargetHost.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Tls.get -> Mender.Hl7.Transport.Mllp.TlsMode
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Tls.set -> void
+Mender.Hl7.Transport.Mllp.MllpClientOptions.Validate() -> System.Collections.Generic.IReadOnlyList<string!>!
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ValidateAckControlId.get -> bool
+Mender.Hl7.Transport.Mllp.MllpClientOptions.ValidateAckControlId.set -> void
+Mender.Hl7.Transport.Mllp.MllpDiagnosticCodes
+Mender.Hl7.Transport.Mllp.MllpFrameStatus
+Mender.Hl7.Transport.Mllp.MllpFrameStatus.Frame = 1 -> Mender.Hl7.Transport.Mllp.MllpFrameStatus
+Mender.Hl7.Transport.Mllp.MllpFrameStatus.FrameTooLarge = 2 -> Mender.Hl7.Transport.Mllp.MllpFrameStatus
+Mender.Hl7.Transport.Mllp.MllpFrameStatus.Incomplete = 0 -> Mender.Hl7.Transport.Mllp.MllpFrameStatus
+Mender.Hl7.Transport.Mllp.MllpFraming
+Mender.Hl7.Transport.Mllp.MllpServer
+Mender.Hl7.Transport.Mllp.MllpServer.ActiveConnections.get -> int
+Mender.Hl7.Transport.Mllp.MllpServer.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Mender.Hl7.Transport.Mllp.MllpServer.IsRunning.get -> bool
+Mender.Hl7.Transport.Mllp.MllpServer.LocalEndPoint.get -> System.Net.IPEndPoint?
+Mender.Hl7.Transport.Mllp.MllpServer.MllpServer(Mender.Hl7.Transport.Mllp.MllpServerOptions! options, Mender.Hl7.V2.IHl7MessageHandler! handler, Mender.Hl7.V2.IHl7V2Parser? parser = null, Mender.Hl7.V2.Ack.IAckFactory? ackFactory = null, Microsoft.Extensions.Logging.ILogger<Mender.Hl7.Transport.Mllp.MllpServer!>? logger = null, System.TimeProvider? timeProvider = null) -> void
+Mender.Hl7.Transport.Mllp.MllpServer.Name.get -> string!
+Mender.Hl7.Transport.Mllp.MllpServer.StartAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Mender.Hl7.Transport.Mllp.MllpServer.StopAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Mender.Hl7.Transport.Mllp.MllpServerOptions
+Mender.Hl7.Transport.Mllp.MllpServerOptions.AllowedRemoteAddresses.get -> System.Collections.Generic.IList<string!>!
+Mender.Hl7.Transport.Mllp.MllpServerOptions.AllowedRemoteAddresses.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.AllowInsecureTransport.get -> bool
+Mender.Hl7.Transport.Mllp.MllpServerOptions.AllowInsecureTransport.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Backlog.get -> int
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Backlog.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.BindAddress.get -> string!
+Mender.Hl7.Transport.Mllp.MllpServerOptions.BindAddress.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.CheckCertificateRevocation.get -> bool
+Mender.Hl7.Transport.Mllp.MllpServerOptions.CheckCertificateRevocation.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.ClientCertificateValidator.get -> System.Net.Security.RemoteCertificateValidationCallback?
+Mender.Hl7.Transport.Mllp.MllpServerOptions.ClientCertificateValidator.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.DefaultEncoding.get -> System.Text.Encoding!
+Mender.Hl7.Transport.Mllp.MllpServerOptions.DefaultEncoding.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.FrameTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpServerOptions.FrameTimeout.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.HandshakeTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpServerOptions.HandshakeTimeout.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.IdleTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpServerOptions.IdleTimeout.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.MaxConnections.get -> int
+Mender.Hl7.Transport.Mllp.MllpServerOptions.MaxConnections.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.MaxFrameBytes.get -> int
+Mender.Hl7.Transport.Mllp.MllpServerOptions.MaxFrameBytes.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.MllpServerOptions() -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Name.get -> string!
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Name.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.ParseOptions.get -> Mender.Hl7.V2.Hl7ParseOptions!
+Mender.Hl7.Transport.Mllp.MllpServerOptions.ParseOptions.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Port.get -> int
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Port.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.RequireClientCertificate.get -> bool
+Mender.Hl7.Transport.Mllp.MllpServerOptions.RequireClientCertificate.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.ServerCertificate.get -> System.Security.Cryptography.X509Certificates.X509Certificate2?
+Mender.Hl7.Transport.Mllp.MllpServerOptions.ServerCertificate.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Tls.get -> Mender.Hl7.Transport.Mllp.TlsMode
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Tls.set -> void
+Mender.Hl7.Transport.Mllp.MllpServerOptions.Validate() -> System.Collections.Generic.IReadOnlyList<string!>!
+Mender.Hl7.Transport.Mllp.TlsMode
+Mender.Hl7.Transport.Mllp.TlsMode.None = 0 -> Mender.Hl7.Transport.Mllp.TlsMode
+Mender.Hl7.Transport.Mllp.TlsMode.Required = 1 -> Mender.Hl7.Transport.Mllp.TlsMode
+static Mender.Hl7.Transport.Mllp.MllpFraming.Frame(System.ReadOnlySpan<byte> payload) -> byte[]!
+static Mender.Hl7.Transport.Mllp.MllpFraming.TryReadFrame(ref System.Buffers.ReadOnlySequence<byte> buffer, int maxFrameBytes, out System.Buffers.ReadOnlySequence<byte> payload, out long discardedBytes) -> Mender.Hl7.Transport.Mllp.MllpFrameStatus
+static Mender.Hl7.Transport.Mllp.MllpFraming.WriteFrame(System.Buffers.IBufferWriter<byte>! writer, System.ReadOnlySpan<byte> payload) -> void

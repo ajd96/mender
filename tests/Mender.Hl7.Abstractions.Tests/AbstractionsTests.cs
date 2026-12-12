@@ -16,6 +16,37 @@ public class ResultTests
     }
 
     [Fact]
+    public void Success_path_does_not_allocate()
+    {
+        var warnings = new[] { Hl7Diagnostic.Warning("T-1", "warn") };
+        var value = new object();
+
+        // Warm up so JIT and tiering allocations are not counted.
+        Exercise(value, warnings);
+        Exercise(value, null);
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < 100; i++)
+        {
+            Exercise(value, warnings);
+            Exercise(value, null);
+        }
+
+        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+
+        static void Exercise(object value, Hl7Diagnostic[]? diagnostics)
+        {
+            var result = Result<object>.Success(value, diagnostics);
+            if (!result.IsSuccess || result.HasErrors || !result.TryGetValue(out var v) || !ReferenceEquals(v, value) || result.Value is null)
+            {
+                throw new InvalidOperationException("Unexpected result.");
+            }
+
+            _ = result.Diagnostics.Count;
+        }
+    }
+
+    [Fact]
     public void Failure_throws_on_Value_and_reports_errors()
     {
         var result = Result<string>.Failure(Hl7Diagnostic.Error("T-2", "bad"));

@@ -1,0 +1,16 @@
+#nullable enable
+Mender.Hl7.Hosting.Hl7ListenerHealthCheck
+Mender.Hl7.Hosting.Hl7ListenerHealthCheck.CheckHealthAsync(Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Microsoft.Extensions.Diagnostics.HealthChecks.HealthCheckResult>!
+Mender.Hl7.Hosting.Hl7ListenerHealthCheck.Hl7ListenerHealthCheck(Mender.Hl7.Hosting.Hl7ListenerRegistry! registry) -> void
+Mender.Hl7.Hosting.Hl7ListenerRegistry
+Mender.Hl7.Hosting.Hl7ListenerRegistry.Hl7ListenerRegistry() -> void
+Mender.Hl7.Hosting.Hl7ListenerRegistry.Servers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, Mender.Hl7.Transport.Mllp.MllpServer!>!
+Mender.Hl7.Hosting.Hl7MllpServerBuilder
+Mender.Hl7.Hosting.Hl7MllpServerBuilder.AddHandler(System.Func<System.IServiceProvider!, Mender.Hl7.V2.IHl7MessageHandler!>! factory) -> Mender.Hl7.Hosting.Hl7MllpServerBuilder!
+Mender.Hl7.Hosting.Hl7MllpServerBuilder.AddHandler<THandler>() -> Mender.Hl7.Hosting.Hl7MllpServerBuilder!
+Mender.Hl7.Hosting.Hl7MllpServerBuilder.Name.get -> string!
+Mender.Hl7.Hosting.Hl7MllpServerBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions
+static Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions.AddHl7MllpClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Mender.Hl7.Transport.Mllp.MllpClientOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions.AddHl7MllpServer(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Mender.Hl7.Transport.Mllp.MllpServerOptions!>! configure) -> Mender.Hl7.Hosting.Hl7MllpServerBuilder!
+static Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions.AddHl7V2(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Mender.Hl7.V2.Hl7ParseOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

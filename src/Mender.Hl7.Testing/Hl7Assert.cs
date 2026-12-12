@@ -81,6 +81,71 @@ public static class Hl7Assert
         }
     }
 
+    /// <summary>Name of the environment variable that, when set to <c>1</c>, makes <see cref="MatchesGoldenFile(IReadOnlyHl7Message, string, Hl7SnapshotOptions?)"/> write the golden file instead of comparing.</summary>
+    public const string AcceptGoldenFilesVariable = "MENDER_ACCEPT_GOLDEN";
+
+    /// <summary>
+    /// Asserts that the snapshot text of <paramref name="actual"/> (see <see cref="Hl7Snapshot"/>) equals the golden file at
+    /// <paramref name="goldenPath"/>. On a mismatch, or when the golden file is missing, the actual text is written next to it
+    /// as <c>&lt;goldenPath&gt;.received</c> so it can be reviewed and copied over. Set the
+    /// <see cref="AcceptGoldenFilesVariable"/> environment variable to <c>1</c> to write the golden file instead.
+    /// </summary>
+    public static void MatchesGoldenFile(IReadOnlyHl7Message actual, string goldenPath, Hl7SnapshotOptions? options = null)
+    {
+        ArgumentNullException.ThrowIfNull(actual);
+        MatchesGoldenFile(Hl7Snapshot.ToText(actual, options), goldenPath);
+    }
+
+    /// <summary>Asserts that <paramref name="snapshotText"/> equals the golden file at <paramref name="goldenPath"/>; see the overload for messages.</summary>
+    public static void MatchesGoldenFile(string snapshotText, string goldenPath)
+    {
+        ArgumentNullException.ThrowIfNull(snapshotText);
+        ArgumentException.ThrowIfNullOrEmpty(goldenPath);
+        var receivedPath = goldenPath + ".received";
+        if (Environment.GetEnvironmentVariable(AcceptGoldenFilesVariable) == "1")
+        {
+            File.WriteAllText(goldenPath, snapshotText);
+            File.Delete(receivedPath);
+            return;
+        }
+
+        if (!File.Exists(goldenPath))
+        {
+            File.WriteAllText(receivedPath, snapshotText);
+            throw new Hl7AssertException($"Golden file '{Path.GetFileName(goldenPath)}' does not exist. The actual text was written to '{Path.GetFileName(receivedPath)}'.");
+        }
+
+        // Golden files are compared with \n line endings, whatever git did to them on checkout.
+        var expected = File.ReadAllText(goldenPath).Replace("\r\n", "\n", StringComparison.Ordinal);
+        if (!string.Equals(expected, snapshotText, StringComparison.Ordinal))
+        {
+            File.WriteAllText(receivedPath, snapshotText);
+            throw new Hl7AssertException($"The message differs from golden file '{Path.GetFileName(goldenPath)}' at line {FirstDifferentLine(expected, snapshotText)}. The actual text was written to '{Path.GetFileName(receivedPath)}'.");
+        }
+
+        File.Delete(receivedPath);
+    }
+
+    private static int FirstDifferentLine(string a, string b)
+    {
+        var line = 1;
+        var n = Math.Min(a.Length, b.Length);
+        for (var i = 0; i < n; i++)
+        {
+            if (a[i] != b[i])
+            {
+                return line;
+            }
+
+            if (a[i] == '\n')
+            {
+                line++;
+            }
+        }
+
+        return line;
+    }
+
     private static string Id(string segment) => segment.Length >= 3 ? segment[..3] : segment;
 
     private static int FirstDifference(string a, string b)

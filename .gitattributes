@@ -18,3 +18,5 @@
 *.hl7     -text binary
 *.er7     -text binary
 *.mllp    -text binary
+# Golden files are compared with LF line endings.
+tests/**/golden/*.txt text eol=lf

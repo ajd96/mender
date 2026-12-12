@@ -1,0 +1,29 @@
+#nullable enable
+Mender.Hl7.V2.Ack.AckFactory
+Mender.Hl7.V2.Ack.AckFactory.AckFactory() -> void
+Mender.Hl7.V2.Ack.AckFactory.AckFactory(System.TimeProvider? timeProvider) -> void
+Mender.Hl7.V2.Ack.AckFactory.Create(Mender.Hl7.V2.IReadOnlyHl7Message! request, Mender.Hl7.V2.Hl7Outcome outcome, Mender.Hl7.V2.Ack.AckOptions? options = null) -> Mender.Hl7.V2.Hl7Message!
+Mender.Hl7.V2.Ack.AckKind
+Mender.Hl7.V2.Ack.AckKind.Application = 0 -> Mender.Hl7.V2.Ack.AckKind
+Mender.Hl7.V2.Ack.AckKind.Commit = 1 -> Mender.Hl7.V2.Ack.AckKind
+Mender.Hl7.V2.Ack.AckOptions
+Mender.Hl7.V2.Ack.AckOptions.AckOptions() -> void
+Mender.Hl7.V2.Ack.AckOptions.ControlId.get -> string?
+Mender.Hl7.V2.Ack.AckOptions.ControlId.init -> void
+Mender.Hl7.V2.Ack.AckOptions.ErrorCode.get -> string!
+Mender.Hl7.V2.Ack.AckOptions.ErrorCode.init -> void
+Mender.Hl7.V2.Ack.AckOptions.ErrorLocation.get -> Mender.Hl7.V2.Hl7Path?
+Mender.Hl7.V2.Ack.AckOptions.ErrorLocation.init -> void
+Mender.Hl7.V2.Ack.AckOptions.ErrorText.get -> string?
+Mender.Hl7.V2.Ack.AckOptions.ErrorText.init -> void
+Mender.Hl7.V2.Ack.AckOptions.Kind.get -> Mender.Hl7.V2.Ack.AckKind
+Mender.Hl7.V2.Ack.AckOptions.Kind.init -> void
+Mender.Hl7.V2.Ack.AckOptions.UseEditedHeader.get -> bool
+Mender.Hl7.V2.Ack.AckOptions.UseEditedHeader.init -> void
+Mender.Hl7.V2.Ack.IAckFactory
+Mender.Hl7.V2.Ack.IAckFactory.Create(Mender.Hl7.V2.IReadOnlyHl7Message! request, Mender.Hl7.V2.Hl7Outcome outcome, Mender.Hl7.V2.Ack.AckOptions? options = null) -> Mender.Hl7.V2.Hl7Message!
+static Mender.Hl7.V2.Ack.AckFactory.AckCode(Mender.Hl7.V2.Hl7Outcome outcome, bool commit) -> string!
+static Mender.Hl7.V2.Ack.AckFactory.Default.get -> Mender.Hl7.V2.Ack.AckFactory!
+static Mender.Hl7.V2.Ack.AckFactory.IsEnhancedMode(Mender.Hl7.V2.IReadOnlyHl7Message! message) -> bool
+static Mender.Hl7.V2.Ack.AckFactory.ShouldSendAck(Mender.Hl7.V2.IReadOnlyHl7Message! request, Mender.Hl7.V2.Ack.AckKind kind, Mender.Hl7.V2.Hl7Outcome outcome) -> bool
+static Mender.Hl7.V2.Ack.AckOptions.Default.get -> Mender.Hl7.V2.Ack.AckOptions!
