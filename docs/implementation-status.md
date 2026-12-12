@@ -6,7 +6,8 @@ This file is the live record of what is built. The plan, with every work package
 
 - **Last updated:** 2026-12-12
 - **Milestone in progress:** M1 (v2, basic editing and MLLP)
-- **First green build:** 2026-12-12. `./build.sh` passes: strict build, 243 tests and the Native AOT smoke test. M1 packages are at **Tests pass**; each still needs its section 17 acceptance criteria checked before **Done**.
+- **First green build:** 2026-12-12. `./build.sh` passes: strict build, 350 tests and the Native AOT smoke test.
+- **M1 acceptance check:** 2026-12-12 (PR #3). 14 of 18 M1 packages are **Done**. Still open: WP-0.3 (Verify decision), WP-1.7 and WP-3.1 (first clean nightly fuzz run), WP-3.2 (p99 latency on 8 cores).
 - **External blocker:** none for M1 or the M2 core. The optional typed-models track needs the HL7 v2 database for WP-2.2 ([ADR-021](adr/0021-typed-models-optional.md)).
 
 ## Status values
@@ -36,24 +37,24 @@ Use only these values in the Status column.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | First green build on .NET SDK 10.0.1xx. Still missing for Done: PublicApiAnalyzers (seed `PublicAPI.Shipped.txt`), package versions in `Directory.Packages.props` are still the offline picks. |
-| 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. |
-| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | `SyntheticMessages`, `Hl7Assert`. Verify snapshot helpers not added yet. |
-| 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list not added yet. |
-| 1.1 | `EncodingCharacters` and all escapes | 0.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 1.3 | Generic model, paths, `Freeze` | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 1.4 ∥ | ER7 serializer | 1.3 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 1.5 ∥ | MSH-18 character sets and byte input | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 1.6 ∥ | Batch and file streaming | 1.3 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | One encoding per batch file; per-message MSH-18 inside a batch is not honoured. |
-| 1.7 ∥ | SharpFuzz harnesses | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Harnesses in `fuzz/`; nightly CI job not scheduled yet. |
-| 1.8 | Value edit layer: field overlay, `Set`, `Clear`, `SetNull`, value states, auto-expansion, `EditResult`, change log | 1.3, 1.4 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Overlay stores values as strings, not pooled buffers. Measure NF-EDIT-02 before optimising. |
-| 1.9 | Structural edits: segment handles, insert, remove, move, repetitions, `Clone`, `RevertAll`, `ChangeEncodingCharacters`, `ChangeVersion`, `OriginalHeader`, `Freeze` with edits | 1.8 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | `ChangeEncodingCharacters` now decodes delimiter escapes (`\F\`, `\S\`, ...) and re-escapes for the new set, so every value keeps its text. Other escapes keep their content. |
-| 4.2 | ACK factory, original and enhanced modes, built from `OriginalHeader` | 1.9 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 3.1 | MLLP framer, Release 1 and 2 | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter not included. |
-| 3.3 ∥ | MLLP client: pooling, correlation, retry, circuit breaker | 3.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
-| 3.5 | Hosting, Options, OpenTelemetry, health checks | 3.2, 3.3 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | First green build on .NET SDK 10.0.1xx. PublicApiAnalyzers and BannedApiAnalyzers added (ADR-022); package versions checked and updated; `dotnet test` uses Microsoft.Testing.Platform (`global.json`). RS0026/RS0027 off until the WP-8.4 API review. |
+| 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. Pooled buffers live in `Mender.Hl7.V2` internals (`SharedText`, `ArrayPool`), not as a public Abstractions type. Success path proven allocation-free by test. |
+| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | Tests pass | #3 | 2026-12-12 | Claude (M1 acceptance thread) | `SyntheticMessages`, `Hl7Assert`, `Hl7Snapshot`, `Hl7Assert.MatchesGoldenFile`; self-tests in `tests/Mender.Hl7.Testing.Tests`. Verify not added: it now requires a sponsorship or licence declaration in every consuming build (owner decision, see ADR-022). |
+| 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list in `eng/BannedSymbols.txt`, enforced on every `src` project. |
+| 1.1 | `EncodingCharacters` and all escapes | 0.2 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | NF-PERF-01 baseline in `docs/benchmarks.md`: 2.26 µs and 7.3 KB, so not yet at target (WP-8.1). |
+| 1.3 | Generic model, paths, `Freeze` | 1.2 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.4 ∥ | ER7 serializer | 1.3 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.5 ∥ | MSH-18 character sets and byte input | 1.2 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.6 ∥ | Batch and file streaming | 1.3 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | One encoding per batch file; per-message MSH-18 inside a batch is not honoured. Constant-memory test streams 74 MB. |
+| 1.7 ∥ | SharpFuzz harnesses | 1.2 | Tests pass | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Harnesses in `fuzz/`; nightly one-hour run per harness in `.github/workflows/nightly.yml`. Done after the first clean nightly run. |
+| 1.8 | Value edit layer: field overlay, `Set`, `Clear`, `SetNull`, value states, auto-expansion, `EditResult`, change log | 1.3, 1.4 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Overlay stores values as strings, not pooled buffers. NF-EDIT-02 baseline is about 3 µs per first Set (target 300 ns); see `docs/benchmarks.md` and WP-8.1. |
+| 1.9 | Structural edits: segment handles, insert, remove, move, repetitions, `Clone`, `RevertAll`, `ChangeEncodingCharacters`, `ChangeVersion`, `OriginalHeader`, `Freeze` with edits | 1.8 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | `ChangeEncodingCharacters` decodes delimiter escapes (`\F\`, `\S\`, ...) and re-escapes for the new set, so every value keeps its text. Other escapes keep their content. |
+| 4.2 | ACK factory, original and enhanced modes, built from `OriginalHeader` | 1.9 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Golden ACKs in `tests/Mender.Hl7.V2.Ack.Tests/golden/`. |
+| 3.1 | MLLP framer, Release 1 and 2 | 1.2 | Tests pass | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Partial, garbage and oversize frame tests pass. Done after the first clean nightly run of the `mllp` fuzz harness. |
+| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | Tests pass | #3 | 2026-12-12 | Claude (M1 acceptance thread) | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter not included. Mutual TLS and chaos tests pass; throughput about 77,000 msg/s on 4 cores. Still missing: p99 ACK latency under 5 ms at 5,000 msg/s on 8 cores (needs a paced load test). |
+| 3.3 ∥ | MLLP client: pooling, correlation, retry, circuit breaker | 3.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 3.5 | Hosting, Options, OpenTelemetry, health checks | 3.2, 3.3 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Traces and metrics captured in `TelemetryTests`; MllpEcho smoke test in CI. |
 
 ## M2 core: transforms, anonymisation and file transport
 
@@ -109,7 +110,7 @@ FHIR, CDA, other HL7 v3 content and mapping are out of scope for 1.0 ([ADR-020](
 
 - Group paths (`PATIENT_RESULT[1]/...`) parse, but reads return "missing" and writes are rejected unless the optional typed models are installed (WP-2.6).
 - `AddSegment` appends at the end on the generic model; group-aware placement comes with the optional WP-2.10.
-- Package versions in `Directory.Packages.props` were chosen offline; check them with `dotnet list package --outdated`.
+- Benchmark baselines (`docs/benchmarks.md`) miss NF-PERF-01 and NF-EDIT-02; WP-8.1 owns the fix.
 
 ## Change log
 
@@ -117,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-12 | M1 | Acceptance check: public API and banned-API analyzers (ADR-022), package updates, Testing kit self-tests and golden-file helpers, golden ACKs, large-file, stale-handle, serializer, mutual TLS, chaos, timeout and telemetry tests, nightly fuzz and benchmark workflow, benchmark baselines. 14 packages Done. | #3 |
 | 2026-12-12 | 0.1, 1.9, M1 | First green build: fixed restore errors (NU1510, NU1701, NU1902/3), `ChangeEncodingCharacters` keeps value text, async disposal in a hosting test. M1 moved to Tests pass. | |
 | 2026-12-11 | 0.1 | Added `ArchitectureTests` enforcing ADR-021 (core never depends on optional typed-model packages). Written, not yet run. | |
 | 2026-12-11 | 2.x, 4.x | Typed models, spec metadata, validation and v2.xml moved to an optional M2 track (ADR-021); M2 split into core and optional; WP-4.9 added. | |
