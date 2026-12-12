@@ -45,6 +45,10 @@ public static class Hl7Telemetry
     public static Histogram<double> TransformDuration { get; } =
         Meter.CreateHistogram<double>("hl7.transform.duration", unit: "ms", description: "Time to run a transform on one message.");
 
+    /// <summary>Files read by a file listener. Tags: <c>hl7.listener</c>, <c>hl7.file.outcome</c> (<c>completed</c> or <c>failed</c>).</summary>
+    public static Counter<long> FilesProcessed { get; } =
+        Meter.CreateCounter<long>("hl7.file.files", unit: "{file}", description: "Files read by a file listener.");
+
     /// <summary>Open MLLP connections.</summary>
     public static UpDownCounter<long> MllpActiveConnections { get; } =
         Meter.CreateUpDownCounter<long>("hl7.mllp.connections.active", unit: "{connection}", description: "Open MLLP connections.");
