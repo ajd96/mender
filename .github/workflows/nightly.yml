@@ -1,0 +1,84 @@
+name: Nightly
+
+# WP-1.7: one hour of libFuzzer per harness, every night. Crashes are uploaded as artifacts and
+# become regression tests in tests/. Also runs the benchmarks (NF-PERF-01, NF-EDIT-01 to 03).
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Fuzzing time per harness, in seconds
+        default: '3600'
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [er7, escape, mllp, path]
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build and instrument the harness
+        run: |
+          dotnet tool install --global SharpFuzz.CommandLine
+          dotnet publish fuzz/Mender.Hl7.Fuzz -c Release -o fuzz/out
+          sharpfuzz fuzz/out/Mender.Hl7.V2.dll
+          sharpfuzz fuzz/out/Mender.Hl7.Transport.Mllp.dll
+          curl -sSL -o libfuzzer-dotnet https://github.com/Metalnem/libfuzzer-dotnet/releases/latest/download/libfuzzer-dotnet-ubuntu
+          chmod +x libfuzzer-dotnet
+
+      - name: Seed the corpus
+        run: |
+          mkdir -p corpus artifacts
+          if [ "${{ matrix.target }}" = "er7" ]; then
+            find tests/corpus/v2 -name '*.hl7' -exec cp {} corpus/ \;
+          else
+            cp fuzz/seeds/${{ matrix.target }}/* corpus/
+          fi
+
+      - name: Fuzz ${{ matrix.target }}
+        run: |
+          ./libfuzzer-dotnet --target_path=fuzz/out/Mender.Hl7.Fuzz --target_arg=${{ matrix.target }} \
+            -max_total_time=${{ github.event.inputs.seconds || '3600' }} -timeout=10 -rss_limit_mb=2048 \
+            -artifact_prefix=artifacts/ corpus
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fuzz-crashes-${{ matrix.target }}
+          path: artifacts
+
+  benchmarks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Run benchmarks
+        run: dotnet run -c Release --project benchmarks/Mender.Hl7.Benchmarks -- --filter '*' --exporters json markdown
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmarks
+          path: BenchmarkDotNet.Artifacts/results

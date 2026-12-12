@@ -39,6 +39,13 @@ jobs:
           dotnet publish samples/AotSmoke -c Release -o artifacts/aot
           ./artifacts/aot/AotSmoke
 
+      - name: Sample host smoke test (MllpEcho)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          dotnet run --no-build -c Release --project samples/MllpEcho -- --Mllp:Port=2599 &
+          python3 eng/smoke-mllp-echo.py 2599
+          kill %1
+
       - name: Pack
         if: matrix.os == 'ubuntu-latest'
         run: dotnet pack --no-build -c Release -o artifacts/packages
