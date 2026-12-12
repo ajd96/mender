@@ -36,24 +36,24 @@ Use only these values in the Status column.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Tests pass | | 2026-12-12 | Claude (project thread) | First green build on .NET SDK 10.0.1xx. Still missing for Done: PublicApiAnalyzers (seed `PublicAPI.Shipped.txt`), package versions in `Directory.Packages.props` are still the offline picks. |
-| 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Tests pass | | 2026-12-12 | | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. |
-| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | Tests pass | | 2026-12-12 | | `SyntheticMessages`, `Hl7Assert`. Verify snapshot helpers not added yet. |
-| 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | Tests pass | | 2026-12-12 | | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list not added yet. |
-| 1.1 | `EncodingCharacters` and all escapes | 0.2 | Tests pass | | 2026-12-12 | |  |
-| 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | Tests pass | | 2026-12-12 | |  |
-| 1.3 | Generic model, paths, `Freeze` | 1.2 | Tests pass | | 2026-12-12 | |  |
-| 1.4 ∥ | ER7 serializer | 1.3 | Tests pass | | 2026-12-12 | |  |
-| 1.5 ∥ | MSH-18 character sets and byte input | 1.2 | Tests pass | | 2026-12-12 | |  |
-| 1.6 ∥ | Batch and file streaming | 1.3 | Tests pass | | 2026-12-12 | | One encoding per batch file; per-message MSH-18 inside a batch is not honoured. |
-| 1.7 ∥ | SharpFuzz harnesses | 1.2 | Tests pass | | 2026-12-12 | | Harnesses in `fuzz/`; nightly CI job not scheduled yet. |
-| 1.8 | Value edit layer: field overlay, `Set`, `Clear`, `SetNull`, value states, auto-expansion, `EditResult`, change log | 1.3, 1.4 | Tests pass | | 2026-12-12 | | Overlay stores values as strings, not pooled buffers. Measure NF-EDIT-02 before optimising. |
-| 1.9 | Structural edits: segment handles, insert, remove, move, repetitions, `Clone`, `RevertAll`, `ChangeEncodingCharacters`, `ChangeVersion`, `OriginalHeader`, `Freeze` with edits | 1.8 | Tests pass | | 2026-12-12 | | `ChangeEncodingCharacters` now decodes delimiter escapes (`\F\`, `\S\`, ...) and re-escapes for the new set, so every value keeps its text. Other escapes keep their content. |
-| 4.2 | ACK factory, original and enhanced modes, built from `OriginalHeader` | 1.9 | Tests pass | | 2026-12-12 | |  |
-| 3.1 | MLLP framer, Release 1 and 2 | 1.2 | Tests pass | | 2026-12-12 | |  |
-| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | Tests pass | | 2026-12-12 | | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter not included. |
-| 3.3 ∥ | MLLP client: pooling, correlation, retry, circuit breaker | 3.1 | Tests pass | | 2026-12-12 | |  |
-| 3.5 | Hosting, Options, OpenTelemetry, health checks | 3.2, 3.3 | Tests pass | | 2026-12-12 | |  |
+| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | First green build on .NET SDK 10.0.1xx. Still missing for Done: PublicApiAnalyzers (seed `PublicAPI.Shipped.txt`), package versions in `Directory.Packages.props` are still the offline picks. |
+| 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. |
+| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | `SyntheticMessages`, `Hl7Assert`. Verify snapshot helpers not added yet. |
+| 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list not added yet. |
+| 1.1 | `EncodingCharacters` and all escapes | 0.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.3 | Generic model, paths, `Freeze` | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.4 ∥ | ER7 serializer | 1.3 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.5 ∥ | MSH-18 character sets and byte input | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 1.6 ∥ | Batch and file streaming | 1.3 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | One encoding per batch file; per-message MSH-18 inside a batch is not honoured. |
+| 1.7 ∥ | SharpFuzz harnesses | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Harnesses in `fuzz/`; nightly CI job not scheduled yet. |
+| 1.8 | Value edit layer: field overlay, `Set`, `Clear`, `SetNull`, value states, auto-expansion, `EditResult`, change log | 1.3, 1.4 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | Overlay stores values as strings, not pooled buffers. Measure NF-EDIT-02 before optimising. |
+| 1.9 | Structural edits: segment handles, insert, remove, move, repetitions, `Clone`, `RevertAll`, `ChangeEncodingCharacters`, `ChangeVersion`, `OriginalHeader`, `Freeze` with edits | 1.8 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | `ChangeEncodingCharacters` now decodes delimiter escapes (`\F\`, `\S\`, ...) and re-escapes for the new set, so every value keeps its text. Other escapes keep their content. |
+| 4.2 | ACK factory, original and enhanced modes, built from `OriginalHeader` | 1.9 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 3.1 | MLLP framer, Release 1 and 2 | 1.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter not included. |
+| 3.3 ∥ | MLLP client: pooling, correlation, retry, circuit breaker | 3.1 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
+| 3.5 | Hosting, Options, OpenTelemetry, health checks | 3.2, 3.3 | In progress | | 2026-12-12 | Claude (M1 acceptance thread) |  |
 
 ## M2 core: transforms, anonymisation and file transport
 
