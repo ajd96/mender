@@ -161,7 +161,7 @@ public sealed class CsvValueMapTests : IDisposable
                 var temp = path + ".tmp";
                 File.WriteAllText(temp, "k,v\nA," + i + "\n");
                 File.SetLastWriteTimeUtc(temp, DateTime.UtcNow.AddSeconds(i));
-                File.Move(temp, path, overwrite: true);
+                MoveWithRetry(temp, path);
             }
         }, TestContext.Current.CancellationToken);
 
@@ -181,6 +181,26 @@ public sealed class CsvValueMapTests : IDisposable
         transform.Apply(message, TestContext.Current.CancellationToken);
         Assert.Equal("RX1", message.Get("PID-3[1].4.1").Text);
         Assert.Equal("NHS", message.Get("PID-3[2].4.1").Text);
+    }
+
+    /// <summary>
+    /// On Windows, renaming over a file that another handle has open fails with access denied even when the
+    /// reader shares delete access, so writers retry briefly. A reload holds the file only while reading it.
+    /// </summary>
+    private static void MoveWithRetry(string source, string destination)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                File.Move(source, destination, overwrite: true);
+                return;
+            }
+            catch (Exception ex) when (attempt < 50 && ex is UnauthorizedAccessException or IOException)
+            {
+                Thread.Sleep(5);
+            }
+        }
     }
 
     private static void Rewrite(string path, string content)

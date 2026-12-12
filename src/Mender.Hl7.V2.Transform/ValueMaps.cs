@@ -95,7 +95,8 @@ public sealed class CsvValueMapOptions
 /// keeps the previous table and records why in <see cref="LastReloadDiagnostics"/>, so a bad edit never empties a live map.
 /// </summary>
 /// <remarks>Replace the file atomically (write a new file, then rename it over the old one): a reload that runs while
-/// the file is half written sees only the rows written so far.</remarks>
+/// the file is half written sees only the rows written so far. On Windows the rename can fail with access denied while
+/// a reload is reading the file (for a few milliseconds), so the writer should retry it.</remarks>
 public sealed class CsvValueMap : IValueMap
 {
     private readonly string _path;
@@ -230,8 +231,7 @@ public sealed class CsvValueMap : IValueMap
             return Result<Snapshot>.Failure(Hl7Diagnostic.Error(TransformDiagnosticCodes.ValueMapTooLarge, "The value map file is larger than the configured limit."));
         }
 
-        // Share delete and write access, so a deployment tool can replace the file (write, then rename over it)
-        // while it is being read; on Windows a plain read would block that rename.
+        // Share write and delete access, so the file can be deleted or rewritten while a reload is reading it.
         string text;
         using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
         using (var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true))
