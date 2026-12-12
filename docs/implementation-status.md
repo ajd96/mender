@@ -62,8 +62,8 @@ Needs only M1. Never reference a Model package from these.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3.4 ∥ | File transport | 1.6 | Not started | |  | |  |
-| 4.6 | Transform engine: schema, compiler, predicate language, atomic execution, dry run | 1.9 | Not started | |  | |  |
+| 3.4 ∥ | File transport | 1.6 | In progress | | 2026-12-12 | Claude (M2 core thread) |  |
+| 4.6 | Transform engine: schema, compiler, predicate language, atomic execution, dry run | 1.9 | In progress | | 2026-12-12 | Claude (M2 core thread) |  |
 | 4.7 ∥ | Value maps (memory, CSV with reload) and regex step | 4.6 | Not started | |  | |  |
 | 4.8 ∥ | Anonymisation package and `uk-test-data` profile | 4.6 | Not started | |  | |  |
 | 3.6 | Transforms as MLLP and file pipeline stages | 3.5, 4.6 | Not started | |  | |  |
