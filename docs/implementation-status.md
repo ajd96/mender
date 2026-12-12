@@ -64,8 +64,8 @@ Needs only M1. Never reference a Model package from these.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 3.4 ∥ | File transport | 1.6 | Done | #4 | 2026-12-12 | Claude (M2 core thread) | `FileListener` (watcher plus polling, stability check, batch files, ACK files, archive, delete or quarantine with a value-free `.errors.txt`) and `FileMessageWriter` (atomic write). A failed file moves whole; accepted messages in it are not undone. Hosting registration comes with WP-3.6. |
 | 4.6 | Transform engine: schema, compiler, predicate language, atomic execution, dry run | 1.9 | Done | #4 | 2026-12-12 | Claude (M2 core thread) | JSON only: YAML needs a package and an ADR. `map` and `replace` are rejected until WP-4.7. Atomic runs use the new `Hl7Message.CreateCheckpoint`/`RestoreCheckpoint`. Fuzz target `transform` added to the nightly job; an in-process mutation test runs in CI. AOT smoke app runs a transform. |
-| 4.7 ∥ | Value maps (memory, CSV with reload) and regex step | 4.6 | Tests pass | #5 | 2026-12-12 | Claude (M2 core thread) | `IValueMap`, `InMemoryValueMap`, `CsvValueMap` (RFC 4180, reload on change, previous table kept on a bad reload); `map` and `replace` steps. A half-written CSV can be read on reload, so files should be replaced atomically. Done when merged. |
-| 4.8 ∥ | Anonymisation package and `uk-test-data` profile | 4.6 | Not started | |  | |  |
+| 4.7 ∥ | Value maps (memory, CSV with reload) and regex step | 4.6 | Done | #5 | 2026-12-12 | Claude (M2 core thread) | `IValueMap`, `InMemoryValueMap`, `CsvValueMap` (RFC 4180, reload on change, previous table kept on a bad reload); `map` and `replace` steps. A half-written CSV can be read on reload, so files should be replaced atomically. |
+| 4.8 ∥ | Anonymisation package and `uk-test-data` profile | 4.6 | In progress | | 2026-12-12 | Claude (M2 core thread) |  |
 | 3.6 | Transforms as MLLP and file pipeline stages | 3.5, 4.6 | Not started | |  | |  |
 
 ## M2 optional: typed models, spec metadata and validation
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-12 | 4.7, 4.8 | PR #5 merged: 4.7 Done. WP-4.8 claimed. | |
 | 2026-12-12 | 4.7 | Value maps (memory and CSV with reload) and the `map` and `replace` steps. Tests pass. | #5 |
 | 2026-12-12 | 4.6, 3.4, 4.7 | PR #4 merged: 4.6 and 3.4 Done. WP-4.7 claimed. | |
 | 2026-12-12 | 4.6, 3.4 | Transform engine (`Mender.Hl7.V2.Transform`) and file transport (`Mender.Hl7.Transport.File`); edit checkpoints in V2; `hl7.transform.duration` and `hl7.file.files` metrics; `transform` fuzz target. Both Tests pass. | #4 |
