@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <Optimize>true</Optimize>
+    <NoWarn>$(NoWarn);CA1822;CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2.Ack\Mender.Hl7.V2.Ack.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+</Project>

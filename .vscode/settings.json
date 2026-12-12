@@ -1,0 +1,20 @@
+{
+  "dotnet.defaultSolution": "Mender.Hl7.sln",
+  "dotnet.testWindow.useTestingPlatformProtocol": false,
+  "editor.formatOnSave": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "[hl7]": {
+    "files.trimTrailingWhitespace": false,
+    "files.insertFinalNewline": false,
+    "editor.formatOnSave": false
+  },
+  "files.associations": {
+    "*.hl7": "hl7",
+    "*.er7": "hl7"
+  },
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  }
+}

@@ -1,0 +1,111 @@
+namespace Mender.Hl7.V2.Tests;
+
+public class EscapingTests
+{
+    private static readonly EncodingCharacters D = EncodingCharacters.Default;
+
+    [Fact]
+    public void Escape_replaces_each_delimiter()
+    {
+        Assert.Equal(@"a\F\b\S\c\R\d\E\e\T\f", Hl7Escaping.Escape("a|b^c~d\\e&f", D));
+    }
+
+    [Fact]
+    public void Escape_turns_line_breaks_into_hex_so_values_never_end_a_segment()
+    {
+        Assert.Equal(@"a\X0D\b\X0A\c", Hl7Escaping.Escape("a\rb\nc", D));
+    }
+
+    [Fact]
+    public void Escape_returns_plain_text_unchanged()
+    {
+        Assert.Equal("Plain text 123", Hl7Escaping.Escape("Plain text 123", D));
+    }
+
+    [Fact]
+    public void Truncation_character_is_escaped_in_v27_and_later()
+    {
+        var d = EncodingCharacters.DefaultWithTruncation;
+        var escaped = Hl7Escaping.Escape("50# off", d);
+        Assert.Equal(@"50\P\ off", escaped);
+        Assert.Equal("50# off", Hl7Escaping.Unescape(escaped, d));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("simple")]
+    [InlineData("|^~\\&")]
+    [InlineData("\\\\double")]
+    [InlineData("line1\rline2\nline3")]
+    [InlineData("Ünïcödé text — dash")]
+    public void Unescape_reverses_Escape(string value)
+    {
+        Assert.Equal(value, Hl7Escaping.Unescape(Hl7Escaping.Escape(value, D), D));
+    }
+
+    [Fact]
+    public void Unescape_reverses_Escape_for_random_text()
+    {
+        var random = new Random(20241211);
+        const string alphabet = "abcXYZ019 |^~\\&#\r\n.é€";
+        for (var i = 0; i < 2_000; i++)
+        {
+            var chars = new char[random.Next(0, 40)];
+            for (var j = 0; j < chars.Length; j++)
+            {
+                chars[j] = alphabet[random.Next(alphabet.Length)];
+            }
+
+            var value = new string(chars);
+            Assert.Equal(value, Hl7Escaping.Unescape(Hl7Escaping.Escape(value, D), D));
+        }
+    }
+
+    [Fact]
+    public void Unescape_decodes_hex()
+    {
+        Assert.Equal("Hello", Hl7Escaping.Unescape(@"\X48656C6C6F\", D));
+    }
+
+    [Fact]
+    public void Unescape_turns_line_break_commands_into_newlines_and_drops_highlighting()
+    {
+        Assert.Equal("Line one\nbold line", Hl7Escaping.Unescape(@"Line one\.br\\H\bold\N\ line", D));
+        Assert.Equal("a\n\nb", Hl7Escaping.Unescape(@"a\.sp 2\b", D));
+    }
+
+    [Fact]
+    public void Unescape_keeps_local_and_unterminated_escapes()
+    {
+        Assert.Equal(@"x\Zlocal\y", Hl7Escaping.Unescape(@"x\Zlocal\y", D));
+        Assert.Equal(@"broken \F", Hl7Escaping.Unescape(@"broken \F", D));
+    }
+
+    [Fact]
+    public void Unescape_caps_formatting_expansion()
+    {
+        var text = Hl7Escaping.Unescape(@"\.sp 1000000\", D);
+        Assert.Equal(Hl7Escaping.MaxFormattingExpansion, text.Length);
+    }
+
+    [Fact]
+    public void ToHtml_renders_formatting_and_encodes_text()
+    {
+        Assert.Equal("a&lt;b <strong>bold</strong><br/>next", Hl7Escaping.ToHtml(@"a<b \H\bold\N\\.br\next", D));
+    }
+
+    [Fact]
+    public void ConvertDelimiters_keeps_escape_meaning_and_escapes_new_clashes()
+    {
+        var to = new EncodingCharacters('!', '@', '#', '$', '%');
+        // '\F\' stays an escaped field separator; a literal '@' must now be escaped.
+        Assert.Equal("a$F$b$S$c", Hl7Escaping.ConvertDelimiters(@"a\F\b@c", D, to));
+    }
+
+    [Fact]
+    public void ContainsStructuralDelimiters_ignores_escape_character()
+    {
+        Assert.False(Hl7Escaping.ContainsStructuralDelimiters(@"a\E\b", D));
+        Assert.True(Hl7Escaping.ContainsStructuralDelimiters("a^b", D));
+    }
+}

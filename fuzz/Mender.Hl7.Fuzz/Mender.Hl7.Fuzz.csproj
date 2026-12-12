@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    SharpFuzz harnesses. See fuzz/README.md for how to instrument and run with libFuzzer or AFL++.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Transport.Mllp\Mender.Hl7.Transport.Mllp.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SharpFuzz" />
+  </ItemGroup>
+</Project>

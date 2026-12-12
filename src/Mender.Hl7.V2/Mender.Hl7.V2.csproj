@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>HL7 v2 core: version-neutral message model, ER7 parser and writer, escaping, paths, character sets and the editing layer.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Pipelines" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mender.Hl7.Abstractions\Mender.Hl7.Abstractions.csproj" />
+    <!-- Ship the analyzers (MENDER001, MENDER002) inside this package; they are not run on this project itself. -->
+    <ProjectReference Include="..\..\tools\Mender.Hl7.Analyzers\Mender.Hl7.Analyzers.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mender.Hl7.V2.Tests" />
+    <InternalsVisibleTo Include="Mender.Hl7.Benchmarks" />
+  </ItemGroup>
+
+  <Target Name="PackAnalyzers" BeforeTargets="_GetPackageFiles">
+    <ItemGroup>
+      <None Include="$(RepositoryRoot)tools\Mender.Hl7.Analyzers\bin\$(Configuration)\netstandard2.0\Mender.Hl7.Analyzers.dll"
+            Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    </ItemGroup>
+  </Target>
+</Project>

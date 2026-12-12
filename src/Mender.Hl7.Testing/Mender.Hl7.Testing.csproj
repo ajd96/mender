@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Test helpers for the Mender HL7 library: synthetic messages (no real PHI), builders and round-trip assertions. Framework-agnostic.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+  </ItemGroup>
+</Project>

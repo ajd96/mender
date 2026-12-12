@@ -1,0 +1,30 @@
+<Project>
+  <!--
+    Shared build settings for every project in the repository.
+    Nested Directory.Build.props files under src/, tests/ and tools/ import this one.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- ADR-012: no C# 15-only features in the public API while .NET 11 is short-term support. -->
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <Company>Mender</Company>
+    <Authors>Mender</Authors>
+    <Product>Mender.Hl7</Product>
+    <Copyright>Copyright (c) Mender contributors.</Copyright>
+    <NeutralLanguage>en-GB</NeutralLanguage>
+    <RepositoryRoot>$(MSBuildThisFileDirectory)</RepositoryRoot>
+  </PropertyGroup>
+
+  <!--
+    Warnings are errors on CI (CI=true is set by GitHub Actions, Azure DevOps and most CI systems)
+    or when building with -p:Hl7StrictBuild=true. Local IDE builds keep warnings as warnings.
+  -->
+  <PropertyGroup Condition="'$(CI)' == 'true' or '$(Hl7StrictBuild)' == 'true'">
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

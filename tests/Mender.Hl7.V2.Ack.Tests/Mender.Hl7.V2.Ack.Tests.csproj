@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2.Ack\Mender.Hl7.V2.Ack.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
+  </ItemGroup>
+</Project>

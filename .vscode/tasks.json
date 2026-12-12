@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["build", "${workspaceFolder}/Mender.Hl7.sln", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "build (strict, warnings as errors)",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["build", "${workspaceFolder}/Mender.Hl7.sln", "-p:Hl7StrictBuild=true", "/property:GenerateFullPaths=true"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["test", "${workspaceFolder}/Mender.Hl7.sln"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "format",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["format", "${workspaceFolder}/Mender.Hl7.sln"],
+      "problemMatcher": []
+    },
+    {
+      "label": "publish AOT smoke test",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["publish", "${workspaceFolder}/samples/AotSmoke/AotSmoke.csproj", "-c", "Release"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "benchmarks",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["run", "-c", "Release", "--project", "${workspaceFolder}/benchmarks/Mender.Hl7.Benchmarks/Mender.Hl7.Benchmarks.csproj"],
+      "problemMatcher": []
+    }
+  ]
+}

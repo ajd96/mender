@@ -1,0 +1,52 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+artifacts/
+publish/
+*.nupkg
+*.snupkg
+
+# Test and coverage output
+TestResults/
+coverage*/
+*.coverage
+*.coveragexml
+BenchmarkDotNet.Artifacts/
+
+# Fuzzing output
+fuzz/**/findings/
+fuzz/**/crash-*
+fuzz/**/timeout-*
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# VS Code: keep shared settings, ignore personal state
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+*.pfx
+*.p12
+appsettings.*.local.json
+secrets.json
+
+# The purchased HL7 v2 database export must never be committed (see docs/design/system-design.md, section 12).
+spec-sources/private/

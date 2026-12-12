@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Mender.Hl7</RootNamespace>
+    <Description>Foundation types for the Mender HL7 library: results, diagnostics, redaction and telemetry. No external dependencies.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mender.Hl7.Abstractions.Tests" />
+  </ItemGroup>
+</Project>
