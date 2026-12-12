@@ -1,6 +1,6 @@
 # Fuzzing
 
-SharpFuzz harnesses for the ER7 parser (`er7`), escaping (`escape`), the MLLP framer (`mllp`) and the path parser (`path`).
+SharpFuzz harnesses for the ER7 parser (`er7`), escaping (`escape`), the MLLP framer (`mllp`), the path parser (`path`) and the transform compiler and engine (`transform`).
 
 ## Run with libFuzzer (Linux)
 
@@ -9,6 +9,7 @@ dotnet tool install --global SharpFuzz.CommandLine
 dotnet publish fuzz/Mender.Hl7.Fuzz -c Release -o fuzz/out
 sharpfuzz fuzz/out/Mender.Hl7.V2.dll
 sharpfuzz fuzz/out/Mender.Hl7.Transport.Mllp.dll
+sharpfuzz fuzz/out/Mender.Hl7.V2.Transform.dll
 # Get libfuzzer-dotnet from https://github.com/Metalnem/libfuzzer-dotnet/releases
 ./libfuzzer-dotnet --target_path=fuzz/out/Mender.Hl7.Fuzz --target_arg=er7 fuzz/Mender.Hl7.Fuzz/corpus
 ```

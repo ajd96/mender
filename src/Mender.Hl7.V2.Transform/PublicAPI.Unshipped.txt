@@ -1,0 +1,72 @@
+#nullable enable
+Mender.Hl7.V2.Transform.ITransform
+Mender.Hl7.V2.Transform.ITransform.AppliesTo(Mender.Hl7.V2.IReadOnlyHl7Message! message) -> bool
+Mender.Hl7.V2.Transform.ITransform.Apply(Mender.Hl7.V2.Hl7Message! message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> Mender.Hl7.V2.Transform.TransformResult!
+Mender.Hl7.V2.Transform.ITransform.DryRun(Mender.Hl7.V2.IReadOnlyHl7Message! message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> Mender.Hl7.V2.Transform.TransformResult!
+Mender.Hl7.V2.Transform.ITransform.Name.get -> string!
+Mender.Hl7.V2.Transform.ITransformStep
+Mender.Hl7.V2.Transform.ITransformStep.Execute(Mender.Hl7.V2.Hl7Message! message, System.Threading.CancellationToken cancellationToken) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Transform.ITransformStep.Name.get -> string!
+Mender.Hl7.V2.Transform.TransformBudget
+Mender.Hl7.V2.Transform.TransformBudget.MaxDuration.get -> System.TimeSpan
+Mender.Hl7.V2.Transform.TransformBudget.MaxDuration.init -> void
+Mender.Hl7.V2.Transform.TransformBudget.MaxOperations.get -> int
+Mender.Hl7.V2.Transform.TransformBudget.MaxOperations.init -> void
+Mender.Hl7.V2.Transform.TransformBudget.TransformBudget() -> void
+Mender.Hl7.V2.Transform.TransformCompiler
+Mender.Hl7.V2.Transform.TransformCompiler.Compile(System.ReadOnlySpan<byte> utf8Json) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.ITransform!>
+Mender.Hl7.V2.Transform.TransformCompiler.Compile(string! json) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.ITransform!>
+Mender.Hl7.V2.Transform.TransformCompiler.LoadFile(string! path) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.ITransform!>
+Mender.Hl7.V2.Transform.TransformCompiler.TransformCompiler(Mender.Hl7.V2.Transform.TransformCompilerOptions? options = null, System.Collections.Generic.IEnumerable<Mender.Hl7.V2.Transform.ITransformStep!>? customSteps = null) -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions
+Mender.Hl7.V2.Transform.TransformCompilerOptions.DefaultBudget.get -> Mender.Hl7.V2.Transform.TransformBudget!
+Mender.Hl7.V2.Transform.TransformCompilerOptions.DefaultBudget.init -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions.MaxDefinitionBytes.get -> int
+Mender.Hl7.V2.Transform.TransformCompilerOptions.MaxDefinitionBytes.init -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions.MaxNesting.get -> int
+Mender.Hl7.V2.Transform.TransformCompilerOptions.MaxNesting.init -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions.MaxPredicateLength.get -> int
+Mender.Hl7.V2.Transform.TransformCompilerOptions.MaxPredicateLength.init -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions.RegexTimeout.get -> System.TimeSpan
+Mender.Hl7.V2.Transform.TransformCompilerOptions.RegexTimeout.init -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions.TimeProvider.get -> System.TimeProvider!
+Mender.Hl7.V2.Transform.TransformCompilerOptions.TimeProvider.init -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions.TransformCompilerOptions() -> void
+Mender.Hl7.V2.Transform.TransformCompilerOptions.TrustedDirectories.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Mender.Hl7.V2.Transform.TransformCompilerOptions.TrustedDirectories.init -> void
+Mender.Hl7.V2.Transform.TransformDiagnosticCodes
+Mender.Hl7.V2.Transform.TransformOutcome
+Mender.Hl7.V2.Transform.TransformOutcome.Applied = 0 -> Mender.Hl7.V2.Transform.TransformOutcome
+Mender.Hl7.V2.Transform.TransformOutcome.NotApplicable = 1 -> Mender.Hl7.V2.Transform.TransformOutcome
+Mender.Hl7.V2.Transform.TransformOutcome.Rejected = 2 -> Mender.Hl7.V2.Transform.TransformOutcome
+Mender.Hl7.V2.Transform.TransformResult
+Mender.Hl7.V2.Transform.TransformResult.Changes.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7Change!>!
+Mender.Hl7.V2.Transform.TransformResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.V2.Transform.TransformResult.IsDryRun.get -> bool
+Mender.Hl7.V2.Transform.TransformResult.Operations.get -> int
+Mender.Hl7.V2.Transform.TransformResult.Outcome.get -> Mender.Hl7.V2.Transform.TransformOutcome
+Mender.Hl7.V2.Transform.TransformResult.Succeeded.get -> bool
+Mender.Hl7.V2.Transform.TransformResult.Transform.get -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.CustomStepFailed = "HL7V2-XFRM-0106" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.DefinitionTooLarge = "HL7V2-XFRM-0002" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.InvalidJson = "HL7V2-XFRM-0001" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.InvalidPath = "HL7V2-XFRM-0008" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.InvalidPredicate = "HL7V2-XFRM-0009" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.InvalidPropertyValue = "HL7V2-XFRM-0006" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.InvalidRegex = "HL7V2-XFRM-0010" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.MissingProperty = "HL7V2-XFRM-0004" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.NestingTooDeep = "HL7V2-XFRM-0013" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.NotApplicable = "HL7V2-XFRM-0107" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.OperationBudgetExceeded = "HL7V2-XFRM-0103" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.RegexTimeout = "HL7V2-XFRM-0105" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.StepNotAvailable = "HL7V2-XFRM-0012" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.StepRejected = "HL7V2-XFRM-0101" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.TargetNotFound = "HL7V2-XFRM-0102" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.TimeBudgetExceeded = "HL7V2-XFRM-0104" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.UnknownCustomStep = "HL7V2-XFRM-0011" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.UnknownProperty = "HL7V2-XFRM-0005" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.UnknownStep = "HL7V2-XFRM-0007" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.UntrustedLocation = "HL7V2-XFRM-0003" -> string!
+override Mender.Hl7.V2.Transform.TransformResult.ToString() -> string!
+static Mender.Hl7.V2.Transform.TransformBudget.Default.get -> Mender.Hl7.V2.Transform.TransformBudget!
+static Mender.Hl7.V2.Transform.TransformCompilerOptions.Default.get -> Mender.Hl7.V2.Transform.TransformCompilerOptions!

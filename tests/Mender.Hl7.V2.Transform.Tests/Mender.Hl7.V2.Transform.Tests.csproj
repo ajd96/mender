@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2.Transform\Mender.Hl7.V2.Transform.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\transforms\samples\*.json" LinkBase="samples" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

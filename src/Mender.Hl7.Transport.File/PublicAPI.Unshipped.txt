@@ -1,0 +1,91 @@
+#nullable enable
+Mender.Hl7.Transport.File.FileCompletionAction
+Mender.Hl7.Transport.File.FileCompletionAction.Archive = 0 -> Mender.Hl7.Transport.File.FileCompletionAction
+Mender.Hl7.Transport.File.FileCompletionAction.Delete = 1 -> Mender.Hl7.Transport.File.FileCompletionAction
+Mender.Hl7.Transport.File.FileListener
+Mender.Hl7.Transport.File.FileListener.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Mender.Hl7.Transport.File.FileListener.FileListener(Mender.Hl7.Transport.File.FileListenerOptions! options, Mender.Hl7.V2.IHl7MessageHandler! handler, Microsoft.Extensions.Logging.ILogger<Mender.Hl7.Transport.File.FileListener!>? logger = null, Mender.Hl7.V2.IHl7V2Parser? parser = null, Mender.Hl7.V2.Ack.IAckFactory? ackFactory = null, System.TimeProvider? timeProvider = null) -> void
+Mender.Hl7.Transport.File.FileListener.Name.get -> string!
+Mender.Hl7.Transport.File.FileListener.ProcessPendingAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<Mender.Hl7.Transport.File.FileReceipt!>!>!
+Mender.Hl7.Transport.File.FileListener.RunAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Mender.Hl7.Transport.File.FileListenerOptions
+Mender.Hl7.Transport.File.FileListenerOptions.AckDirectory.get -> string?
+Mender.Hl7.Transport.File.FileListenerOptions.AckDirectory.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.ArchiveDirectory.get -> string?
+Mender.Hl7.Transport.File.FileListenerOptions.ArchiveDirectory.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.CompletionAction.get -> Mender.Hl7.Transport.File.FileCompletionAction
+Mender.Hl7.Transport.File.FileListenerOptions.CompletionAction.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.DefaultEncoding.get -> System.Text.Encoding!
+Mender.Hl7.Transport.File.FileListenerOptions.DefaultEncoding.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.ErrorDirectory.get -> string!
+Mender.Hl7.Transport.File.FileListenerOptions.ErrorDirectory.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.FileListenerOptions() -> void
+Mender.Hl7.Transport.File.FileListenerOptions.InboxDirectory.get -> string!
+Mender.Hl7.Transport.File.FileListenerOptions.InboxDirectory.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.MaxFileBytes.get -> long
+Mender.Hl7.Transport.File.FileListenerOptions.MaxFileBytes.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.MaxFilesPerScan.get -> int
+Mender.Hl7.Transport.File.FileListenerOptions.MaxFilesPerScan.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.Name.get -> string!
+Mender.Hl7.Transport.File.FileListenerOptions.Name.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.ParseOptions.get -> Mender.Hl7.V2.Hl7ParseOptions!
+Mender.Hl7.Transport.File.FileListenerOptions.ParseOptions.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.PollInterval.get -> System.TimeSpan
+Mender.Hl7.Transport.File.FileListenerOptions.PollInterval.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.SearchPattern.get -> string!
+Mender.Hl7.Transport.File.FileListenerOptions.SearchPattern.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.StableFor.get -> System.TimeSpan
+Mender.Hl7.Transport.File.FileListenerOptions.StableFor.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.UseWatcher.get -> bool
+Mender.Hl7.Transport.File.FileListenerOptions.UseWatcher.set -> void
+Mender.Hl7.Transport.File.FileListenerOptions.Validate() -> void
+Mender.Hl7.Transport.File.FileMessageWriter
+Mender.Hl7.Transport.File.FileMessageWriter.FileMessageWriter(Mender.Hl7.Transport.File.FileWriterOptions! options, System.TimeProvider? timeProvider = null) -> void
+Mender.Hl7.Transport.File.FileMessageWriter.WriteAsync(Mender.Hl7.V2.IReadOnlyHl7Message! message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Mender.Hl7.Transport.File.FileMessageWriter.WriteAsync(System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.IReadOnlyHl7Message!>! messages, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+Mender.Hl7.Transport.File.FileOutcome
+Mender.Hl7.Transport.File.FileOutcome.Completed = 0 -> Mender.Hl7.Transport.File.FileOutcome
+Mender.Hl7.Transport.File.FileOutcome.Failed = 1 -> Mender.Hl7.Transport.File.FileOutcome
+Mender.Hl7.Transport.File.FileReceipt
+Mender.Hl7.Transport.File.FileReceipt.<Clone>$() -> Mender.Hl7.Transport.File.FileReceipt!
+Mender.Hl7.Transport.File.FileReceipt.Accepted.get -> int
+Mender.Hl7.Transport.File.FileReceipt.Accepted.init -> void
+Mender.Hl7.Transport.File.FileReceipt.Deconstruct(out string! FileName, out string! FileId, out Mender.Hl7.Transport.File.FileOutcome Outcome, out int Messages, out int Accepted, out System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>! Diagnostics, out string? FinalPath) -> void
+Mender.Hl7.Transport.File.FileReceipt.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.Transport.File.FileReceipt.Diagnostics.init -> void
+Mender.Hl7.Transport.File.FileReceipt.Equals(Mender.Hl7.Transport.File.FileReceipt? other) -> bool
+Mender.Hl7.Transport.File.FileReceipt.FileId.get -> string!
+Mender.Hl7.Transport.File.FileReceipt.FileId.init -> void
+Mender.Hl7.Transport.File.FileReceipt.FileName.get -> string!
+Mender.Hl7.Transport.File.FileReceipt.FileName.init -> void
+Mender.Hl7.Transport.File.FileReceipt.FileReceipt(string! FileName, string! FileId, Mender.Hl7.Transport.File.FileOutcome Outcome, int Messages, int Accepted, System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>! Diagnostics, string? FinalPath) -> void
+Mender.Hl7.Transport.File.FileReceipt.FinalPath.get -> string?
+Mender.Hl7.Transport.File.FileReceipt.FinalPath.init -> void
+Mender.Hl7.Transport.File.FileReceipt.Messages.get -> int
+Mender.Hl7.Transport.File.FileReceipt.Messages.init -> void
+Mender.Hl7.Transport.File.FileReceipt.Outcome.get -> Mender.Hl7.Transport.File.FileOutcome
+Mender.Hl7.Transport.File.FileReceipt.Outcome.init -> void
+Mender.Hl7.Transport.File.FileTransportDiagnosticCodes
+Mender.Hl7.Transport.File.FileWriterOptions
+Mender.Hl7.Transport.File.FileWriterOptions.DefaultEncoding.get -> System.Text.Encoding!
+Mender.Hl7.Transport.File.FileWriterOptions.DefaultEncoding.set -> void
+Mender.Hl7.Transport.File.FileWriterOptions.FileExtension.get -> string!
+Mender.Hl7.Transport.File.FileWriterOptions.FileExtension.set -> void
+Mender.Hl7.Transport.File.FileWriterOptions.FilePrefix.get -> string!
+Mender.Hl7.Transport.File.FileWriterOptions.FilePrefix.set -> void
+Mender.Hl7.Transport.File.FileWriterOptions.FileWriterOptions() -> void
+Mender.Hl7.Transport.File.FileWriterOptions.OutboxDirectory.get -> string!
+Mender.Hl7.Transport.File.FileWriterOptions.OutboxDirectory.set -> void
+Mender.Hl7.Transport.File.FileWriterOptions.WriteOptions.get -> Mender.Hl7.V2.Er7WriteOptions?
+Mender.Hl7.Transport.File.FileWriterOptions.WriteOptions.set -> void
+const Mender.Hl7.Transport.File.FileTransportDiagnosticCodes.FileTooLarge = "HL7-FILE-0001" -> string!
+const Mender.Hl7.Transport.File.FileTransportDiagnosticCodes.HandlerFailed = "HL7-FILE-0003" -> string!
+const Mender.Hl7.Transport.File.FileTransportDiagnosticCodes.MessageNotAccepted = "HL7-FILE-0004" -> string!
+const Mender.Hl7.Transport.File.FileTransportDiagnosticCodes.NoMessages = "HL7-FILE-0002" -> string!
+override Mender.Hl7.Transport.File.FileListener.ToString() -> string!
+override Mender.Hl7.Transport.File.FileMessageWriter.ToString() -> string!
+override Mender.Hl7.Transport.File.FileReceipt.Equals(object? obj) -> bool
+override Mender.Hl7.Transport.File.FileReceipt.GetHashCode() -> int
+override Mender.Hl7.Transport.File.FileReceipt.ToString() -> string!
+static Mender.Hl7.Transport.File.FileReceipt.operator !=(Mender.Hl7.Transport.File.FileReceipt? left, Mender.Hl7.Transport.File.FileReceipt? right) -> bool
+static Mender.Hl7.Transport.File.FileReceipt.operator ==(Mender.Hl7.Transport.File.FileReceipt? left, Mender.Hl7.Transport.File.FileReceipt? right) -> bool

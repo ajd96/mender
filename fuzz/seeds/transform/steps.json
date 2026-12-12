@@ -1,0 +1,1 @@
+{"transform":"t","steps":[{"forEach":{"path":"PID-3[*]","steps":[{"set":{"path":"PID-3.6","value":"X","when":"PID-3.5 in ['NH'] or not exists PID-3.1"}}]}},{"move":{"from":"ZPI-2","to":"PID-2"}},{"add":{"segment":"NTE","after":"OBX[*]","fields":{"3":"n"}}}]}

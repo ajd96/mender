@@ -481,3 +481,7 @@ static Mender.Hl7.V2.Hl7Version.V291.get -> Mender.Hl7.V2.Hl7Version
 ~override Mender.Hl7.V2.Hl7TextToken.Equals(object obj) -> bool
 ~override Mender.Hl7.V2.Hl7TextToken.ToString() -> string
 ~override Mender.Hl7.V2.Hl7Version.Equals(object obj) -> bool
+Mender.Hl7.V2.Hl7EditCheckpoint
+Mender.Hl7.V2.Hl7Message.CreateCheckpoint() -> Mender.Hl7.V2.Hl7EditCheckpoint!
+Mender.Hl7.V2.Hl7Message.RestoreCheckpoint(Mender.Hl7.V2.Hl7EditCheckpoint! checkpoint) -> void
+override Mender.Hl7.V2.Hl7EditCheckpoint.ToString() -> string!

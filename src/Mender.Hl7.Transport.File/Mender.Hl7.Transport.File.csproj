@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>File-drop exchange for HL7 v2: watch an inbox, hand each message to a handler, write ACK files, archive or quarantine; and write outbound messages atomically.</Description>
+    <PackageTags>$(PackageTags);file</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+    <ProjectReference Include="..\Mender.Hl7.V2.Ack\Mender.Hl7.V2.Ack.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mender.Hl7.Transport.File.Tests" />
+  </ItemGroup>
+</Project>

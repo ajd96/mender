@@ -4,6 +4,7 @@ using Mender.Hl7.Testing;
 using Mender.Hl7.Transport.Mllp;
 using Mender.Hl7.V2;
 using Mender.Hl7.V2.Ack;
+using Mender.Hl7.V2.Transform;
 
 // NF-AOT-01 smoke test: exercises parsing, editing, writing, ACKs and MLLP framing under Native AOT.
 // Publish with `dotnet publish -c Release` and run the native executable.
@@ -41,6 +42,29 @@ foreach (var text in SyntheticMessages.All)
 {
     using var m = Hl7V2Parser.Default.Parse(text).Value!;
     Check(m.ToEr7String() == text, "round trip " + m.MessageType);
+}
+
+// WP-4.6: compile and run a transform, with no typed-model package in the app.
+var transform = new TransformCompiler().Compile("""
+    {
+      "transform": "aot-smoke",
+      "appliesTo": { "messageTypes": ["ORU^R01"] },
+      "steps": [
+        { "set": { "path": "MSH-5", "value": "EPR" } },
+        { "forEach": { "segment": "OBX", "when": "OBX-2 == 'NM' and OBX-3.1 in ['HB', 'WBC']", "steps": [
+          { "set": { "path": "OBX-6.3", "value": "UCUM" } } ] } },
+        { "copy": { "from": "PID-3.1", "to": "PID-2.1", "when": "not exists PID-2.1" } }
+      ]
+    }
+    """);
+Check(transform.IsSuccess, "transform compiles");
+using (var oru = Hl7V2Parser.Default.Parse(SyntheticMessages.OruR01V23).Value!)
+{
+    var applied = transform.Value!.Apply(oru);
+    Check(applied.Outcome == TransformOutcome.Applied && applied.Changes.Count == 4, "transform applies");
+    Check(oru.Get("OBX[2]-6.3").Text == "UCUM" && oru.Get("PID-2.1").Text == "200002", "transform result");
+    var rejected = new TransformCompiler().Compile("""{"transform":"r","steps":[{"set":{"path":"MSH-6","value":"X"}},{"set":{"path":"PID-5.1","value":"\"\""}}]}""").Value!.Apply(oru);
+    Check(rejected.Outcome == TransformOutcome.Rejected && oru.Get("MSH-6").Text == "HOSP", "transform rollback");
 }
 
 Check(Hl7DateTime.TryParse("20240501123045.1234+0100", out var dt) && dt.ToString() == "20240501123045.1234+0100", "date/time");

@@ -354,6 +354,58 @@ public sealed partial class Hl7Message
         _structureChanged = false;
     }
 
+    /// <summary>
+    /// Captures the current edit state, so that later edits can be undone with <see cref="RestoreCheckpoint"/>.
+    /// Transforms use this to make a run atomic: a rejected step returns the message to its state before the run.
+    /// </summary>
+    /// <remarks>The cost grows with the number of edited fields, not the size of the message.</remarks>
+    public Hl7EditCheckpoint CreateCheckpoint()
+    {
+        ThrowIfDisposed();
+        var segments = new SegmentNode[_segments.Count];
+        for (var i = 0; i < segments.Length; i++)
+        {
+            segments[i] = _segments[i].Clone();
+        }
+
+        return new Hl7EditCheckpoint(this, segments, Delimiters, Version, _changes.Count, _diagnostics.Count, _structureChanged);
+    }
+
+    /// <summary>
+    /// Returns the message to the state captured by <paramref name="checkpoint"/>: values, segments, delimiters,
+    /// version, change log and diagnostics. Segment handles taken before the checkpoint work again.
+    /// </summary>
+    /// <exception cref="ArgumentException">The checkpoint belongs to another message.</exception>
+    public void RestoreCheckpoint(Hl7EditCheckpoint checkpoint)
+    {
+        ArgumentNullException.ThrowIfNull(checkpoint);
+        ThrowIfFrozen();
+        if (!ReferenceEquals(checkpoint.Owner, this))
+        {
+            throw new ArgumentException("The checkpoint was created by another message.", nameof(checkpoint));
+        }
+
+        var segments = new List<SegmentNode>(checkpoint.Segments.Length);
+        foreach (var s in checkpoint.Segments)
+        {
+            segments.Add(s.Clone());
+        }
+
+        _segments = segments;
+        Delimiters = checkpoint.Delimiters;
+        Version = checkpoint.Version;
+        _structureChanged = checkpoint.StructureChanged;
+        if (_changes.Count > checkpoint.ChangeCount)
+        {
+            _changes.RemoveRange(checkpoint.ChangeCount, _changes.Count - checkpoint.ChangeCount);
+        }
+
+        if (_diagnostics.Count > checkpoint.DiagnosticCount)
+        {
+            _diagnostics.RemoveRange(checkpoint.DiagnosticCount, _diagnostics.Count - checkpoint.DiagnosticCount);
+        }
+    }
+
     // ---------------------------------------------------------------- internals
 
     private EditResult SetCore(SegmentNode segment, Hl7Path path, ReadOnlySpan<char> value, EscapeMode mode)

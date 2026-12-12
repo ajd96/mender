@@ -5,7 +5,7 @@ This file is the live record of what is built. The plan, with every work package
 ## Current position
 
 - **Last updated:** 2026-12-12
-- **Milestone in progress:** M1 (v2, basic editing and MLLP)
+- **Milestone in progress:** M2 core (transforms, anonymisation and file transport); M1 waits only on the nightly fuzz run and the 8-core latency test
 - **First green build:** 2026-12-12. `./build.sh` passes: strict build, 350 tests and the Native AOT smoke test.
 - **M1 acceptance check:** 2026-12-12 (PR #3). 15 of 18 M1 packages are **Done**. Still open: WP-1.7 and WP-3.1 (first clean nightly fuzz run), WP-3.2 (p99 latency on 8 cores).
 - **External blocker:** none for M1 or the M2 core. The optional typed-models track needs the HL7 v2 database for WP-2.2 ([ADR-021](adr/0021-typed-models-optional.md)).
@@ -62,8 +62,8 @@ Needs only M1. Never reference a Model package from these.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3.4 ∥ | File transport | 1.6 | Not started | |  | |  |
-| 4.6 | Transform engine: schema, compiler, predicate language, atomic execution, dry run | 1.9 | Not started | |  | |  |
+| 3.4 ∥ | File transport | 1.6 | Tests pass | #4 | 2026-12-12 | Claude (M2 core thread) | `FileListener` (watcher plus polling, stability check, batch files, ACK files, archive, delete or quarantine with a value-free `.errors.txt`) and `FileMessageWriter` (atomic write). A failed file moves whole; accepted messages in it are not undone. Hosting registration comes with WP-3.6. Done when merged. |
+| 4.6 | Transform engine: schema, compiler, predicate language, atomic execution, dry run | 1.9 | Tests pass | #4 | 2026-12-12 | Claude (M2 core thread) | JSON only: YAML needs a package and an ADR. `map` and `replace` are rejected until WP-4.7. Atomic runs use the new `Hl7Message.CreateCheckpoint`/`RestoreCheckpoint`. Fuzz target `transform` added to the nightly job; an in-process mutation test runs in CI. AOT smoke app runs a transform. Done when merged. |
 | 4.7 ∥ | Value maps (memory, CSV with reload) and regex step | 4.6 | Not started | |  | |  |
 | 4.8 ∥ | Anonymisation package and `uk-test-data` profile | 4.6 | Not started | |  | |  |
 | 3.6 | Transforms as MLLP and file pipeline stages | 3.5, 4.6 | Not started | |  | |  |
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-12 | 4.6, 3.4 | Transform engine (`Mender.Hl7.V2.Transform`) and file transport (`Mender.Hl7.Transport.File`); edit checkpoints in V2; `hl7.transform.duration` and `hl7.file.files` metrics; `transform` fuzz target. Both Tests pass. | #4 |
 | 2026-12-12 | M1 | Acceptance check: public API and banned-API analyzers (ADR-022), package updates, Testing kit self-tests and golden-file helpers, golden ACKs, large-file, stale-handle, serializer, mutual TLS, chaos, timeout and telemetry tests, nightly fuzz and benchmark workflow, benchmark baselines. 15 packages Done (Verify dropped for built-in golden-file helpers). | #3 |
 | 2026-12-12 | 0.1, 1.9, M1 | First green build: fixed restore errors (NU1510, NU1701, NU1902/3), `ChangeEncodingCharacters` keeps value text, async disposal in a hosting test. M1 moved to Tests pass. | |
 | 2026-12-11 | 0.1 | Added `ArchitectureTests` enforcing ADR-021 (core never depends on optional typed-model packages). Written, not yet run. | |

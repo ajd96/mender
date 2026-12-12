@@ -1,6 +1,7 @@
 using System.Buffers;
 using Mender.Hl7.Transport.Mllp;
 using Mender.Hl7.V2;
+using Mender.Hl7.V2.Transform;
 using SharpFuzz;
 
 // Usage: Mender.Hl7.Fuzz <target>
@@ -8,6 +9,7 @@ using SharpFuzz;
 //   escape  escape and unescape round trip
 //   mllp    MLLP framer
 //   path    path parser
+//   transform  transform compiler, then the compiled transform on a synthetic message
 // Any exception other than the documented ones is a bug: the harness lets it escape so the fuzzer records a crash.
 var target = args.Length > 0 ? args[0] : "er7";
 
@@ -25,8 +27,11 @@ switch (target)
     case "path":
         Fuzzer.LibFuzzer.Run(FuzzPath);
         break;
+    case "transform":
+        Fuzzer.LibFuzzer.Run(FuzzTransform);
+        break;
     default:
-        Console.Error.WriteLine($"Unknown target '{target}'. Use er7, escape, mllp or path.");
+        Console.Error.WriteLine($"Unknown target '{target}'. Use er7, escape, mllp, path or transform.");
         return 1;
 }
 
@@ -91,4 +96,46 @@ static void FuzzPath(ReadOnlySpan<byte> data)
             throw new InvalidOperationException("Path did not round-trip.");
         }
     }
+}
+
+static void FuzzTransform(ReadOnlySpan<byte> data)
+{
+    var compiled = s_transformCompiler.Compile(data);
+    if (!compiled.IsSuccess)
+    {
+        return;
+    }
+
+    using var message = Hl7V2Parser.Default.Parse(FuzzMessages.Oru).Value!;
+    var before = message.ToEr7String();
+    var result = compiled.Value.Apply(message);
+
+    // A rejected transform must leave the message exactly as it was.
+    if (!result.Succeeded && message.ToEr7String() != before)
+    {
+        throw new InvalidOperationException("A rejected transform changed the message.");
+    }
+
+    _ = compiled.Value.DryRun(message);
+}
+
+internal static partial class Program
+{
+    private static readonly TransformCompiler s_transformCompiler = new(new TransformCompilerOptions
+    {
+        RegexTimeout = TimeSpan.FromMilliseconds(50),
+        DefaultBudget = new TransformBudget { MaxOperations = 2_000, MaxDuration = TimeSpan.FromSeconds(2) },
+    });
+}
+
+internal static class FuzzMessages
+{
+    // Synthetic data only.
+    public const string Oru =
+        "MSH|^~\\&|LAB|LABFAC|EPR|HOSP|20240502083000||ORU^R01|LAB00042|P|2.3\r" +
+        "PID|1||200002^^^LAB^MR~9990000018^^^NHS^NH||SAMPLE^JORDAN||19750615|F\r" +
+        "OBR|1|ORD1|FIL1|CBC^Full blood count^L|||20240502080000\r" +
+        "OBX|1|NM|HB^Haemoglobin^L||135|g/L|120-160|N|||F\r" +
+        "OBX|2|ST|NOTE^Note^L||Text \\F\\ here||||||F\r" +
+        "ZPI|1|LOCAL\r";
 }

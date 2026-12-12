@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ajd96/mender/schema/transform.schema.json",
+  "title": "Mender HL7 v2 transform",
+  "description": "A declarative transform for HL7 v2 messages (design section 8, ADR-018). TransformCompiler enforces these rules and also parses every path and condition.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transform", "steps"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "transform": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$" },
+    "description": { "type": "string" },
+    "appliesTo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "versions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "messageTypes": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "policy": { "enum": ["lenient", "strict"] },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxOperations": { "type": "integer", "minimum": 1 },
+        "maxDurationMs": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "steps": { "$ref": "#/$defs/steps" }
+  },
+  "$defs": {
+    "steps": { "type": "array", "items": { "$ref": "#/$defs/step" } },
+    "path": { "type": "string", "minLength": 1, "description": "A segment path such as PID-3[*].4.1 or OBX[2]-5." },
+    "segment": { "type": "string", "pattern": "^[A-Z0-9]{3}(\\[([1-9][0-9]*|\\*)\\])?$" },
+    "when": { "type": "string", "description": "A condition in the predicate language, e.g. OBX-2 == 'ST' and not exists PID-2.1" },
+    "name": { "type": "string" },
+    "step": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "properties": {
+        "set": {
+          "type": "object", "additionalProperties": false, "required": ["path", "value"],
+          "properties": { "path": { "$ref": "#/$defs/path" }, "value": { "type": "string" }, "raw": { "type": "boolean" }, "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" } }
+        },
+        "clear": { "$ref": "#/$defs/pathStep" },
+        "null": { "$ref": "#/$defs/pathStep" },
+        "copy": { "$ref": "#/$defs/copyStep" },
+        "move": { "$ref": "#/$defs/copyStep" },
+        "add": {
+          "type": "object", "additionalProperties": false, "required": ["segment"],
+          "properties": {
+            "segment": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+            "after": { "$ref": "#/$defs/segment" },
+            "before": { "$ref": "#/$defs/segment" },
+            "fields": { "type": "object", "additionalProperties": { "type": "string" } },
+            "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" }
+          }
+        },
+        "remove": {
+          "type": "object", "additionalProperties": false, "required": ["segment"],
+          "properties": { "segment": { "$ref": "#/$defs/segment" }, "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" } }
+        },
+        "moveSegment": {
+          "type": "object", "additionalProperties": false, "required": ["segment", "after"],
+          "properties": { "segment": { "$ref": "#/$defs/segment" }, "after": { "$ref": "#/$defs/segment" }, "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" } }
+        },
+        "forEach": {
+          "type": "object", "additionalProperties": false, "required": ["steps"],
+          "oneOf": [ { "required": ["segment"] }, { "required": ["path"] } ],
+          "properties": { "segment": { "$ref": "#/$defs/segment" }, "path": { "$ref": "#/$defs/path" }, "steps": { "$ref": "#/$defs/steps" }, "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" } }
+        },
+        "custom": {
+          "type": "object", "additionalProperties": false, "required": ["name"],
+          "properties": { "name": { "$ref": "#/$defs/name" }, "when": { "$ref": "#/$defs/when" } }
+        }
+      },
+      "additionalProperties": false
+    },
+    "pathStep": {
+      "type": "object", "additionalProperties": false, "required": ["path"],
+      "properties": { "path": { "$ref": "#/$defs/path" }, "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" } }
+    },
+    "copyStep": {
+      "type": "object", "additionalProperties": false, "required": ["from", "to"],
+      "properties": { "from": { "$ref": "#/$defs/path" }, "to": { "$ref": "#/$defs/path" }, "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" } }
+    }
+  }
+}

@@ -330,6 +330,8 @@ public sealed partial class Hl7Message
     public bool IsModified { get; }
     public IReadOnlyList<Hl7Change> Changes { get; }
     public void RevertAll();
+    public Hl7EditCheckpoint CreateCheckpoint();       // used by transforms for atomic runs
+    public void RestoreCheckpoint(Hl7EditCheckpoint checkpoint);
     public IReadOnlyHl7Message OriginalHeader { get; }
 }
 
@@ -392,7 +394,7 @@ Without a spec metadata package, edits use the lenient values for the checks tha
 
 ### Transforms (M2 core)
 
-`Mender.Hl7.V2.Transform` runs declarative rules that change many values at once. Rules are YAML or JSON, validated against a schema and compiled once into an AOT-safe plan.
+`Mender.Hl7.V2.Transform` runs declarative rules that change many values at once. Rules are JSON (comments and trailing commas allowed), validated against `schema/transform.schema.json` and compiled once into an AOT-safe plan. YAML would need a new package and an ADR, so it is not supported yet. The example below is shown in YAML for readability; [transforms/samples/lab-in-normalise.json](../../transforms/samples/lab-in-normalise.json) is a working JSON transform.
 
 ```yaml
 transform: lab-in-normalise
@@ -428,7 +430,12 @@ cmp   := path ('==' | '!=' | 'startsWith' | 'matches') literal
        | path 'in' '[' literal (',' literal)* ']'
 ```
 
-- A transform is atomic per message: if a step is rejected, the message reverts to its state before the transform.
+- A transform is atomic per message: if a step is rejected, the message reverts to its state before the transform. The engine uses `Hl7Message.CreateCheckpoint()` and `RestoreCheckpoint()`, which restore values, segments, delimiters, the change log and diagnostics.
+- `[*]` in a step's path runs the step once per match, and its `when` sees the current match. `forEach` takes `segment` (`"OBX"`) or a field path with `[*]` (`"PID-3[*]"`). Outside a loop, an unindexed segment in `remove` and `moveSegment` means every occurrence; elsewhere it means the first.
+- `exists` is true for a present value or HL7 null. Comparisons use the unescaped text; with a `[*]` path they are true when any value matches, and `!=` is the negation of `==`.
+- With `policy: strict`, a step that finds nothing to change rejects the transform and auto-expansion is off for the run; `lenient` (the default) skips such steps.
+- Changes are logged with the step's `name`, or `<transform>/steps[n].<kind>` when it has none. Diagnostics use the same location and never contain values.
+- `map` and `replace` arrive with WP-4.7; until then the compiler rejects them with `HL7V2-XFRM-0012`.
 - Regex steps use `RegexOptions.NonBacktracking` with a timeout, and each transform has a per-message budget for steps and time.
 - A dry run returns a change report (paths and kinds, no values) without modifying the message.
 - Transforms plug into the pipeline with `.UseTransform("lab-in-normalise")` on an MLLP or file listener, run before sending outbound, or are called directly with `ITransform.Apply(message)`.
@@ -510,6 +517,18 @@ Enhanced mode separates the commit ACK (CA) from the application ACK. The transp
 - Jittered retry, circuit breaker and connect timeout. HAPI only added a connect timeout in 2.6.0.
 
 **Kestrel adapter.** An optional `UseHl7Mllp()` on a `ConnectionHandler` lets ASP.NET Core hosts run MLLP.
+
+### File transport (M2 core)
+
+`Mender.Hl7.Transport.File` exchanges messages through directories.
+
+- **Inbound.** `FileListener` watches an inbox with a file system watcher and a polling fallback. A file is read once its size and write time have been stable for `StableFor`; hidden, `.tmp`, `.part` and `.filepart` files are skipped. Each file may hold one message, several messages or an FHS/BHS batch, streamed through the batch reader, so memory is bounded by the largest message.
+- Each message goes to the same `IHl7MessageHandler` as MLLP. `ConnectionId` is a short file ID; file names are never logged, because senders choose them and they can hold identifiers.
+- **ACKs.** With `AckDirectory` set, the ACKs for a file are written together to `<name>.ack.hl7`, honouring MSH-15 and MSH-16.
+- **Outcome.** When every message is accepted the file is archived (name collisions get a timestamp) or deleted. Otherwise the whole file moves to the error directory with `<name>.errors.txt`, which lists each problem by message number and code (`HL7-FILE-nnnn` or the parse code), never values. Accepted messages in a failed file are not undone; the ACK file shows each outcome.
+- A file that cannot be read or moved stays in the inbox and is retried on the next scan.
+- **Outbound.** `FileMessageWriter` writes each file under a hidden temporary name and renames it when complete, so receivers never see a partial file.
+- Hosting registration and transforms as a pipeline stage come with WP-3.6.
 
 ## 10. Deferred: FHIR, CDA and mapping
 
