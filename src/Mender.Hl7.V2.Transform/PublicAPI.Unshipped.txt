@@ -17,7 +17,6 @@ Mender.Hl7.V2.Transform.TransformCompiler
 Mender.Hl7.V2.Transform.TransformCompiler.Compile(System.ReadOnlySpan<byte> utf8Json) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.ITransform!>
 Mender.Hl7.V2.Transform.TransformCompiler.Compile(string! json) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.ITransform!>
 Mender.Hl7.V2.Transform.TransformCompiler.LoadFile(string! path) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.ITransform!>
-Mender.Hl7.V2.Transform.TransformCompiler.TransformCompiler(Mender.Hl7.V2.Transform.TransformCompilerOptions? options = null, System.Collections.Generic.IEnumerable<Mender.Hl7.V2.Transform.ITransformStep!>? customSteps = null) -> void
 Mender.Hl7.V2.Transform.TransformCompilerOptions
 Mender.Hl7.V2.Transform.TransformCompilerOptions.DefaultBudget.get -> Mender.Hl7.V2.Transform.TransformBudget!
 Mender.Hl7.V2.Transform.TransformCompilerOptions.DefaultBudget.init -> void
@@ -59,7 +58,6 @@ const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.NestingTooDeep = "HL7V2-X
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.NotApplicable = "HL7V2-XFRM-0107" -> string!
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.OperationBudgetExceeded = "HL7V2-XFRM-0103" -> string!
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.RegexTimeout = "HL7V2-XFRM-0105" -> string!
-const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.StepNotAvailable = "HL7V2-XFRM-0012" -> string!
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.StepRejected = "HL7V2-XFRM-0101" -> string!
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.TargetNotFound = "HL7V2-XFRM-0102" -> string!
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.TimeBudgetExceeded = "HL7V2-XFRM-0104" -> string!
@@ -70,3 +68,46 @@ const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.UntrustedLocation = "HL7V
 override Mender.Hl7.V2.Transform.TransformResult.ToString() -> string!
 static Mender.Hl7.V2.Transform.TransformBudget.Default.get -> Mender.Hl7.V2.Transform.TransformBudget!
 static Mender.Hl7.V2.Transform.TransformCompilerOptions.Default.get -> Mender.Hl7.V2.Transform.TransformCompilerOptions!
+Mender.Hl7.V2.Transform.CsvValueMap
+Mender.Hl7.V2.Transform.CsvValueMap.Count.get -> int
+Mender.Hl7.V2.Transform.CsvValueMap.LastReloadDiagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.V2.Transform.CsvValueMap.LoadCount.get -> int
+Mender.Hl7.V2.Transform.CsvValueMap.Name.get -> string!
+Mender.Hl7.V2.Transform.CsvValueMap.Reload() -> bool
+Mender.Hl7.V2.Transform.CsvValueMap.TryGetValue(string! key, out string! value) -> bool
+Mender.Hl7.V2.Transform.CsvValueMapOptions
+Mender.Hl7.V2.Transform.CsvValueMapOptions.CsvValueMapOptions() -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.HasHeader.get -> bool
+Mender.Hl7.V2.Transform.CsvValueMapOptions.HasHeader.init -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.IgnoreCase.get -> bool
+Mender.Hl7.V2.Transform.CsvValueMapOptions.IgnoreCase.init -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.KeyColumn.get -> int
+Mender.Hl7.V2.Transform.CsvValueMapOptions.KeyColumn.init -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.MaxFileBytes.get -> long
+Mender.Hl7.V2.Transform.CsvValueMapOptions.MaxFileBytes.init -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.ReloadCheckInterval.get -> System.TimeSpan
+Mender.Hl7.V2.Transform.CsvValueMapOptions.ReloadCheckInterval.init -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.Separator.get -> char
+Mender.Hl7.V2.Transform.CsvValueMapOptions.Separator.init -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.TimeProvider.get -> System.TimeProvider!
+Mender.Hl7.V2.Transform.CsvValueMapOptions.TimeProvider.init -> void
+Mender.Hl7.V2.Transform.CsvValueMapOptions.ValueColumn.get -> int
+Mender.Hl7.V2.Transform.CsvValueMapOptions.ValueColumn.init -> void
+Mender.Hl7.V2.Transform.IValueMap
+Mender.Hl7.V2.Transform.IValueMap.Name.get -> string!
+Mender.Hl7.V2.Transform.IValueMap.TryGetValue(string! key, out string! value) -> bool
+Mender.Hl7.V2.Transform.InMemoryValueMap
+Mender.Hl7.V2.Transform.InMemoryValueMap.Count.get -> int
+Mender.Hl7.V2.Transform.InMemoryValueMap.InMemoryValueMap(string! name, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, string!>>! entries, bool ignoreCase = false) -> void
+Mender.Hl7.V2.Transform.InMemoryValueMap.Name.get -> string!
+Mender.Hl7.V2.Transform.InMemoryValueMap.TryGetValue(string! key, out string! value) -> bool
+Mender.Hl7.V2.Transform.TransformCompiler.TransformCompiler(Mender.Hl7.V2.Transform.TransformCompilerOptions? options = null, System.Collections.Generic.IEnumerable<Mender.Hl7.V2.Transform.ITransformStep!>? customSteps = null, System.Collections.Generic.IEnumerable<Mender.Hl7.V2.Transform.IValueMap!>? valueMaps = null) -> void
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.UnknownValueMap = "HL7V2-XFRM-0012" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueMapDuplicateKey = "HL7V2-XFRM-0202" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueMapInvalid = "HL7V2-XFRM-0201" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueMapTooLarge = "HL7V2-XFRM-0203" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueMapUnreadable = "HL7V2-XFRM-0204" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueNotMapped = "HL7V2-XFRM-0108" -> string!
+override Mender.Hl7.V2.Transform.CsvValueMap.ToString() -> string!
+override Mender.Hl7.V2.Transform.InMemoryValueMap.ToString() -> string!
+static Mender.Hl7.V2.Transform.CsvValueMap.Load(string! name, string! path, Mender.Hl7.V2.Transform.CsvValueMapOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.CsvValueMap!>

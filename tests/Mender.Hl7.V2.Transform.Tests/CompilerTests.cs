@@ -11,7 +11,7 @@ public class CompilerTests
     public void Sample_transform_compiles()
     {
         var json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "samples", "lab-in-normalise.json"));
-        var result = _compiler.Compile(json);
+        var result = SampleCompiler().Compile(json);
         Assert.True(result.IsSuccess, string.Join("; ", result.Diagnostics));
         Assert.Equal("lab-in-normalise", result.Value.Name);
     }
@@ -82,8 +82,13 @@ public class CompilerTests
     [InlineData("""{"transform":"t","steps":[{"forEach":{"path":"PID-3","steps":[]}}]}""", TransformDiagnosticCodes.InvalidPath)]
     [InlineData("""{"transform":"t","steps":[{"forEach":{"segment":"OBX"}}]}""", TransformDiagnosticCodes.MissingProperty)]
     [InlineData("""{"transform":"t","steps":[{"custom":{"name":"nope"}}]}""", TransformDiagnosticCodes.UnknownCustomStep)]
-    [InlineData("""{"transform":"t","steps":[{"map":{"path":"PID-3.4","table":"x"}}]}""", TransformDiagnosticCodes.StepNotAvailable)]
-    [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"x","with":""}}]}""", TransformDiagnosticCodes.StepNotAvailable)]
+    [InlineData("""{"transform":"t","steps":[{"map":{"path":"PID-3.4","table":"x"}}]}""", TransformDiagnosticCodes.UnknownValueMap)]
+    [InlineData("""{"transform":"t","steps":[{"map":{"path":"PID-3.4"}}]}""", TransformDiagnosticCodes.MissingProperty)]
+    [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"x"}}]}""", TransformDiagnosticCodes.MissingProperty)]
+    [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"(?=x)","with":""}}]}""", TransformDiagnosticCodes.InvalidRegex)]
+    [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"(x","with":""}}]}""", TransformDiagnosticCodes.InvalidRegex)]
+    [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"x","with":"","flags":"i"}}]}""", TransformDiagnosticCodes.UnknownProperty)]
+    [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX[+]-5","pattern":"x","with":""}}]}""", TransformDiagnosticCodes.InvalidPath)]
     public void Invalid_definitions_are_rejected_with_a_stable_code(string json, string code)
     {
         var result = _compiler.Compile(json);

@@ -32,6 +32,10 @@ internal static class TestSupport
 
     public static ITransform Steps(string steps, string extra = "") => Compile(Definition(steps, extra));
 
+    /// <summary>A compiler with the value map the sample transform uses.</summary>
+    public static TransformCompiler SampleCompiler() =>
+        new(valueMaps: [new InMemoryValueMap("facility-codes", new Dictionary<string, string> { ["LAB"] = "PATH-LAB" })]);
+
     public static IReadOnlyList<string> Codes(Result<ITransform> result) => result.Diagnostics.Select(d => d.Code).ToList();
 }
 

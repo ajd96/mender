@@ -71,6 +71,22 @@
           "oneOf": [ { "required": ["segment"] }, { "required": ["path"] } ],
           "properties": { "segment": { "$ref": "#/$defs/segment" }, "path": { "$ref": "#/$defs/path" }, "steps": { "$ref": "#/$defs/steps" }, "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" } }
         },
+        "map": {
+          "type": "object", "additionalProperties": false, "required": ["path", "table"],
+          "properties": {
+            "path": { "$ref": "#/$defs/path" }, "table": { "type": "string" },
+            "onMissing": { "enum": ["keep", "clear", "null", "default", "reject"] }, "default": { "type": "string" },
+            "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" }
+          }
+        },
+        "replace": {
+          "type": "object", "additionalProperties": false, "required": ["path", "pattern", "with"],
+          "properties": {
+            "path": { "$ref": "#/$defs/path" }, "pattern": { "type": "string", "description": "A .NET regular expression, run in non-backtracking mode with a timeout." },
+            "with": { "type": "string", "description": "Replacement text; $1 and ${name} refer to groups." },
+            "when": { "$ref": "#/$defs/when" }, "name": { "$ref": "#/$defs/name" }
+          }
+        },
         "custom": {
           "type": "object", "additionalProperties": false, "required": ["name"],
           "properties": { "name": { "$ref": "#/$defs/name" }, "when": { "$ref": "#/$defs/when" } }

@@ -1,8 +1,8 @@
 namespace Mender.Hl7.V2.Transform;
 
 /// <summary>
-/// Stable diagnostic codes for transforms. Codes 0001 to 0099 come from compiling or loading a definition;
-/// codes 0100 and above come from running one.
+/// Stable diagnostic codes for transforms. Codes 0001 to 0099 come from compiling or loading a definition,
+/// codes 0100 to 0199 from running one, and codes 0200 and above from loading value maps.
 /// </summary>
 public static class TransformDiagnosticCodes
 {
@@ -39,8 +39,8 @@ public static class TransformDiagnosticCodes
     /// <summary>A <c>custom</c> step names a step that is not registered.</summary>
     public const string UnknownCustomStep = "HL7V2-XFRM-0011";
 
-    /// <summary>The step kind is planned but not available in this version (<c>map</c> and <c>replace</c>).</summary>
-    public const string StepNotAvailable = "HL7V2-XFRM-0012";
+    /// <summary>A <c>map</c> step names a value map that is not registered.</summary>
+    public const string UnknownValueMap = "HL7V2-XFRM-0012";
 
     /// <summary><c>forEach</c> steps are nested more deeply than <see cref="TransformCompilerOptions.MaxNesting"/>.</summary>
     public const string NestingTooDeep = "HL7V2-XFRM-0013";
@@ -62,6 +62,21 @@ public static class TransformDiagnosticCodes
 
     /// <summary>A custom step reported a failure.</summary>
     public const string CustomStepFailed = "HL7V2-XFRM-0106";
+
+    /// <summary>A <c>map</c> step with <c>onMissing: reject</c> found a value that is not in its table.</summary>
+    public const string ValueNotMapped = "HL7V2-XFRM-0108";
+
+    /// <summary>A value map file is not valid CSV, or a row has too few columns.</summary>
+    public const string ValueMapInvalid = "HL7V2-XFRM-0201";
+
+    /// <summary>A key appears on more than one row of a value map file.</summary>
+    public const string ValueMapDuplicateKey = "HL7V2-XFRM-0202";
+
+    /// <summary>A value map file is larger than its configured limit.</summary>
+    public const string ValueMapTooLarge = "HL7V2-XFRM-0203";
+
+    /// <summary>A value map file could not be read on reload; the previous table stays in use.</summary>
+    public const string ValueMapUnreadable = "HL7V2-XFRM-0204";
 
     /// <summary>The message's version or type is not in the transform's <c>appliesTo</c>; nothing was changed.</summary>
     public const string NotApplicable = "HL7V2-XFRM-0107";
