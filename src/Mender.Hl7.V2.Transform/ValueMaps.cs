@@ -230,7 +230,14 @@ public sealed class CsvValueMap : IValueMap
             return Result<Snapshot>.Failure(Hl7Diagnostic.Error(TransformDiagnosticCodes.ValueMapTooLarge, "The value map file is larger than the configured limit."));
         }
 
-        var text = System.IO.File.ReadAllText(path, Encoding.UTF8);
+        // Share delete and write access, so a deployment tool can replace the file (write, then rename over it)
+        // while it is being read; on Windows a plain read would block that rename.
+        string text;
+        using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+        using (var reader = new StreamReader(stream, Encoding.UTF8, detectEncodingFromByteOrderMarks: true))
+        {
+            text = reader.ReadToEnd();
+        }
         var comparer = options.IgnoreCase ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
         var entries = new Dictionary<string, string>(comparer);
         var errors = new List<Hl7Diagnostic>();
