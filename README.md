@@ -15,12 +15,12 @@ The design, the plan and the decision records are in [docs/design/system-design.
 | `Mender.Hl7.V2.Ack` | ACK generation, original and enhanced mode, version-correct MSA and ERR. |
 | `Mender.Hl7.Transport.Mllp` | MLLP server and client over TCP, TLS and mutual TLS. |
 | `Mender.Hl7.Hosting` | Dependency injection, hosted MLLP listeners, named clients, health checks. |
-| `Mender.Hl7.V2.Transform` | Declarative JSON transforms with conditions, compiled once; atomic per message, with dry runs. (M2 core, preview) |
+| `Mender.Hl7.V2.Transform` | Declarative JSON transforms with conditions, value maps (in memory or CSV) and regex replacement, compiled once; atomic per message, with dry runs. (M2 core, preview) |
 | `Mender.Hl7.Transport.File` | File-drop exchange: watched inbox, ACK files, archive and quarantine; atomic outbound writes. (M2 core, preview) |
 | `Mender.Hl7.Testing` | Synthetic messages and round-trip assertions for your own tests. |
 | `tools/Mender.Hl7.Analyzers` | `MENDER001` (message content logged) and `MENDER002` (EditResult ignored), shipped inside `Mender.Hl7.V2`. |
 
-The M2 core is under way: the transform engine and file transport are built; value maps, anonymisation and pipeline stages come next. Typed per-version models, validation and v2.xml are optional packages that the core never depends on; they need the HL7 v2 database, which the code generator imports.
+The M2 core is under way: the transform engine, value maps and file transport are built; anonymisation and pipeline stages come next. Typed per-version models, validation and v2.xml are optional packages that the core never depends on; they need the HL7 v2 database, which the code generator imports.
 
 ## Requirements
 

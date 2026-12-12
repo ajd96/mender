@@ -89,7 +89,7 @@ public sealed class LoaderAndFuzzTests : IDisposable
         };
         const string alphabet = "{}[]\",:'()*+-.0123456789 abcdeinorstwxzMSHPIDOBXZAB=!";
         var random = new Random(4242);
-        var compiler = new TransformCompiler();
+        var compiler = SampleCompiler();
         var compiled = 0;
         for (var i = 0; i < 3000; i++)
         {

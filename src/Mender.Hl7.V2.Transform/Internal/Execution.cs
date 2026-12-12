@@ -472,3 +472,152 @@ internal sealed class CustomStep(string location, string label, Predicate? when,
         return result.Succeeded || context.Reject(result, TransformDiagnosticCodes.CustomStepFailed, "A custom step reported a failure.");
     }
 }
+
+internal enum MissingValueAction
+{
+    Keep,
+    Clear,
+    Null,
+    Default,
+    Reject,
+}
+
+/// <summary>
+/// The base for steps that rewrite each addressed value's plain text. Empty and HL7-null values are left alone;
+/// an unchanged result is not written, so it adds nothing to the change log.
+/// </summary>
+internal abstract class RewriteStep(string location, string label, Predicate? when, Hl7Path path)
+    : StepNode(location, label, when)
+{
+    protected override bool Execute(ExecutionContext context, Scope? scope)
+    {
+        var message = context.Message;
+        var targets = PathResolver.Targets(message, path, scope);
+        if (targets.Count == 0)
+        {
+            return NothingFound(context);
+        }
+
+        foreach (var target in targets)
+        {
+            if (!Applies(context, Bind(scope, target)))
+            {
+                if (context.Failed)
+                {
+                    return false;
+                }
+
+                continue;
+            }
+
+            var current = message.Get(target.Segment, target.Relative);
+            if (current.State != Hl7ValueState.Present)
+            {
+                continue;
+            }
+
+            if (!context.Tick())
+            {
+                return false;
+            }
+
+            if (!Rewrite(context, current.Text, out var replacement, out var action))
+            {
+                return false;
+            }
+
+            EditResult result;
+            switch (action)
+            {
+                case MissingValueAction.Keep:
+                    continue;
+                case MissingValueAction.Clear:
+                    result = message.Clear(target.Segment, target.Relative);
+                    break;
+                case MissingValueAction.Null:
+                    result = message.SetNull(target.Segment, target.Relative);
+                    break;
+                default:
+                    if (string.Equals(replacement, current.Text, StringComparison.Ordinal))
+                    {
+                        continue;
+                    }
+
+                    result = replacement!.Length == 0
+                        ? message.Clear(target.Segment, target.Relative)
+                        : message.Set(target.Segment, target.Relative, replacement);
+                    break;
+            }
+
+            if (!result.Succeeded)
+            {
+                return context.Reject(result);
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Computes the new text. <paramref name="action"/> is <see cref="MissingValueAction.Default"/> to write
+    /// <paramref name="replacement"/>, or another action. Returns false (after failing the run) to reject.
+    /// </summary>
+    protected abstract bool Rewrite(ExecutionContext context, string text, out string? replacement, out MissingValueAction action);
+}
+
+/// <summary><c>map</c>: replaces each value through a lookup table.</summary>
+internal sealed class MapStep(
+    string location,
+    string label,
+    Predicate? when,
+    Hl7Path path,
+    IValueMap table,
+    MissingValueAction onMissing,
+    string? defaultValue)
+    : RewriteStep(location, label, when, path)
+{
+    protected override bool Rewrite(ExecutionContext context, string text, out string? replacement, out MissingValueAction action)
+    {
+        if (table.TryGetValue(text, out var mapped))
+        {
+            replacement = mapped;
+            action = MissingValueAction.Default;
+            return true;
+        }
+
+        replacement = defaultValue;
+        action = onMissing;
+        if (onMissing == MissingValueAction.Reject)
+        {
+            return context.Fail(Hl7Diagnostic.Error(
+                TransformDiagnosticCodes.ValueNotMapped,
+                "A value is not in the step's value map.",
+                context.CurrentLocation));
+        }
+
+        return true;
+    }
+}
+
+/// <summary><c>replace</c>: a regular expression replacement within each value's plain text.</summary>
+internal sealed class ReplaceStep(string location, string label, Predicate? when, Hl7Path path, System.Text.RegularExpressions.Regex regex, string with)
+    : RewriteStep(location, label, when, path)
+{
+    protected override bool Rewrite(ExecutionContext context, string text, out string? replacement, out MissingValueAction action)
+    {
+        action = MissingValueAction.Default;
+        try
+        {
+            replacement = regex.Replace(text, with);
+            return true;
+        }
+        catch (System.Text.RegularExpressions.RegexMatchTimeoutException)
+        {
+            replacement = null;
+            return context.Fail(Hl7Diagnostic.Error(
+                TransformDiagnosticCodes.RegexTimeout,
+                "A regular expression in a replace step timed out.",
+                context.CurrentLocation));
+        }
+    }
+}

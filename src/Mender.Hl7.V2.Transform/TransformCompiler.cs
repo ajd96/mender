@@ -20,13 +20,23 @@ public sealed class TransformCompiler
 
     private readonly TransformCompilerOptions _options;
     private readonly Dictionary<string, ITransformStep> _customSteps = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, IValueMap> _valueMaps = new(StringComparer.Ordinal);
 
     /// <summary>Creates a compiler.</summary>
     /// <param name="options">Limits and trusted locations; <see cref="TransformCompilerOptions.Default"/> when null.</param>
     /// <param name="customSteps">Steps that <c>custom</c> may name.</param>
-    /// <exception cref="ArgumentException">Two custom steps have the same name.</exception>
-    public TransformCompiler(TransformCompilerOptions? options = null, IEnumerable<ITransformStep>? customSteps = null)
+    /// <param name="valueMaps">Tables that <c>map</c> may name.</param>
+    /// <exception cref="ArgumentException">Two custom steps, or two value maps, have the same name.</exception>
+    public TransformCompiler(TransformCompilerOptions? options = null, IEnumerable<ITransformStep>? customSteps = null, IEnumerable<IValueMap>? valueMaps = null)
     {
+        foreach (var map in valueMaps ?? [])
+        {
+            if (!_valueMaps.TryAdd(map.Name, map))
+            {
+                throw new ArgumentException($"Two value maps are named '{map.Name}'.", nameof(valueMaps));
+            }
+        }
+
         _options = options ?? TransformCompilerOptions.Default;
         foreach (var step in customSteps ?? [])
         {
@@ -370,10 +380,84 @@ public sealed class TransformCompiler
                     return new CustomStep(at, name, when, step);
                 }
 
+                case "map":
+                    return CompileMap(body, at, label, when);
+
                 default:
-                    Error(TransformDiagnosticCodes.StepNotAvailable, "map and replace steps are not available yet (WP-4.7).", at);
-                    return null;
+                    return CompileReplace(body, at, label, when);
             }
+        }
+
+        private MapStep? CompileMap(JsonElement body, string at, string label, Predicate? when)
+        {
+            CheckProperties(body, at, ["path", "table", "onMissing", "default", "when", "name"]);
+            var path = RequiredPath(body, "path", at, allowAppend: false);
+            var tableName = RequiredString(body, "table", at);
+            IValueMap? table = null;
+            if (tableName is not null && !compiler._valueMaps.TryGetValue(tableName, out table))
+            {
+                Error(TransformDiagnosticCodes.UnknownValueMap, "No value map with this name is registered.", at + ".table");
+            }
+
+            var onMissing = MissingValueAction.Keep;
+            switch (OptionalString(body, "onMissing", at))
+            {
+                case null:
+                case "keep":
+                    break;
+                case "clear":
+                    onMissing = MissingValueAction.Clear;
+                    break;
+                case "null":
+                    onMissing = MissingValueAction.Null;
+                    break;
+                case "default":
+                    onMissing = MissingValueAction.Default;
+                    break;
+                case "reject":
+                    onMissing = MissingValueAction.Reject;
+                    break;
+                default:
+                    Error(TransformDiagnosticCodes.InvalidPropertyValue, "onMissing must be 'keep', 'clear', 'null', 'default' or 'reject'.", at + ".onMissing");
+                    break;
+            }
+
+            var defaultValue = OptionalString(body, "default", at);
+            if ((onMissing == MissingValueAction.Default) != (defaultValue is not null))
+            {
+                Error(TransformDiagnosticCodes.InvalidPropertyValue, "'default' is required with onMissing 'default' and allowed only with it.", at);
+                return null;
+            }
+
+            return path is null || table is null ? null : new MapStep(at, label, when, path, table, onMissing, defaultValue);
+        }
+
+        private ReplaceStep? CompileReplace(JsonElement body, string at, string label, Predicate? when)
+        {
+            CheckProperties(body, at, ["path", "pattern", "with", "when", "name"]);
+            var path = RequiredPath(body, "path", at, allowAppend: false);
+            var pattern = RequiredString(body, "pattern", at);
+            var with = RequiredString(body, "with", at);
+            System.Text.RegularExpressions.Regex? regex = null;
+            if (pattern is not null)
+            {
+                if (pattern.Length > Options.MaxPredicateLength)
+                {
+                    Error(TransformDiagnosticCodes.InvalidRegex, "The pattern is longer than the configured limit.", at + ".pattern");
+                }
+                else if (!RegexFactory.TryCreate(pattern, Options.RegexTimeout, out regex))
+                {
+                    Error(TransformDiagnosticCodes.InvalidRegex, "The pattern is not a valid non-backtracking regular expression.", at + ".pattern");
+                    regex = null;
+                }
+                else if (with is not null && !IsValidReplacement(regex, with))
+                {
+                    Error(TransformDiagnosticCodes.InvalidRegex, "The replacement text is not valid for this pattern.", at + ".with");
+                    regex = null;
+                }
+            }
+
+            return path is null || regex is null || with is null ? null : new ReplaceStep(at, label, when, path, regex, with);
         }
 
         private AddSegmentStep? CompileAdd(JsonElement body, string at, string label, Predicate? when)
@@ -651,6 +735,19 @@ public sealed class TransformCompiler
 
         private void Error(string code, string message, string? location) =>
             Errors.Add(Hl7Diagnostic.Error(code, message, location));
+
+        private static bool IsValidReplacement(System.Text.RegularExpressions.Regex regex, string with)
+        {
+            try
+            {
+                _ = regex.Replace(string.Empty, with);
+                return true;
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
+        }
 
         private static bool IsValidName(string name)
         {

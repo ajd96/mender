@@ -6,9 +6,11 @@
   "policy": "lenient",
   "steps": [
     { "set":    { "path": "MSH-5", "value": "EPR" } },
+    { "map":    { "path": "PID-3[*].4.1", "table": "facility-codes", "onMissing": "keep" } },
     { "copy":   { "from": "PID-3[1].1", "to": "PID-2.1", "when": "not exists PID-2.1" } },
     { "null":   { "path": "PID-13", "when": "PID-13 == 'UNKNOWN'" } },
     { "set":    { "path": "OBX[*]-11", "value": "C", "when": "OBX-11 == 'F' and OBX-8 in ['H', 'L', 'HH', 'LL']" } },
+    { "replace": { "path": "OBX[*]-5", "pattern": "\\s+$", "with": "", "when": "OBX-2 == 'ST'" } },
     { "remove": { "segment": "ZPI" } },
     { "forEach": {
         "segment": "OBX",

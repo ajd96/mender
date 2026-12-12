@@ -121,11 +121,13 @@ static void FuzzTransform(ReadOnlySpan<byte> data)
 
 internal static partial class Program
 {
-    private static readonly TransformCompiler s_transformCompiler = new(new TransformCompilerOptions
-    {
-        RegexTimeout = TimeSpan.FromMilliseconds(50),
-        DefaultBudget = new TransformBudget { MaxOperations = 2_000, MaxDuration = TimeSpan.FromSeconds(2) },
-    });
+    private static readonly TransformCompiler s_transformCompiler = new(
+        new TransformCompilerOptions
+        {
+            RegexTimeout = TimeSpan.FromMilliseconds(50),
+            DefaultBudget = new TransformBudget { MaxOperations = 2_000, MaxDuration = TimeSpan.FromSeconds(2) },
+        },
+        valueMaps: [new InMemoryValueMap("facility-codes", new Dictionary<string, string> { ["LAB"] = "PATH-LAB", ["NHS"] = "NHS|E" })]);
 }
 
 internal static class FuzzMessages

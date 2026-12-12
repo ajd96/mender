@@ -261,13 +261,14 @@ public class StepTests
     [Fact]
     public void Sample_transform_normalises_a_lab_result()
     {
-        var transform = new TransformCompiler().Compile(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "samples", "lab-in-normalise.json"))).Value!;
+        var transform = SampleCompiler().Compile(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "samples", "lab-in-normalise.json"))).Value!;
         using var message = Oru();
         var result = transform.Apply(message, TestContext.Current.CancellationToken);
 
         Assert.Equal(TransformOutcome.Applied, result.Outcome);
         Assert.Equal("EPR", message.Get("MSH-5").Text);
         Assert.Equal("200002", message.Get("PID-2.1").Text);
+        Assert.Equal("PATH-LAB", message.Get("PID-3.4.1").Text);
         Assert.Equal("UCUM", message.Get("OBX[1]-6.3").Text);
         Assert.Equal("UCUM", message.Get("OBX[2]-6.3").Text);
         Assert.Equal("F", message.Get("OBX[1]-11").Text);

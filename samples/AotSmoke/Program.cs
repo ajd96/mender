@@ -45,7 +45,7 @@ foreach (var text in SyntheticMessages.All)
 }
 
 // WP-4.6: compile and run a transform, with no typed-model package in the app.
-var transform = new TransformCompiler().Compile("""
+var transform = new TransformCompiler(valueMaps: [new InMemoryValueMap("facilities", new Dictionary<string, string> { ["LAB"] = "PATH-LAB" })]).Compile("""
     {
       "transform": "aot-smoke",
       "appliesTo": { "messageTypes": ["ORU^R01"] },
@@ -53,7 +53,9 @@ var transform = new TransformCompiler().Compile("""
         { "set": { "path": "MSH-5", "value": "EPR" } },
         { "forEach": { "segment": "OBX", "when": "OBX-2 == 'NM' and OBX-3.1 in ['HB', 'WBC']", "steps": [
           { "set": { "path": "OBX-6.3", "value": "UCUM" } } ] } },
-        { "copy": { "from": "PID-3.1", "to": "PID-2.1", "when": "not exists PID-2.1" } }
+        { "copy": { "from": "PID-3.1", "to": "PID-2.1", "when": "not exists PID-2.1" } },
+        { "map": { "path": "PID-3.4", "table": "facilities" } },
+        { "replace": { "path": "OBX[*]-6.1", "pattern": "^(\\d+)\\*(\\d+)/L$", "with": "$1e$2/l" } }
       ]
     }
     """);
@@ -61,7 +63,8 @@ Check(transform.IsSuccess, "transform compiles");
 using (var oru = Hl7V2Parser.Default.Parse(SyntheticMessages.OruR01V23).Value!)
 {
     var applied = transform.Value!.Apply(oru);
-    Check(applied.Outcome == TransformOutcome.Applied && applied.Changes.Count == 4, "transform applies");
+    Check(applied.Outcome == TransformOutcome.Applied && applied.Changes.Count == 6, "transform applies");
+    Check(oru.Get("PID-3.4").Text == "PATH-LAB" && oru.Get("OBX[2]-6.1").Text == "10e9/l", "map and replace");
     Check(oru.Get("OBX[2]-6.3").Text == "UCUM" && oru.Get("PID-2.1").Text == "200002", "transform result");
     var rejected = new TransformCompiler().Compile("""{"transform":"r","steps":[{"set":{"path":"MSH-6","value":"X"}},{"set":{"path":"PID-5.1","value":"\"\""}}]}""").Value!.Apply(oru);
     Check(rejected.Outcome == TransformOutcome.Rejected && oru.Get("MSH-6").Text == "HOSP", "transform rollback");
