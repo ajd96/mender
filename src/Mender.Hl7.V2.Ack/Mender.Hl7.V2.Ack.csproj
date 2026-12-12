@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>HL7 v2 acknowledgement (ACK) generation: original and enhanced modes, version-correct MSA and ERR segments.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mender.Hl7.V2.Ack.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    NF-AOT-01 gate: `dotnet publish -c Release` must produce a native executable with zero trim/AOT warnings,
+    and running it must print "AOT smoke test passed".
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2.Ack\Mender.Hl7.V2.Ack.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Transport.Mllp\Mender.Hl7.Transport.Mllp.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
+  </ItemGroup>
+</Project>
