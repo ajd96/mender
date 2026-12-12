@@ -174,3 +174,67 @@ public class AckBenchmarks
         return ack.ControlId;
     }
 }
+
+/// <summary>
+/// NF-PERF-02 indicator: messages per second through a loopback MLLP server with ACKs, from 16 concurrent
+/// pooled client connections. Throughput = OperationsPerInvoke / Mean. The target (20,000/s) is for 8 cores.
+/// </summary>
+[MemoryDiagnoser]
+public class MllpThroughputBenchmarks
+{
+    private const int Clients = 16;
+    private const int PerClient = 250;
+
+    private sealed class AcceptAll : IHl7MessageHandler
+    {
+        public ValueTask<HandlerResult> HandleAsync(Hl7InboundContext context, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(HandlerResult.Accept());
+    }
+
+    private Mender.Hl7.Transport.Mllp.MllpServer _server = null!;
+    private Mender.Hl7.Transport.Mllp.MllpClient[] _clients = [];
+    private Hl7Message _message = null!;
+
+    [GlobalSetup]
+    public void Setup()
+    {
+        _server = new Mender.Hl7.Transport.Mllp.MllpServer(
+            new Mender.Hl7.Transport.Mllp.MllpServerOptions { BindAddress = "127.0.0.1", Port = 0, Tls = Mender.Hl7.Transport.Mllp.TlsMode.None },
+            new AcceptAll());
+        _server.StartAsync(CancellationToken.None).GetAwaiter().GetResult();
+        _clients = Enumerable.Range(0, Clients)
+            .Select(_ => new Mender.Hl7.Transport.Mllp.MllpClient(new Mender.Hl7.Transport.Mllp.MllpClientOptions
+            {
+                Host = "127.0.0.1",
+                Port = _server.LocalEndPoint!.Port,
+                Tls = Mender.Hl7.Transport.Mllp.TlsMode.None,
+            }))
+            .ToArray();
+        _message = Hl7V2Parser.Default.Parse(SyntheticMessages.OruR01V23).Value!;
+    }
+
+    [GlobalCleanup]
+    public void Cleanup()
+    {
+        foreach (var client in _clients)
+        {
+            client.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        }
+
+        _server.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        _message.Dispose();
+    }
+
+    [Benchmark(OperationsPerInvoke = Clients * PerClient)]
+    public async Task SendWithAck()
+    {
+        await Task.WhenAll(_clients.Select(async client =>
+        {
+            for (var i = 0; i < PerClient; i++)
+            {
+                var result = await client.SendAndReceiveAckAsync(_message, CancellationToken.None).ConfigureAwait(false);
+                result.Value!.Dispose();
+            }
+        })).ConfigureAwait(false);
+    }
+}

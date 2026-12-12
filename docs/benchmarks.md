@@ -15,10 +15,11 @@ Measured with BenchmarkDotNet 0.15.8 `--job short` on .NET 10.0.1xx, Linux x64, 
 | – | `WriteBenchmarks.WriteUnedited` | 305 ns | 2.02 KB | – | – |
 | – | `EditBenchmarks.TenEdits` (10 Set calls) | 21 µs | 17.6 KB | – | – |
 | – | `AckBenchmarks.CreateAck` | 6.9 µs | 15.9 KB | – | – |
+| NF-PERF-02 (throughput part) | `MllpThroughputBenchmarks.SendWithAck` (16 clients, loopback, plain TCP) | 12.9 µs per message, about 77,000 messages/s | 22.9 KB | ≥ 20,000 messages/s on 8 cores | Yes on 4 cores, with client and server sharing them |
 
 NF-EDIT-01 (untouched segments and fields stay byte-identical) is a correctness property; it is checked by the edit property tests, not a benchmark.
 
-NF-PERF-02 (20,000 messages per second with ACK on 8 cores) has no benchmark yet. It needs an 8-core load test, which is part of WP-3.2's acceptance.
+NF-PERF-02 also asks for p99 ACK latency under 5 ms at a steady 5,000 messages per second. That needs a paced load test with latency percentiles, which is not written yet; BenchmarkDotNet reports means, not percentiles under a fixed rate.
 
 ## How to run
 

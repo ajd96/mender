@@ -10,6 +10,7 @@
     <ProjectReference Include="..\..\src\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
     <ProjectReference Include="..\..\src\Mender.Hl7.V2.Ack\Mender.Hl7.V2.Ack.csproj" />
     <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Transport.Mllp\Mender.Hl7.Transport.Mllp.csproj" />
   </ItemGroup>
 
   <ItemGroup>
