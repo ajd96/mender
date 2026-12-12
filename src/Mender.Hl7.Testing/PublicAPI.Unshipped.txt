@@ -15,3 +15,16 @@ static Mender.Hl7.Testing.SyntheticMessages.All.get -> System.Collections.Generi
 static Mender.Hl7.Testing.SyntheticMessages.BatchFile.get -> string!
 static Mender.Hl7.Testing.SyntheticMessages.CustomDelimiters.get -> string!
 static Mender.Hl7.Testing.SyntheticMessages.OruR01V23.get -> string!
+Mender.Hl7.Testing.Hl7Snapshot
+Mender.Hl7.Testing.Hl7SnapshotOptions
+Mender.Hl7.Testing.Hl7SnapshotOptions.Hl7SnapshotOptions() -> void
+Mender.Hl7.Testing.Hl7SnapshotOptions.ScrubVolatileHeaderFields.get -> bool
+Mender.Hl7.Testing.Hl7SnapshotOptions.ScrubVolatileHeaderFields.init -> void
+const Mender.Hl7.Testing.Hl7Assert.AcceptGoldenFilesVariable = "MENDER_ACCEPT_GOLDEN" -> string!
+const Mender.Hl7.Testing.Hl7Snapshot.ScrubbedControlId = "{MSH-10}" -> string!
+const Mender.Hl7.Testing.Hl7Snapshot.ScrubbedDateTime = "{MSH-7}" -> string!
+static Mender.Hl7.Testing.Hl7Assert.MatchesGoldenFile(Mender.Hl7.V2.IReadOnlyHl7Message! actual, string! goldenPath, Mender.Hl7.Testing.Hl7SnapshotOptions? options = null) -> void
+static Mender.Hl7.Testing.Hl7Assert.MatchesGoldenFile(string! snapshotText, string! goldenPath) -> void
+static Mender.Hl7.Testing.Hl7Snapshot.ToText(Mender.Hl7.V2.IReadOnlyHl7Message! message, Mender.Hl7.Testing.Hl7SnapshotOptions? options = null) -> string!
+static Mender.Hl7.Testing.Hl7Snapshot.ToText(string! er7, Mender.Hl7.Testing.Hl7SnapshotOptions? options = null) -> string!
+static Mender.Hl7.Testing.Hl7SnapshotOptions.Default.get -> Mender.Hl7.Testing.Hl7SnapshotOptions!

@@ -29,9 +29,6 @@
   </ItemGroup>
 
   <ItemGroup Label="Test">
-    <!-- ADR-022: snapshot helpers in Mender.Hl7.Testing.Verify. -->
-    <PackageVersion Include="Verify" Version="33.9.0" />
-    <PackageVersion Include="Verify.XunitV3" Version="33.9.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />

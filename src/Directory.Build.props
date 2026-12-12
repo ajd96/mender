@@ -26,7 +26,6 @@
   <!--
     ADR-022: every public API change is recorded in PublicAPI.Unshipped.txt (RS0016),
     and the banned-API list in eng/BannedSymbols.txt applies to runtime packages (RS0030).
-    A project sets Hl7BannedApis=false to opt out (test-time packages only).
     RS0026/RS0027 (overloads with optional parameters) are off until the public API review
     in WP-8.4: the current overloads follow the API sketches in design section 13.
   -->
@@ -39,7 +38,7 @@
     <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
   </ItemGroup>
 
-  <ItemGroup Condition="'$(Hl7BannedApis)' != 'false'">
+  <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
     <AdditionalFiles Include="$(RepositoryRoot)eng/BannedSymbols.txt" />
   </ItemGroup>
