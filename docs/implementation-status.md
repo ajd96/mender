@@ -36,7 +36,7 @@ Use only these values in the Status column.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Written | | 2026-12-11 | | PublicApiAnalyzers not enabled yet: seed `PublicAPI.Shipped.txt` after the first green build. |
+| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | In progress | | 2026-12-12 | Claude (project thread) | PublicApiAnalyzers not enabled yet: seed `PublicAPI.Shipped.txt` after the first green build. |
 | 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Written | | 2026-12-11 | | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. |
 | 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | Written | | 2026-12-11 | | `SyntheticMessages`, `Hl7Assert`. Verify snapshot helpers not added yet. |
 | 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | Written | | 2026-12-11 | | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list not added yet. |
