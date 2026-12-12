@@ -205,6 +205,64 @@ public class EditTests
     }
 
     [Fact]
+    public void Stale_handles_throw_on_every_use_and_leave_the_message_unchanged()
+    {
+        using var m = TestSupport.Adt();
+        m.TryGetSegment("NK1", 1, out var nk1);
+        m.TryGetSegment("PID", 1, out var pid);
+        m.RemoveSegment(nk1).EnsureSucceeded();
+        var before = m.ToEr7String();
+
+        Assert.False(m.Contains(nk1));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.Get(nk1, "1"));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.GetSegmentText(nk1));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.Set(nk1, "2.1", "X"));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.SetNull(nk1, "2"));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.Clear(nk1, "2"));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.InsertSegmentAfter(nk1, "ZZZ"));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.InsertSegmentBefore(nk1, "ZZZ"));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.MoveSegment(nk1, pid));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.MoveSegment(pid, nk1));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.RemoveSegment(nk1));
+        Assert.Equal(before, m.ToEr7String());
+    }
+
+    [Fact]
+    public void Handles_to_added_segments_go_stale_after_RevertAll()
+    {
+        using var m = TestSupport.Adt();
+        var added = m.AddSegment("ZAB").Handle;
+        Assert.True(m.Contains(added));
+        m.RevertAll();
+        Assert.False(m.Contains(added));
+        Assert.Throws<Hl7StaleReferenceException>(() => m.Get(added, "1"));
+        Assert.Equal(Original, m.ToEr7String());
+    }
+
+    [Fact]
+    public void Structural_edits_in_a_clone_never_reach_the_source()
+    {
+        using var m = TestSupport.Adt();
+        m.TryGetSegment("NK1", 1, out var nk1);
+        m.TryGetSegment("MSH", 1, out var msh);
+        using var clone = m.Clone();
+
+        clone.RemoveSegment(nk1).EnsureSucceeded();
+        clone.InsertSegmentAfter(msh, "ZCL").Set("1", "CLONE");
+        clone.ChangeEncodingCharacters(new EncodingCharacters('!', '@', '#', '$', '%')).EnsureSucceeded();
+
+        Assert.True(m.Contains(nk1));
+        Assert.Equal(Original, m.ToEr7String());
+        Assert.Throws<Hl7StaleReferenceException>(() => clone.Get(nk1, "1"));
+
+        // And the other way round: source edits never reach the clone.
+        using var second = m.Clone();
+        m.RemoveSegment(nk1).EnsureSucceeded();
+        Assert.True(second.Contains(nk1));
+        Assert.Equal(Original, second.ToEr7String());
+    }
+
+    [Fact]
     public void Segment_handles_survive_edits_elsewhere()
     {
         using var m = TestSupport.Adt();
