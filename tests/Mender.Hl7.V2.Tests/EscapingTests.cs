@@ -10,6 +10,20 @@ public class EscapingTests
         Assert.Equal(@"a\F\b\S\c\R\d\E\e\T\f", Hl7Escaping.Escape("a|b^c~d\\e&f", D));
     }
 
+    [Theory]
+    [InlineData(@"a\F\b\S\c", "a|b^c")]           // old delimiters are plain text under the new set
+    [InlineData(@"a\F\b@c", @"a|b$S$c")]            // literal clash with a new delimiter is escaped
+    [InlineData(@"\E\", @"\")]                      // old escape character becomes literal text
+    [InlineData(@"line\.br\next", @"line$.br$next")] // formatting escapes keep their content
+    [InlineData(@"\X0D\", @"$X0D$")]                 // hex escapes keep their content
+    public void ConvertDelimiters_keeps_the_text_and_re_escapes(string raw, string expected)
+    {
+        var to = new EncodingCharacters('!', '@', '#', '$', '%');
+        var converted = Hl7Escaping.ConvertDelimiters(raw, D, to);
+        Assert.Equal(expected, converted);
+        Assert.Equal(Hl7Escaping.Unescape(raw, D), Hl7Escaping.Unescape(converted, to));
+    }
+
     [Fact]
     public void Escape_turns_line_breaks_into_hex_so_values_never_end_a_segment()
     {
@@ -92,14 +106,6 @@ public class EscapingTests
     public void ToHtml_renders_formatting_and_encodes_text()
     {
         Assert.Equal("a&lt;b <strong>bold</strong><br/>next", Hl7Escaping.ToHtml(@"a<b \H\bold\N\\.br\next", D));
-    }
-
-    [Fact]
-    public void ConvertDelimiters_keeps_escape_meaning_and_escapes_new_clashes()
-    {
-        var to = new EncodingCharacters('!', '@', '#', '$', '%');
-        // '\F\' stays an escaped field separator; a literal '@' must now be escaped.
-        Assert.Equal("a$F$b$S$c", Hl7Escaping.ConvertDelimiters(@"a\F\b@c", D, to));
     }
 
     [Fact]

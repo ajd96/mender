@@ -247,7 +247,9 @@ public class EditTests
         var text = m.ToEr7String();
         Assert.StartsWith("MSH!@#$%!SENDAPP!SENDFAC!", text, StringComparison.Ordinal);
         Assert.Equal("TESTPATIENT", m.Get("PID-5.1").Text);
-        Assert.Equal("Value with $F$ and $S$ escapes", m.Get("OBX-5").Raw);
+        // | and ^ are no longer delimiters, so the old \F\ and \S\ escapes become literal text and the value is unchanged.
+        Assert.Equal("Value with | and ^ escapes", m.Get("OBX-5").Raw);
+        Assert.Equal("Value with | and ^ escapes", m.Get("OBX-5").Text);
 
         using var reparsed = TestSupport.Parse(text);
         using var original = TestSupport.Adt();

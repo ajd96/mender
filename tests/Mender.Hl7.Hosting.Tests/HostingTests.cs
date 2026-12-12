@@ -80,7 +80,7 @@ public class HostingTests
     }
 
     [Fact]
-    public void Named_clients_are_resolved_by_key()
+    public async Task Named_clients_are_resolved_by_key()
     {
         var services = new ServiceCollection();
         services.AddLogging();
@@ -90,7 +90,8 @@ public class HostingTests
             o.Port = 2575;
             o.Tls = TlsMode.None;
         });
-        using var provider = services.BuildServiceProvider();
+        // MllpClient is IAsyncDisposable only, so the provider must be disposed asynchronously.
+        await using var provider = services.BuildServiceProvider();
         Assert.IsType<MllpClient>(provider.GetRequiredKeyedService<IMllpClient>("pas-out"));
     }
 }
