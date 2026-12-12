@@ -1,0 +1,137 @@
+#nullable enable
+Mender.Hl7.V2.Anonymisation.AnonymisationAction
+Mender.Hl7.V2.Anonymisation.AnonymisationAction.Drop = 4 -> Mender.Hl7.V2.Anonymisation.AnonymisationAction
+Mender.Hl7.V2.Anonymisation.AnonymisationAction.Generalise = 2 -> Mender.Hl7.V2.Anonymisation.AnonymisationAction
+Mender.Hl7.V2.Anonymisation.AnonymisationAction.Pseudonymise = 0 -> Mender.Hl7.V2.Anonymisation.AnonymisationAction
+Mender.Hl7.V2.Anonymisation.AnonymisationAction.Redact = 3 -> Mender.Hl7.V2.Anonymisation.AnonymisationAction
+Mender.Hl7.V2.Anonymisation.AnonymisationAction.ShiftDate = 1 -> Mender.Hl7.V2.Anonymisation.AnonymisationAction
+Mender.Hl7.V2.Anonymisation.AnonymisationDiagnosticCodes
+Mender.Hl7.V2.Anonymisation.AnonymisationKey
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.<Clone>$() -> Mender.Hl7.V2.Anonymisation.AnonymisationLeak!
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.AnonymisationLeak(string! Location, Mender.Hl7.V2.Anonymisation.LeakCategory Category) -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.Category.get -> Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.Category.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.Deconstruct(out string! Location, out Mender.Hl7.V2.Anonymisation.LeakCategory Category) -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.Equals(Mender.Hl7.V2.Anonymisation.AnonymisationLeak? other) -> bool
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.Location.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymisationLeak.Location.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationProfile
+Mender.Hl7.V2.Anonymisation.AnonymisationProfile.AllowedZSegments.get -> System.Collections.Generic.IReadOnlySet<string!>!
+Mender.Hl7.V2.Anonymisation.AnonymisationProfile.AnonymisationProfile(string! name, System.Collections.Generic.IEnumerable<Mender.Hl7.V2.Anonymisation.AnonymisationRule!>! rules, bool removeZSegments = true, System.Collections.Generic.IEnumerable<string!>? allowedZSegments = null) -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationProfile.Name.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymisationProfile.RemoveZSegments.get -> bool
+Mender.Hl7.V2.Anonymisation.AnonymisationProfile.Rules.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Anonymisation.AnonymisationRule!>!
+Mender.Hl7.V2.Anonymisation.AnonymisationResult
+Mender.Hl7.V2.Anonymisation.AnonymisationResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.V2.Anonymisation.AnonymisationResult.Leaks.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Anonymisation.AnonymisationLeak!>!
+Mender.Hl7.V2.Anonymisation.AnonymisationResult.Profile.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymisationResult.RuleCounts.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount!>!
+Mender.Hl7.V2.Anonymisation.AnonymisationResult.SegmentsRemoved.get -> int
+Mender.Hl7.V2.Anonymisation.AnonymisationResult.Succeeded.get -> bool
+Mender.Hl7.V2.Anonymisation.AnonymisationRule
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.<Clone>$() -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.Action.get -> Mender.Hl7.V2.Anonymisation.AnonymisationAction
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.ConditionPath.get -> string?
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.ConditionValues.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.Equals(Mender.Hl7.V2.Anonymisation.AnonymisationRule? other) -> bool
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.GeneraliseMode.get -> Mender.Hl7.V2.Anonymisation.GeneraliseMode
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.Label.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.LeakCategory.get -> Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.Path.get -> Mender.Hl7.V2.Hl7Path?
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.RedactionText.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.SegmentId.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.When(string! relativePath, params string![]! values) -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+Mender.Hl7.V2.Anonymisation.AnonymisationRule.WithLeakCategory(Mender.Hl7.V2.Anonymisation.LeakCategory category) -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.<Clone>$() -> Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount!
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.AnonymisationRuleCount(string! Rule, int Count) -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.Count.get -> int
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.Count.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.Deconstruct(out string! Rule, out int Count) -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.Equals(Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount? other) -> bool
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.Rule.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.Rule.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationStep
+Mender.Hl7.V2.Anonymisation.AnonymisationStep.AnonymisationStep(Mender.Hl7.V2.Anonymisation.Anonymiser! anonymiser, string! name = "anonymise") -> void
+Mender.Hl7.V2.Anonymisation.AnonymisationStep.Execute(Mender.Hl7.V2.Hl7Message! message, System.Threading.CancellationToken cancellationToken) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Anonymisation.AnonymisationStep.Name.get -> string!
+Mender.Hl7.V2.Anonymisation.Anonymiser
+Mender.Hl7.V2.Anonymisation.Anonymiser.Anonymise(Mender.Hl7.V2.Hl7Message! message) -> Mender.Hl7.V2.Anonymisation.AnonymisationResult!
+Mender.Hl7.V2.Anonymisation.Anonymiser.Anonymiser(Mender.Hl7.V2.Anonymisation.AnonymisationProfile! profile, Mender.Hl7.V2.Anonymisation.AnonymiserOptions! options) -> void
+Mender.Hl7.V2.Anonymisation.Anonymiser.Profile.get -> Mender.Hl7.V2.Anonymisation.AnonymisationProfile!
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.AnonymiserOptions(Mender.Hl7.V2.Anonymisation.AnonymisationKey! key) -> void
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.Key.get -> Mender.Hl7.V2.Anonymisation.AnonymisationKey!
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.LeakCheck.get -> bool
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.LeakCheck.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.MaxDateShiftDays.get -> int
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.MaxDateShiftDays.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.MinimumLeakWordLength.get -> int
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.MinimumLeakWordLength.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.NhsNumberRange.get -> Mender.Hl7.V2.Anonymisation.NhsNumberRange?
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.NhsNumberRange.init -> void
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.PatientIdentifierPath.get -> string!
+Mender.Hl7.V2.Anonymisation.AnonymiserOptions.PatientIdentifierPath.init -> void
+Mender.Hl7.V2.Anonymisation.GeneraliseMode
+Mender.Hl7.V2.Anonymisation.GeneraliseMode.DateToYear = 0 -> Mender.Hl7.V2.Anonymisation.GeneraliseMode
+Mender.Hl7.V2.Anonymisation.GeneraliseMode.PostcodeToOutwardCode = 1 -> Mender.Hl7.V2.Anonymisation.GeneraliseMode
+Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.LeakCategory.BirthDate = 4 -> Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.LeakCategory.Identifier = 1 -> Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.LeakCategory.Name = 2 -> Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.LeakCategory.None = 0 -> Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.LeakCategory.Postcode = 3 -> Mender.Hl7.V2.Anonymisation.LeakCategory
+Mender.Hl7.V2.Anonymisation.NhsNumberRange
+Mender.Hl7.V2.Anonymisation.NhsNumberRange.<Clone>$() -> Mender.Hl7.V2.Anonymisation.NhsNumberRange!
+Mender.Hl7.V2.Anonymisation.NhsNumberRange.Equals(Mender.Hl7.V2.Anonymisation.NhsNumberRange? other) -> bool
+Mender.Hl7.V2.Anonymisation.NhsNumberRange.First.get -> long
+Mender.Hl7.V2.Anonymisation.NhsNumberRange.Last.get -> long
+Mender.Hl7.V2.Anonymisation.NhsNumberRange.NhsNumberRange(long first, long last) -> void
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions.AdditionalRules.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Anonymisation.AnonymisationRule!>!
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions.AdditionalRules.init -> void
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions.AllowedZSegments.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions.AllowedZSegments.init -> void
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions.PseudonymiseStaff.get -> bool
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions.PseudonymiseStaff.init -> void
+Mender.Hl7.V2.Anonymisation.UkTestDataOptions.UkTestDataOptions() -> void
+const Mender.Hl7.V2.Anonymisation.AnonymisationDiagnosticCodes.EditFailed = "HL7V2-ANON-0005" -> string!
+const Mender.Hl7.V2.Anonymisation.AnonymisationDiagnosticCodes.InvalidDate = "HL7V2-ANON-0002" -> string!
+const Mender.Hl7.V2.Anonymisation.AnonymisationDiagnosticCodes.InvalidPostcode = "HL7V2-ANON-0004" -> string!
+const Mender.Hl7.V2.Anonymisation.AnonymisationDiagnosticCodes.LeakDetected = "HL7V2-ANON-0001" -> string!
+const Mender.Hl7.V2.Anonymisation.AnonymisationDiagnosticCodes.NoPatientIdentifier = "HL7V2-ANON-0003" -> string!
+const Mender.Hl7.V2.Anonymisation.AnonymisationKey.MinimumLength = 32 -> int
+const Mender.Hl7.V2.Anonymisation.AnonymisationRule.DefaultRedaction = "REDACTED" -> string!
+override Mender.Hl7.V2.Anonymisation.AnonymisationKey.ToString() -> string!
+override Mender.Hl7.V2.Anonymisation.AnonymisationLeak.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Anonymisation.AnonymisationLeak.GetHashCode() -> int
+override Mender.Hl7.V2.Anonymisation.AnonymisationLeak.ToString() -> string!
+override Mender.Hl7.V2.Anonymisation.AnonymisationResult.ToString() -> string!
+override Mender.Hl7.V2.Anonymisation.AnonymisationRule.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Anonymisation.AnonymisationRule.GetHashCode() -> int
+override Mender.Hl7.V2.Anonymisation.AnonymisationRule.ToString() -> string!
+override Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.GetHashCode() -> int
+override Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.ToString() -> string!
+override Mender.Hl7.V2.Anonymisation.NhsNumberRange.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Anonymisation.NhsNumberRange.GetHashCode() -> int
+override Mender.Hl7.V2.Anonymisation.NhsNumberRange.ToString() -> string!
+static Mender.Hl7.V2.Anonymisation.AnonymisationKey.CreateRandom() -> Mender.Hl7.V2.Anonymisation.AnonymisationKey!
+static Mender.Hl7.V2.Anonymisation.AnonymisationKey.FromBase64(string! base64) -> Mender.Hl7.V2.Anonymisation.AnonymisationKey!
+static Mender.Hl7.V2.Anonymisation.AnonymisationKey.FromBytes(System.ReadOnlySpan<byte> key) -> Mender.Hl7.V2.Anonymisation.AnonymisationKey!
+static Mender.Hl7.V2.Anonymisation.AnonymisationLeak.operator !=(Mender.Hl7.V2.Anonymisation.AnonymisationLeak? left, Mender.Hl7.V2.Anonymisation.AnonymisationLeak? right) -> bool
+static Mender.Hl7.V2.Anonymisation.AnonymisationLeak.operator ==(Mender.Hl7.V2.Anonymisation.AnonymisationLeak? left, Mender.Hl7.V2.Anonymisation.AnonymisationLeak? right) -> bool
+static Mender.Hl7.V2.Anonymisation.AnonymisationProfile.UkTestData(Mender.Hl7.V2.Anonymisation.UkTestDataOptions? options = null) -> Mender.Hl7.V2.Anonymisation.AnonymisationProfile!
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.Drop(string! path) -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.DropSegment(string! segmentId) -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.Generalise(string! path, Mender.Hl7.V2.Anonymisation.GeneraliseMode mode) -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.Pseudonymise(string! path) -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.Redact(string! path, string! text = "REDACTED") -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.ShiftDate(string! path) -> Mender.Hl7.V2.Anonymisation.AnonymisationRule!
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.operator !=(Mender.Hl7.V2.Anonymisation.AnonymisationRule? left, Mender.Hl7.V2.Anonymisation.AnonymisationRule? right) -> bool
+static Mender.Hl7.V2.Anonymisation.AnonymisationRule.operator ==(Mender.Hl7.V2.Anonymisation.AnonymisationRule? left, Mender.Hl7.V2.Anonymisation.AnonymisationRule? right) -> bool
+static Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.operator !=(Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount? left, Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount? right) -> bool
+static Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount.operator ==(Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount? left, Mender.Hl7.V2.Anonymisation.AnonymisationRuleCount? right) -> bool
+static Mender.Hl7.V2.Anonymisation.NhsNumberRange.operator !=(Mender.Hl7.V2.Anonymisation.NhsNumberRange? left, Mender.Hl7.V2.Anonymisation.NhsNumberRange? right) -> bool
+static Mender.Hl7.V2.Anonymisation.NhsNumberRange.operator ==(Mender.Hl7.V2.Anonymisation.NhsNumberRange? left, Mender.Hl7.V2.Anonymisation.NhsNumberRange? right) -> bool

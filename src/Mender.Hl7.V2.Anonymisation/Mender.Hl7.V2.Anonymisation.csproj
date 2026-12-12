@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Turns live-shaped HL7 v2 messages into test data: keyed, shape-keeping pseudonyms, per-patient date shifting, generalisation, redaction, a uk-test-data profile and a leak check.</Description>
+    <PackageTags>$(PackageTags);anonymisation;pseudonymisation;test-data</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mender.Hl7.V2.Transform\Mender.Hl7.V2.Transform.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mender.Hl7.V2.Anonymisation.Tests" />
+  </ItemGroup>
+</Project>

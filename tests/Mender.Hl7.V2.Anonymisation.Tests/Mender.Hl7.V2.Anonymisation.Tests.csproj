@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2.Anonymisation\Mender.Hl7.V2.Anonymisation.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
+  </ItemGroup>
+</Project>
