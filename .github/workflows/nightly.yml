@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [er7, escape, mllp, path]
+        target: [er7, escape, mllp, path, transform]
     env:
       DOTNET_NOLOGO: true
       DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -38,6 +38,7 @@ jobs:
           dotnet publish fuzz/Mender.Hl7.Fuzz -c Release -o fuzz/out
           sharpfuzz fuzz/out/Mender.Hl7.V2.dll
           sharpfuzz fuzz/out/Mender.Hl7.Transport.Mllp.dll
+          sharpfuzz fuzz/out/Mender.Hl7.V2.Transform.dll
           curl -sSL -o libfuzzer-dotnet https://github.com/Metalnem/libfuzzer-dotnet/releases/latest/download/libfuzzer-dotnet-ubuntu
           chmod +x libfuzzer-dotnet
 

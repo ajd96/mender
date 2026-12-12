@@ -53,3 +53,4 @@ static Mender.Hl7.MaskingPhiRedactor.Instance.get -> Mender.Hl7.MaskingPhiRedact
 static Mender.Hl7.Result<T>.Failure(Mender.Hl7.Hl7Diagnostic! diagnostic) -> Mender.Hl7.Result<T>
 static Mender.Hl7.Result<T>.Failure(System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>! diagnostics) -> Mender.Hl7.Result<T>
 static Mender.Hl7.Result<T>.Success(T value, System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>? diagnostics = null) -> Mender.Hl7.Result<T>
+static Mender.Hl7.Hl7Telemetry.TransformDuration.get -> System.Diagnostics.Metrics.Histogram<double>!

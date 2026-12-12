@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Declarative HL7 v2 transforms: JSON rules compiled once into an AOT-safe plan, a small predicate language, atomic execution per message and dry runs.</Description>
+    <PackageTags>$(PackageTags);transform</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- JSON Schema for editors and CI checks of transform files. -->
+    <None Include="schema\transform.schema.json" Pack="true" PackagePath="content\schema\" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mender.Hl7.V2.Transform.Tests" />
+  </ItemGroup>
+</Project>

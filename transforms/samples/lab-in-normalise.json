@@ -1,0 +1,19 @@
+{
+  "$schema": "../../src/Mender.Hl7.V2.Transform/schema/transform.schema.json",
+  "transform": "lab-in-normalise",
+  "description": "Normalises inbound lab results before they reach the EPR.",
+  "appliesTo": { "versions": ["2.3", "2.4", "2.5.1"], "messageTypes": ["ORU^R01"] },
+  "policy": "lenient",
+  "steps": [
+    { "set":    { "path": "MSH-5", "value": "EPR" } },
+    { "copy":   { "from": "PID-3[1].1", "to": "PID-2.1", "when": "not exists PID-2.1" } },
+    { "null":   { "path": "PID-13", "when": "PID-13 == 'UNKNOWN'" } },
+    { "set":    { "path": "OBX[*]-11", "value": "C", "when": "OBX-11 == 'F' and OBX-8 in ['H', 'L', 'HH', 'LL']" } },
+    { "remove": { "segment": "ZPI" } },
+    { "forEach": {
+        "segment": "OBX",
+        "when": "OBX-2 == 'NM'",
+        "steps": [ { "set": { "path": "OBX-6.3", "value": "UCUM", "when": "exists OBX-6.1" } } ]
+    } }
+  ]
+}
