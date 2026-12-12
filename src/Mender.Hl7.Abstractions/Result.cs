@@ -36,9 +36,11 @@ public readonly struct Result<T>
     {
         get
         {
-            foreach (var d in Diagnostics)
+            // Indexed loop: enumerating through the interface would allocate.
+            var diagnostics = Diagnostics;
+            for (var i = 0; i < diagnostics.Count; i++)
             {
-                if (d.Severity == Hl7DiagnosticSeverity.Error)
+                if (diagnostics[i].Severity == Hl7DiagnosticSeverity.Error)
                 {
                     return true;
                 }
