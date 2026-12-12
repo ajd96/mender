@@ -1,0 +1,483 @@
+#nullable enable
+const Mender.Hl7.V2.Hl7ErrorCodes.ApplicationInternalError = "207" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.ApplicationRecordLocked = "206" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.DataTypeError = "102" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.DuplicateKeyIdentifier = "205" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.RequiredFieldMissing = "101" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.SegmentSequenceError = "100" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.Success = "0" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.TableValueNotFound = "103" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.UnknownKeyIdentifier = "204" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.UnsupportedEventCode = "201" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.UnsupportedMessageType = "200" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.UnsupportedProcessingId = "202" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.UnsupportedVersionId = "203" -> string!
+const Mender.Hl7.V2.Hl7ErrorCodes.ValueTooLong = "104" -> string!
+const Mender.Hl7.V2.Hl7Escaping.MaxFormattingExpansion = 64 -> int
+const Mender.Hl7.V2.Hl7Path.All = -1 -> int
+const Mender.Hl7.V2.Hl7Path.Append = -2 -> int
+const Mender.Hl7.V2.Hl7Path.Unspecified = 0 -> int
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.AutoExpansionDisabled = "HL7V2-EDIT-0004" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.BatchSegmentIgnored = "HL7V2-PARSE-0012" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.DelimiterFieldNotSettable = "HL7V2-EDIT-0002" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.EmptyInput = "HL7V2-PARSE-0001" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.GroupPathUnsupported = "HL7V2-PATH-0002" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.InvalidDelimiters = "HL7V2-PARSE-0003" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.InvalidEncodingCharacters = "HL7V2-EDIT-0010" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.InvalidPath = "HL7V2-PATH-0001" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.InvalidSegmentId = "HL7V2-PARSE-0004" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.InvalidSegmentIdForEdit = "HL7V2-EDIT-0008" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.InvalidTargetLevel = "HL7V2-EDIT-0012" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.LeadingContentSkipped = "HL7V2-PARSE-0011" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.LiteralNullInSet = "HL7V2-EDIT-0003" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.MessageTooLarge = "HL7V2-PARSE-0006" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.MissingFieldSeparator = "HL7V2-PARSE-0013" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.MissingMsh = "HL7V2-PARSE-0002" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.MissingVersion = "HL7V2-PARSE-0009" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.MshNotMovable = "HL7V2-EDIT-0007" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.NonStandardTerminator = "HL7V2-PARSE-0005" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.RawValueInvalidAtLevel = "HL7V2-EDIT-0005" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.RepetitionOutOfRange = "HL7V2-EDIT-0011" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.SegmentNotFound = "HL7V2-EDIT-0001" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.TooManyFields = "HL7V2-PARSE-0008" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.TooManyRepetitions = "HL7V2-EDIT-0009" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.TooManySegments = "HL7V2-PARSE-0007" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.UnknownCharacterSet = "HL7V2-PARSE-0010" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.UnsupportedVersion = "HL7V2-PARSE-0014" -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.WildcardNotAllowed = "HL7V2-EDIT-0006" -> string!
+const Mender.Hl7.V2.Hl7Value.NullLiteral = "\"\"" -> string!
+Mender.Hl7.V2.ChangeLogOptions
+Mender.Hl7.V2.ChangeLogOptions.CaptureValues.get -> bool
+Mender.Hl7.V2.ChangeLogOptions.CaptureValues.init -> void
+Mender.Hl7.V2.ChangeLogOptions.ChangeLogOptions() -> void
+Mender.Hl7.V2.ChangeLogOptions.Redactor.get -> Mender.Hl7.IPhiRedactor!
+Mender.Hl7.V2.ChangeLogOptions.Redactor.init -> void
+Mender.Hl7.V2.ChangeLogOptions.Step.get -> string?
+Mender.Hl7.V2.ChangeLogOptions.Step.init -> void
+Mender.Hl7.V2.DefaultCharsetEscapeDecoder
+Mender.Hl7.V2.DefaultCharsetEscapeDecoder.Decode(System.ReadOnlySpan<byte> bytes) -> string!
+Mender.Hl7.V2.DefaultCharsetEscapeDecoder.DefaultCharsetEscapeDecoder() -> void
+Mender.Hl7.V2.EditPolicy
+Mender.Hl7.V2.EditPolicy.AutoExpand.get -> bool
+Mender.Hl7.V2.EditPolicy.AutoExpand.init -> void
+Mender.Hl7.V2.EditPolicy.EditPolicy() -> void
+Mender.Hl7.V2.EditPolicy.TreatLiteralNullAsSetNull.get -> bool
+Mender.Hl7.V2.EditPolicy.TreatLiteralNullAsSetNull.init -> void
+Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.EditResult.Deconstruct(out bool Succeeded, out Mender.Hl7.Hl7Diagnostic? Diagnostic) -> void
+Mender.Hl7.V2.EditResult.Diagnostic.get -> Mender.Hl7.Hl7Diagnostic?
+Mender.Hl7.V2.EditResult.Diagnostic.init -> void
+Mender.Hl7.V2.EditResult.EditResult() -> void
+Mender.Hl7.V2.EditResult.EditResult(bool Succeeded, Mender.Hl7.Hl7Diagnostic? Diagnostic) -> void
+Mender.Hl7.V2.EditResult.EnsureSucceeded() -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.EditResult.Equals(Mender.Hl7.V2.EditResult other) -> bool
+Mender.Hl7.V2.EditResult.Succeeded.get -> bool
+Mender.Hl7.V2.EditResult.Succeeded.init -> void
+Mender.Hl7.V2.EncodingCharacters
+Mender.Hl7.V2.EncodingCharacters.Component.get -> char
+Mender.Hl7.V2.EncodingCharacters.Component.init -> void
+Mender.Hl7.V2.EncodingCharacters.Deconstruct(out char Field, out char Component, out char Repetition, out char Escape, out char SubComponent, out char? Truncation) -> void
+Mender.Hl7.V2.EncodingCharacters.EncodingCharacters() -> void
+Mender.Hl7.V2.EncodingCharacters.EncodingCharacters(char Field, char Component, char Repetition, char Escape, char SubComponent, char? Truncation = null) -> void
+Mender.Hl7.V2.EncodingCharacters.Equals(Mender.Hl7.V2.EncodingCharacters other) -> bool
+Mender.Hl7.V2.EncodingCharacters.Escape.get -> char
+Mender.Hl7.V2.EncodingCharacters.Escape.init -> void
+Mender.Hl7.V2.EncodingCharacters.Field.get -> char
+Mender.Hl7.V2.EncodingCharacters.Field.init -> void
+Mender.Hl7.V2.EncodingCharacters.IsDelimiter(char c) -> bool
+Mender.Hl7.V2.EncodingCharacters.IsValid(out string? error) -> bool
+Mender.Hl7.V2.EncodingCharacters.Msh2.get -> string!
+Mender.Hl7.V2.EncodingCharacters.Repetition.get -> char
+Mender.Hl7.V2.EncodingCharacters.Repetition.init -> void
+Mender.Hl7.V2.EncodingCharacters.SubComponent.get -> char
+Mender.Hl7.V2.EncodingCharacters.SubComponent.init -> void
+Mender.Hl7.V2.EncodingCharacters.Truncation.get -> char?
+Mender.Hl7.V2.EncodingCharacters.Truncation.init -> void
+Mender.Hl7.V2.Er7WriteOptions
+Mender.Hl7.V2.Er7WriteOptions.Er7WriteOptions() -> void
+Mender.Hl7.V2.Er7WriteOptions.SegmentTerminator.get -> string!
+Mender.Hl7.V2.Er7WriteOptions.SegmentTerminator.init -> void
+Mender.Hl7.V2.Er7WriteOptions.TerminateLastSegment.get -> bool?
+Mender.Hl7.V2.Er7WriteOptions.TerminateLastSegment.init -> void
+Mender.Hl7.V2.EscapeMode
+Mender.Hl7.V2.EscapeMode.Escape = 0 -> Mender.Hl7.V2.EscapeMode
+Mender.Hl7.V2.EscapeMode.Raw = 1 -> Mender.Hl7.V2.EscapeMode
+Mender.Hl7.V2.HandlerResult
+Mender.Hl7.V2.HandlerResult.CustomAck.get -> Mender.Hl7.V2.IReadOnlyHl7Message?
+Mender.Hl7.V2.HandlerResult.ErrorCode.get -> string!
+Mender.Hl7.V2.HandlerResult.ErrorText.get -> string?
+Mender.Hl7.V2.HandlerResult.Outcome.get -> Mender.Hl7.V2.Hl7Outcome
+Mender.Hl7.V2.Hl7Change
+Mender.Hl7.V2.Hl7Change.<Clone>$() -> Mender.Hl7.V2.Hl7Change!
+Mender.Hl7.V2.Hl7Change.Deconstruct(out Mender.Hl7.V2.Hl7ChangeKind Kind, out string! Path, out string? Step, out string? RedactedValue) -> void
+Mender.Hl7.V2.Hl7Change.Equals(Mender.Hl7.V2.Hl7Change? other) -> bool
+Mender.Hl7.V2.Hl7Change.Hl7Change(Mender.Hl7.V2.Hl7ChangeKind Kind, string! Path, string? Step = null, string? RedactedValue = null) -> void
+Mender.Hl7.V2.Hl7Change.Kind.get -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7Change.Kind.init -> void
+Mender.Hl7.V2.Hl7Change.Path.get -> string!
+Mender.Hl7.V2.Hl7Change.Path.init -> void
+Mender.Hl7.V2.Hl7Change.RedactedValue.get -> string?
+Mender.Hl7.V2.Hl7Change.RedactedValue.init -> void
+Mender.Hl7.V2.Hl7Change.Step.get -> string?
+Mender.Hl7.V2.Hl7Change.Step.init -> void
+Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.AppendRepetition = 3 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.ChangeEncodingCharacters = 9 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.ChangeVersion = 10 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.Clear = 1 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.InsertRepetition = 4 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.InsertSegment = 6 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.MoveSegment = 8 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.Null = 2 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.RemoveRepetition = 5 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.RemoveSegment = 7 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7ChangeKind.Set = 0 -> Mender.Hl7.V2.Hl7ChangeKind
+Mender.Hl7.V2.Hl7CharacterSets
+Mender.Hl7.V2.Hl7DateTime
+Mender.Hl7.V2.Hl7DateTime.Day.get -> int
+Mender.Hl7.V2.Hl7DateTime.Equals(Mender.Hl7.V2.Hl7DateTime other) -> bool
+Mender.Hl7.V2.Hl7DateTime.Fraction.get -> string!
+Mender.Hl7.V2.Hl7DateTime.Hl7DateTime() -> void
+Mender.Hl7.V2.Hl7DateTime.Hl7DateTime(int year, int month, int day) -> void
+Mender.Hl7.V2.Hl7DateTime.Hl7DateTime(int year, int month, int day, int hour, int minute, int second, System.TimeSpan? offset = null) -> void
+Mender.Hl7.V2.Hl7DateTime.Hl7DateTime(int year, int month, int day, int hour, int minute, System.TimeSpan? offset = null) -> void
+Mender.Hl7.V2.Hl7DateTime.Hour.get -> int
+Mender.Hl7.V2.Hl7DateTime.Minute.get -> int
+Mender.Hl7.V2.Hl7DateTime.Month.get -> int
+Mender.Hl7.V2.Hl7DateTime.Offset.get -> System.TimeSpan?
+Mender.Hl7.V2.Hl7DateTime.Precision.get -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTime.Second.get -> int
+Mender.Hl7.V2.Hl7DateTime.ToDateTimeOffset(System.TimeSpan? assumedOffset = null) -> System.DateTimeOffset
+Mender.Hl7.V2.Hl7DateTime.Year.get -> int
+Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTimePrecision.Day = 8 -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTimePrecision.FractionalSecond = 15 -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTimePrecision.Hour = 10 -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTimePrecision.Minute = 12 -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTimePrecision.Month = 6 -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTimePrecision.Second = 14 -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7DateTimePrecision.Year = 4 -> Mender.Hl7.V2.Hl7DateTimePrecision
+Mender.Hl7.V2.Hl7ErrorCodes
+Mender.Hl7.V2.Hl7Escaping
+Mender.Hl7.V2.Hl7InboundContext
+Mender.Hl7.V2.Hl7InboundContext.ConnectionId.get -> string!
+Mender.Hl7.V2.Hl7InboundContext.Hl7InboundContext(Mender.Hl7.V2.Hl7Message! message, string! listener, string! connectionId, string? remoteEndPoint) -> void
+Mender.Hl7.V2.Hl7InboundContext.Listener.get -> string!
+Mender.Hl7.V2.Hl7InboundContext.Message.get -> Mender.Hl7.V2.Hl7Message!
+Mender.Hl7.V2.Hl7InboundContext.ParseDiagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.V2.Hl7InboundContext.RemoteEndPoint.get -> string?
+Mender.Hl7.V2.Hl7Message
+Mender.Hl7.V2.Hl7Message.AddSegment(string! segmentId) -> Mender.Hl7.V2.Hl7SegmentEditor
+Mender.Hl7.V2.Hl7Message.AppendRepetition(Mender.Hl7.V2.Hl7Path! field) -> int
+Mender.Hl7.V2.Hl7Message.ChangeEncodingCharacters(Mender.Hl7.V2.EncodingCharacters delimiters) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.ChangeLogOptions.get -> Mender.Hl7.V2.ChangeLogOptions!
+Mender.Hl7.V2.Hl7Message.ChangeLogOptions.set -> void
+Mender.Hl7.V2.Hl7Message.Changes.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7Change!>!
+Mender.Hl7.V2.Hl7Message.ChangeVersion(Mender.Hl7.V2.Hl7Version version) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.Clear(Mender.Hl7.V2.Hl7Path! path) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.Clear(Mender.Hl7.V2.Hl7SegmentHandle segment, string! relativePath) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.Clone() -> Mender.Hl7.V2.Hl7Message!
+Mender.Hl7.V2.Hl7Message.Contains(Mender.Hl7.V2.Hl7SegmentHandle segment) -> bool
+Mender.Hl7.V2.Hl7Message.ControlId.get -> string!
+Mender.Hl7.V2.Hl7Message.Delimiters.get -> Mender.Hl7.V2.EncodingCharacters
+Mender.Hl7.V2.Hl7Message.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.V2.Hl7Message.Dispose() -> void
+Mender.Hl7.V2.Hl7Message.EditPolicy.get -> Mender.Hl7.V2.EditPolicy!
+Mender.Hl7.V2.Hl7Message.EditPolicy.set -> void
+Mender.Hl7.V2.Hl7Message.FindSegments(string! segmentId) -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7SegmentHandle>!
+Mender.Hl7.V2.Hl7Message.Freeze() -> Mender.Hl7.V2.IReadOnlyHl7Message!
+Mender.Hl7.V2.Hl7Message.Get(Mender.Hl7.V2.Hl7Path! path) -> Mender.Hl7.V2.Hl7Value
+Mender.Hl7.V2.Hl7Message.Get(Mender.Hl7.V2.Hl7SegmentHandle segment, string! relativePath) -> Mender.Hl7.V2.Hl7Value
+Mender.Hl7.V2.Hl7Message.GetAll(Mender.Hl7.V2.Hl7Path! path) -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7Value>!
+Mender.Hl7.V2.Hl7Message.GetSegmentText(Mender.Hl7.V2.Hl7SegmentHandle segment) -> string!
+Mender.Hl7.V2.Hl7Message.GetState(Mender.Hl7.V2.Hl7Path! path) -> Mender.Hl7.V2.Hl7ValueState
+Mender.Hl7.V2.Hl7Message.InsertRepetition(Mender.Hl7.V2.Hl7Path! field, int index) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.InsertSegmentAfter(Mender.Hl7.V2.Hl7SegmentHandle anchor, string! segmentId) -> Mender.Hl7.V2.Hl7SegmentEditor
+Mender.Hl7.V2.Hl7Message.InsertSegmentBefore(Mender.Hl7.V2.Hl7SegmentHandle anchor, string! segmentId) -> Mender.Hl7.V2.Hl7SegmentEditor
+Mender.Hl7.V2.Hl7Message.IsFrozen.get -> bool
+Mender.Hl7.V2.Hl7Message.IsModified.get -> bool
+Mender.Hl7.V2.Hl7Message.MessageType.get -> string!
+Mender.Hl7.V2.Hl7Message.MoveSegment(Mender.Hl7.V2.Hl7SegmentHandle segment, Mender.Hl7.V2.Hl7SegmentHandle after) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.OriginalHeader.get -> Mender.Hl7.V2.IReadOnlyHl7Message!
+Mender.Hl7.V2.Hl7Message.RemoveRepetition(Mender.Hl7.V2.Hl7Path! field, int index) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.RemoveSegment(Mender.Hl7.V2.Hl7SegmentHandle segment) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.RemoveSegments(string! segmentId) -> int
+Mender.Hl7.V2.Hl7Message.RevertAll() -> void
+Mender.Hl7.V2.Hl7Message.SegmentCount.get -> int
+Mender.Hl7.V2.Hl7Message.Segments.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7SegmentHandle>!
+Mender.Hl7.V2.Hl7Message.Set(Mender.Hl7.V2.Hl7Path! path, System.ReadOnlySpan<char> value, Mender.Hl7.V2.EscapeMode mode = Mender.Hl7.V2.EscapeMode.Escape) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.Set(Mender.Hl7.V2.Hl7SegmentHandle segment, string! relativePath, System.ReadOnlySpan<char> value, Mender.Hl7.V2.EscapeMode mode = Mender.Hl7.V2.EscapeMode.Escape) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.SetNull(Mender.Hl7.V2.Hl7Path! path) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.SetNull(Mender.Hl7.V2.Hl7SegmentHandle segment, string! relativePath) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7Message.ToBytes(System.Text.Encoding? encoding = null) -> byte[]!
+Mender.Hl7.V2.Hl7Message.ToEr7String(Mender.Hl7.V2.Er7WriteOptions? options = null) -> string!
+Mender.Hl7.V2.Hl7Message.TryGetSegment(string! segmentId, int occurrence, out Mender.Hl7.V2.Hl7SegmentHandle handle) -> bool
+Mender.Hl7.V2.Hl7Message.Version.get -> Mender.Hl7.V2.Hl7Version
+Mender.Hl7.V2.Hl7Message.WriteTo(System.Buffers.IBufferWriter<char>! writer, Mender.Hl7.V2.Er7WriteOptions? options = null) -> void
+Mender.Hl7.V2.Hl7Message.WriteTo(System.IO.TextWriter! writer, Mender.Hl7.V2.Er7WriteOptions? options = null) -> void
+Mender.Hl7.V2.Hl7MessageBuilder
+Mender.Hl7.V2.Hl7MessageBuilder.AddSegment(string! segmentId, System.Action<Mender.Hl7.V2.Hl7SegmentEditor>? configure = null) -> Mender.Hl7.V2.Hl7MessageBuilder!
+Mender.Hl7.V2.Hl7MessageBuilder.Build() -> Mender.Hl7.V2.Hl7Message!
+Mender.Hl7.V2.Hl7MessageBuilder.Set(string! path, string! value) -> Mender.Hl7.V2.Hl7MessageBuilder!
+Mender.Hl7.V2.Hl7MessageBuilder.SetNull(string! path) -> Mender.Hl7.V2.Hl7MessageBuilder!
+Mender.Hl7.V2.Hl7MessageBuilder.SetRaw(string! path, string! raw) -> Mender.Hl7.V2.Hl7MessageBuilder!
+Mender.Hl7.V2.Hl7Numeric
+Mender.Hl7.V2.Hl7Outcome
+Mender.Hl7.V2.Hl7Outcome.Accept = 0 -> Mender.Hl7.V2.Hl7Outcome
+Mender.Hl7.V2.Hl7Outcome.Error = 1 -> Mender.Hl7.V2.Hl7Outcome
+Mender.Hl7.V2.Hl7Outcome.Reject = 2 -> Mender.Hl7.V2.Hl7Outcome
+Mender.Hl7.V2.Hl7ParseOptions
+Mender.Hl7.V2.Hl7ParseOptions.ChangeLogOptions.get -> Mender.Hl7.V2.ChangeLogOptions!
+Mender.Hl7.V2.Hl7ParseOptions.ChangeLogOptions.set -> void
+Mender.Hl7.V2.Hl7ParseOptions.DefaultEncoding.get -> System.Text.Encoding!
+Mender.Hl7.V2.Hl7ParseOptions.DefaultEncoding.set -> void
+Mender.Hl7.V2.Hl7ParseOptions.DefaultVersion.get -> Mender.Hl7.V2.Hl7Version
+Mender.Hl7.V2.Hl7ParseOptions.DefaultVersion.set -> void
+Mender.Hl7.V2.Hl7ParseOptions.EditPolicy.get -> Mender.Hl7.V2.EditPolicy!
+Mender.Hl7.V2.Hl7ParseOptions.EditPolicy.set -> void
+Mender.Hl7.V2.Hl7ParseOptions.Hl7ParseOptions() -> void
+Mender.Hl7.V2.Hl7ParseOptions.Limits.get -> Mender.Hl7.V2.ParserLimits!
+Mender.Hl7.V2.Hl7ParseOptions.Limits.set -> void
+Mender.Hl7.V2.Hl7ParseOptions.Mode.get -> Mender.Hl7.V2.ParseMode
+Mender.Hl7.V2.Hl7ParseOptions.Mode.set -> void
+Mender.Hl7.V2.Hl7Path
+Mender.Hl7.V2.Hl7Path.Component.get -> int
+Mender.Hl7.V2.Hl7Path.EffectiveRepetition.get -> int
+Mender.Hl7.V2.Hl7Path.EffectiveSegmentOccurrence.get -> int
+Mender.Hl7.V2.Hl7Path.Equals(Mender.Hl7.V2.Hl7Path? other) -> bool
+Mender.Hl7.V2.Hl7Path.Field.get -> int
+Mender.Hl7.V2.Hl7Path.Groups.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7PathGroup>!
+Mender.Hl7.V2.Hl7Path.HasWildcard.get -> bool
+Mender.Hl7.V2.Hl7Path.Repetition.get -> int
+Mender.Hl7.V2.Hl7Path.SegmentId.get -> string!
+Mender.Hl7.V2.Hl7Path.SegmentOccurrence.get -> int
+Mender.Hl7.V2.Hl7Path.SubComponent.get -> int
+Mender.Hl7.V2.Hl7Path.WithRepetition(int repetition) -> Mender.Hl7.V2.Hl7Path!
+Mender.Hl7.V2.Hl7Path.WithSegmentOccurrence(int occurrence) -> Mender.Hl7.V2.Hl7Path!
+Mender.Hl7.V2.Hl7PathGroup
+Mender.Hl7.V2.Hl7PathGroup.Deconstruct(out string! Name, out int Occurrence) -> void
+Mender.Hl7.V2.Hl7PathGroup.Equals(Mender.Hl7.V2.Hl7PathGroup other) -> bool
+Mender.Hl7.V2.Hl7PathGroup.Hl7PathGroup() -> void
+Mender.Hl7.V2.Hl7PathGroup.Hl7PathGroup(string! Name, int Occurrence) -> void
+Mender.Hl7.V2.Hl7PathGroup.Name.get -> string!
+Mender.Hl7.V2.Hl7PathGroup.Name.init -> void
+Mender.Hl7.V2.Hl7PathGroup.Occurrence.get -> int
+Mender.Hl7.V2.Hl7PathGroup.Occurrence.init -> void
+Mender.Hl7.V2.Hl7SegmentEditor
+Mender.Hl7.V2.Hl7SegmentEditor.Clear(string! relativePath) -> Mender.Hl7.V2.Hl7SegmentEditor
+Mender.Hl7.V2.Hl7SegmentEditor.Get(string! relativePath) -> Mender.Hl7.V2.Hl7Value
+Mender.Hl7.V2.Hl7SegmentEditor.Handle.get -> Mender.Hl7.V2.Hl7SegmentHandle
+Mender.Hl7.V2.Hl7SegmentEditor.Hl7SegmentEditor() -> void
+Mender.Hl7.V2.Hl7SegmentEditor.Set(string! relativePath, System.ReadOnlySpan<char> value, Mender.Hl7.V2.EscapeMode mode = Mender.Hl7.V2.EscapeMode.Escape) -> Mender.Hl7.V2.Hl7SegmentEditor
+Mender.Hl7.V2.Hl7SegmentEditor.SetNull(string! relativePath) -> Mender.Hl7.V2.Hl7SegmentEditor
+Mender.Hl7.V2.Hl7SegmentEditor.TrySet(string! relativePath, System.ReadOnlySpan<char> value, Mender.Hl7.V2.EscapeMode mode = Mender.Hl7.V2.EscapeMode.Escape) -> Mender.Hl7.V2.EditResult
+Mender.Hl7.V2.Hl7SegmentHandle
+Mender.Hl7.V2.Hl7SegmentHandle.Deconstruct(out long Id, out string! SegmentId) -> void
+Mender.Hl7.V2.Hl7SegmentHandle.Equals(Mender.Hl7.V2.Hl7SegmentHandle other) -> bool
+Mender.Hl7.V2.Hl7SegmentHandle.Hl7SegmentHandle() -> void
+Mender.Hl7.V2.Hl7SegmentHandle.Hl7SegmentHandle(long Id, string! SegmentId) -> void
+Mender.Hl7.V2.Hl7SegmentHandle.Id.get -> long
+Mender.Hl7.V2.Hl7SegmentHandle.Id.init -> void
+Mender.Hl7.V2.Hl7SegmentHandle.SegmentId.get -> string!
+Mender.Hl7.V2.Hl7SegmentHandle.SegmentId.init -> void
+Mender.Hl7.V2.Hl7StaleReferenceException
+Mender.Hl7.V2.Hl7StaleReferenceException.Hl7StaleReferenceException() -> void
+Mender.Hl7.V2.Hl7StaleReferenceException.Hl7StaleReferenceException(string! message) -> void
+Mender.Hl7.V2.Hl7StaleReferenceException.Hl7StaleReferenceException(string! message, System.Exception! innerException) -> void
+Mender.Hl7.V2.Hl7TextToken
+Mender.Hl7.V2.Hl7TextToken.Deconstruct(out Mender.Hl7.V2.Hl7TextTokenKind Kind, out string! Value) -> void
+Mender.Hl7.V2.Hl7TextToken.Equals(Mender.Hl7.V2.Hl7TextToken other) -> bool
+Mender.Hl7.V2.Hl7TextToken.Hl7TextToken() -> void
+Mender.Hl7.V2.Hl7TextToken.Hl7TextToken(Mender.Hl7.V2.Hl7TextTokenKind Kind, string! Value) -> void
+Mender.Hl7.V2.Hl7TextToken.Kind.get -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextToken.Kind.init -> void
+Mender.Hl7.V2.Hl7TextToken.Value.get -> string!
+Mender.Hl7.V2.Hl7TextToken.Value.init -> void
+Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextTokenKind.CharacterSet = 5 -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextTokenKind.Formatting = 4 -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextTokenKind.HighlightOff = 3 -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextTokenKind.HighlightOn = 2 -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextTokenKind.LineBreak = 1 -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextTokenKind.Text = 0 -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7TextTokenKind.Verbatim = 6 -> Mender.Hl7.V2.Hl7TextTokenKind
+Mender.Hl7.V2.Hl7V2DiagnosticCodes
+Mender.Hl7.V2.Hl7V2Parser
+Mender.Hl7.V2.Hl7V2Parser.Hl7V2Parser() -> void
+Mender.Hl7.V2.Hl7V2Parser.Hl7V2Parser(Mender.Hl7.V2.Hl7ParseOptions? defaults) -> void
+Mender.Hl7.V2.Hl7V2Parser.Parse(string! er7, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.Hl7V2Parser.Parse(System.Buffers.ReadOnlySequence<byte> bytes, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.Hl7V2Parser.Parse(System.ReadOnlySpan<byte> bytes, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.Hl7V2Parser.Parse(System.ReadOnlySpan<char> er7, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.Hl7V2Parser.ParseBatchAsync(System.IO.Pipelines.PipeReader! reader, Mender.Hl7.V2.Hl7ParseOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>!
+Mender.Hl7.V2.Hl7V2Parser.ParseBatchAsync(System.IO.Stream! stream, Mender.Hl7.V2.Hl7ParseOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>!
+Mender.Hl7.V2.Hl7V2Parser.ParseBatchAsync(System.IO.TextReader! reader, Mender.Hl7.V2.Hl7ParseOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>!
+Mender.Hl7.V2.Hl7Value
+Mender.Hl7.V2.Hl7Value.Equals(Mender.Hl7.V2.Hl7Value other) -> bool
+Mender.Hl7.V2.Hl7Value.Exists.get -> bool
+Mender.Hl7.V2.Hl7Value.HasValue.get -> bool
+Mender.Hl7.V2.Hl7Value.Hl7Value() -> void
+Mender.Hl7.V2.Hl7Value.Raw.get -> string!
+Mender.Hl7.V2.Hl7Value.State.get -> Mender.Hl7.V2.Hl7ValueState
+Mender.Hl7.V2.Hl7Value.Text.get -> string!
+Mender.Hl7.V2.Hl7ValueState
+Mender.Hl7.V2.Hl7ValueState.Empty = 0 -> Mender.Hl7.V2.Hl7ValueState
+Mender.Hl7.V2.Hl7ValueState.Null = 1 -> Mender.Hl7.V2.Hl7ValueState
+Mender.Hl7.V2.Hl7ValueState.Present = 2 -> Mender.Hl7.V2.Hl7ValueState
+Mender.Hl7.V2.Hl7Version
+Mender.Hl7.V2.Hl7Version.CompareTo(Mender.Hl7.V2.Hl7Version other) -> int
+Mender.Hl7.V2.Hl7Version.Equals(Mender.Hl7.V2.Hl7Version other) -> bool
+Mender.Hl7.V2.Hl7Version.Hl7Version() -> void
+Mender.Hl7.V2.Hl7Version.Hl7Version(string! value) -> void
+Mender.Hl7.V2.Hl7Version.IsAtLeast(Mender.Hl7.V2.Hl7Version other) -> bool
+Mender.Hl7.V2.Hl7Version.IsSupported.get -> bool
+Mender.Hl7.V2.Hl7Version.IsUnknown.get -> bool
+Mender.Hl7.V2.Hl7Version.Value.get -> string!
+Mender.Hl7.V2.ICharsetEscapeDecoder
+Mender.Hl7.V2.ICharsetEscapeDecoder.Decode(System.ReadOnlySpan<byte> bytes) -> string!
+Mender.Hl7.V2.IHl7MessageHandler
+Mender.Hl7.V2.IHl7MessageHandler.HandleAsync(Mender.Hl7.V2.Hl7InboundContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Mender.Hl7.V2.HandlerResult!>
+Mender.Hl7.V2.IHl7V2Parser
+Mender.Hl7.V2.IHl7V2Parser.Parse(string! er7, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.IHl7V2Parser.Parse(System.Buffers.ReadOnlySequence<byte> bytes, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.IHl7V2Parser.Parse(System.ReadOnlySpan<byte> bytes, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.IHl7V2Parser.Parse(System.ReadOnlySpan<char> er7, Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>
+Mender.Hl7.V2.IHl7V2Parser.ParseBatchAsync(System.IO.Pipelines.PipeReader! reader, Mender.Hl7.V2.Hl7ParseOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>!
+Mender.Hl7.V2.IHl7V2Parser.ParseBatchAsync(System.IO.Stream! stream, Mender.Hl7.V2.Hl7ParseOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>!
+Mender.Hl7.V2.IHl7V2Parser.ParseBatchAsync(System.IO.TextReader! reader, Mender.Hl7.V2.Hl7ParseOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Mender.Hl7.Result<Mender.Hl7.V2.Hl7Message!>>!
+Mender.Hl7.V2.IReadOnlyHl7Message
+Mender.Hl7.V2.IReadOnlyHl7Message.Clone() -> Mender.Hl7.V2.Hl7Message!
+Mender.Hl7.V2.IReadOnlyHl7Message.ControlId.get -> string!
+Mender.Hl7.V2.IReadOnlyHl7Message.Delimiters.get -> Mender.Hl7.V2.EncodingCharacters
+Mender.Hl7.V2.IReadOnlyHl7Message.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.V2.IReadOnlyHl7Message.Get(Mender.Hl7.V2.Hl7Path! path) -> Mender.Hl7.V2.Hl7Value
+Mender.Hl7.V2.IReadOnlyHl7Message.Get(Mender.Hl7.V2.Hl7SegmentHandle segment, string! relativePath) -> Mender.Hl7.V2.Hl7Value
+Mender.Hl7.V2.IReadOnlyHl7Message.GetAll(Mender.Hl7.V2.Hl7Path! path) -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7Value>!
+Mender.Hl7.V2.IReadOnlyHl7Message.MessageType.get -> string!
+Mender.Hl7.V2.IReadOnlyHl7Message.Segments.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7SegmentHandle>!
+Mender.Hl7.V2.IReadOnlyHl7Message.ToEr7String(Mender.Hl7.V2.Er7WriteOptions? options = null) -> string!
+Mender.Hl7.V2.IReadOnlyHl7Message.Version.get -> Mender.Hl7.V2.Hl7Version
+Mender.Hl7.V2.ParseMode
+Mender.Hl7.V2.ParseMode.Lenient = 0 -> Mender.Hl7.V2.ParseMode
+Mender.Hl7.V2.ParseMode.Repair = 2 -> Mender.Hl7.V2.ParseMode
+Mender.Hl7.V2.ParseMode.Strict = 1 -> Mender.Hl7.V2.ParseMode
+Mender.Hl7.V2.ParserLimits
+Mender.Hl7.V2.ParserLimits.MaxFieldsPerSegment.get -> int
+Mender.Hl7.V2.ParserLimits.MaxFieldsPerSegment.set -> void
+Mender.Hl7.V2.ParserLimits.MaxMessageLength.get -> int
+Mender.Hl7.V2.ParserLimits.MaxMessageLength.set -> void
+Mender.Hl7.V2.ParserLimits.MaxRepetitionsPerField.get -> int
+Mender.Hl7.V2.ParserLimits.MaxRepetitionsPerField.set -> void
+Mender.Hl7.V2.ParserLimits.MaxSegments.get -> int
+Mender.Hl7.V2.ParserLimits.MaxSegments.set -> void
+Mender.Hl7.V2.ParserLimits.ParserLimits() -> void
+override Mender.Hl7.V2.EditResult.GetHashCode() -> int
+override Mender.Hl7.V2.EncodingCharacters.GetHashCode() -> int
+override Mender.Hl7.V2.EncodingCharacters.ToString() -> string!
+override Mender.Hl7.V2.Hl7Change.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Hl7Change.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7Change.ToString() -> string!
+override Mender.Hl7.V2.Hl7DateTime.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Hl7DateTime.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7DateTime.ToString() -> string!
+override Mender.Hl7.V2.Hl7Message.ToString() -> string!
+override Mender.Hl7.V2.Hl7Path.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Hl7Path.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7Path.ToString() -> string!
+override Mender.Hl7.V2.Hl7PathGroup.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7SegmentHandle.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7SegmentHandle.ToString() -> string!
+override Mender.Hl7.V2.Hl7TextToken.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7Value.Equals(object? obj) -> bool
+override Mender.Hl7.V2.Hl7Value.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7Value.ToString() -> string!
+override Mender.Hl7.V2.Hl7Version.GetHashCode() -> int
+override Mender.Hl7.V2.Hl7Version.ToString() -> string!
+static Mender.Hl7.V2.ChangeLogOptions.Default.get -> Mender.Hl7.V2.ChangeLogOptions!
+static Mender.Hl7.V2.DefaultCharsetEscapeDecoder.Instance.get -> Mender.Hl7.V2.DefaultCharsetEscapeDecoder!
+static Mender.Hl7.V2.EditPolicy.Lenient.get -> Mender.Hl7.V2.EditPolicy!
+static Mender.Hl7.V2.EditPolicy.Strict.get -> Mender.Hl7.V2.EditPolicy!
+static Mender.Hl7.V2.EditResult.Fail(Mender.Hl7.Hl7Diagnostic! diagnostic) -> Mender.Hl7.V2.EditResult
+static Mender.Hl7.V2.EditResult.Ok.get -> Mender.Hl7.V2.EditResult
+static Mender.Hl7.V2.EditResult.OkWithWarning(Mender.Hl7.Hl7Diagnostic! warning) -> Mender.Hl7.V2.EditResult
+static Mender.Hl7.V2.EditResult.operator !=(Mender.Hl7.V2.EditResult left, Mender.Hl7.V2.EditResult right) -> bool
+static Mender.Hl7.V2.EditResult.operator ==(Mender.Hl7.V2.EditResult left, Mender.Hl7.V2.EditResult right) -> bool
+static Mender.Hl7.V2.EncodingCharacters.Default.get -> Mender.Hl7.V2.EncodingCharacters
+static Mender.Hl7.V2.EncodingCharacters.DefaultWithTruncation.get -> Mender.Hl7.V2.EncodingCharacters
+static Mender.Hl7.V2.EncodingCharacters.operator !=(Mender.Hl7.V2.EncodingCharacters left, Mender.Hl7.V2.EncodingCharacters right) -> bool
+static Mender.Hl7.V2.EncodingCharacters.operator ==(Mender.Hl7.V2.EncodingCharacters left, Mender.Hl7.V2.EncodingCharacters right) -> bool
+static Mender.Hl7.V2.EncodingCharacters.TryCreate(char fieldSeparator, System.ReadOnlySpan<char> msh2, out Mender.Hl7.V2.EncodingCharacters value, out string? error) -> bool
+static Mender.Hl7.V2.Er7WriteOptions.Default.get -> Mender.Hl7.V2.Er7WriteOptions!
+static Mender.Hl7.V2.HandlerResult.Accept() -> Mender.Hl7.V2.HandlerResult!
+static Mender.Hl7.V2.HandlerResult.Error(string? errorText = null, string! errorCode = "207") -> Mender.Hl7.V2.HandlerResult!
+static Mender.Hl7.V2.HandlerResult.Reject(string? errorText = null, string! errorCode = "207") -> Mender.Hl7.V2.HandlerResult!
+static Mender.Hl7.V2.HandlerResult.WithAck(Mender.Hl7.V2.IReadOnlyHl7Message! ack, Mender.Hl7.V2.Hl7Outcome outcome = Mender.Hl7.V2.Hl7Outcome.Accept) -> Mender.Hl7.V2.HandlerResult!
+static Mender.Hl7.V2.Hl7Change.operator !=(Mender.Hl7.V2.Hl7Change? left, Mender.Hl7.V2.Hl7Change? right) -> bool
+static Mender.Hl7.V2.Hl7Change.operator ==(Mender.Hl7.V2.Hl7Change? left, Mender.Hl7.V2.Hl7Change? right) -> bool
+static Mender.Hl7.V2.Hl7CharacterSets.ReadMsh18(System.ReadOnlySpan<byte> bytes) -> string?
+static Mender.Hl7.V2.Hl7CharacterSets.ResolveForMessage(Mender.Hl7.V2.IReadOnlyHl7Message! message) -> System.Text.Encoding?
+static Mender.Hl7.V2.Hl7CharacterSets.TryGetEncoding(string? msh18, out System.Text.Encoding! encoding) -> bool
+static Mender.Hl7.V2.Hl7DateTime.FromDateTimeOffset(System.DateTimeOffset value, Mender.Hl7.V2.Hl7DateTimePrecision precision = Mender.Hl7.V2.Hl7DateTimePrecision.Second) -> Mender.Hl7.V2.Hl7DateTime
+static Mender.Hl7.V2.Hl7DateTime.operator !=(Mender.Hl7.V2.Hl7DateTime left, Mender.Hl7.V2.Hl7DateTime right) -> bool
+static Mender.Hl7.V2.Hl7DateTime.operator ==(Mender.Hl7.V2.Hl7DateTime left, Mender.Hl7.V2.Hl7DateTime right) -> bool
+static Mender.Hl7.V2.Hl7DateTime.Parse(System.ReadOnlySpan<char> text) -> Mender.Hl7.V2.Hl7DateTime
+static Mender.Hl7.V2.Hl7DateTime.TryParse(System.ReadOnlySpan<char> text, out Mender.Hl7.V2.Hl7DateTime value) -> bool
+static Mender.Hl7.V2.Hl7ErrorCodes.Describe(string! code) -> string!
+static Mender.Hl7.V2.Hl7Escaping.ContainsStructuralDelimiters(System.ReadOnlySpan<char> raw, Mender.Hl7.V2.EncodingCharacters delimiters) -> bool
+static Mender.Hl7.V2.Hl7Escaping.Escape(System.ReadOnlySpan<char> value, Mender.Hl7.V2.EncodingCharacters delimiters) -> string!
+static Mender.Hl7.V2.Hl7Escaping.ToHtml(System.ReadOnlySpan<char> raw, Mender.Hl7.V2.EncodingCharacters delimiters, Mender.Hl7.V2.ICharsetEscapeDecoder? decoder = null) -> string!
+static Mender.Hl7.V2.Hl7Escaping.Tokenize(System.ReadOnlySpan<char> raw, Mender.Hl7.V2.EncodingCharacters delimiters, Mender.Hl7.V2.ICharsetEscapeDecoder? decoder = null) -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7TextToken>!
+static Mender.Hl7.V2.Hl7Escaping.Unescape(System.ReadOnlySpan<char> raw, Mender.Hl7.V2.EncodingCharacters delimiters, Mender.Hl7.V2.ICharsetEscapeDecoder? decoder = null) -> string!
+static Mender.Hl7.V2.Hl7MessageBuilder.Create(Mender.Hl7.V2.Hl7Version version, string! messageType, string? controlId = null, Mender.Hl7.V2.EncodingCharacters? delimiters = null, System.DateTimeOffset? timestamp = null, string! processingId = "P", Mender.Hl7.V2.Hl7ParseOptions? options = null) -> Mender.Hl7.V2.Hl7MessageBuilder!
+static Mender.Hl7.V2.Hl7MessageBuilder.NewControlId() -> string!
+static Mender.Hl7.V2.Hl7Numeric.Format(decimal value) -> string!
+static Mender.Hl7.V2.Hl7Numeric.TryParse(System.ReadOnlySpan<char> text, out decimal value) -> bool
+static Mender.Hl7.V2.Hl7ParseOptions.Default.get -> Mender.Hl7.V2.Hl7ParseOptions!
+static Mender.Hl7.V2.Hl7Path.Create(string! segmentId, int field, int repetition = 0, int component = 0, int subComponent = 0, int segmentOccurrence = 0) -> Mender.Hl7.V2.Hl7Path!
+static Mender.Hl7.V2.Hl7Path.implicit operator Mender.Hl7.V2.Hl7Path!(string! path) -> Mender.Hl7.V2.Hl7Path!
+static Mender.Hl7.V2.Hl7Path.IsSegmentId(System.ReadOnlySpan<char> id) -> bool
+static Mender.Hl7.V2.Hl7Path.Parse(string! path) -> Mender.Hl7.V2.Hl7Path!
+static Mender.Hl7.V2.Hl7Path.ParseRelative(string! segmentId, string! relativePath) -> Mender.Hl7.V2.Hl7Path!
+static Mender.Hl7.V2.Hl7Path.TryParse(string? path, out Mender.Hl7.V2.Hl7Path? result, out string? error) -> bool
+static Mender.Hl7.V2.Hl7PathGroup.operator !=(Mender.Hl7.V2.Hl7PathGroup left, Mender.Hl7.V2.Hl7PathGroup right) -> bool
+static Mender.Hl7.V2.Hl7PathGroup.operator ==(Mender.Hl7.V2.Hl7PathGroup left, Mender.Hl7.V2.Hl7PathGroup right) -> bool
+static Mender.Hl7.V2.Hl7SegmentHandle.operator !=(Mender.Hl7.V2.Hl7SegmentHandle left, Mender.Hl7.V2.Hl7SegmentHandle right) -> bool
+static Mender.Hl7.V2.Hl7SegmentHandle.operator ==(Mender.Hl7.V2.Hl7SegmentHandle left, Mender.Hl7.V2.Hl7SegmentHandle right) -> bool
+static Mender.Hl7.V2.Hl7TextToken.operator !=(Mender.Hl7.V2.Hl7TextToken left, Mender.Hl7.V2.Hl7TextToken right) -> bool
+static Mender.Hl7.V2.Hl7TextToken.operator ==(Mender.Hl7.V2.Hl7TextToken left, Mender.Hl7.V2.Hl7TextToken right) -> bool
+static Mender.Hl7.V2.Hl7V2Parser.Default.get -> Mender.Hl7.V2.Hl7V2Parser!
+static Mender.Hl7.V2.Hl7Value.Missing.get -> Mender.Hl7.V2.Hl7Value
+static Mender.Hl7.V2.Hl7Value.operator !=(Mender.Hl7.V2.Hl7Value left, Mender.Hl7.V2.Hl7Value right) -> bool
+static Mender.Hl7.V2.Hl7Value.operator ==(Mender.Hl7.V2.Hl7Value left, Mender.Hl7.V2.Hl7Value right) -> bool
+static Mender.Hl7.V2.Hl7Version.operator !=(Mender.Hl7.V2.Hl7Version left, Mender.Hl7.V2.Hl7Version right) -> bool
+static Mender.Hl7.V2.Hl7Version.operator <(Mender.Hl7.V2.Hl7Version left, Mender.Hl7.V2.Hl7Version right) -> bool
+static Mender.Hl7.V2.Hl7Version.operator <=(Mender.Hl7.V2.Hl7Version left, Mender.Hl7.V2.Hl7Version right) -> bool
+static Mender.Hl7.V2.Hl7Version.operator ==(Mender.Hl7.V2.Hl7Version left, Mender.Hl7.V2.Hl7Version right) -> bool
+static Mender.Hl7.V2.Hl7Version.operator >(Mender.Hl7.V2.Hl7Version left, Mender.Hl7.V2.Hl7Version right) -> bool
+static Mender.Hl7.V2.Hl7Version.operator >=(Mender.Hl7.V2.Hl7Version left, Mender.Hl7.V2.Hl7Version right) -> bool
+static Mender.Hl7.V2.Hl7Version.Supported.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Hl7Version>!
+static Mender.Hl7.V2.Hl7Version.Unknown.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V21.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V22.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V23.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V231.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V24.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V25.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V251.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V26.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V27.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V271.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V28.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V281.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V282.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V29.get -> Mender.Hl7.V2.Hl7Version
+static Mender.Hl7.V2.Hl7Version.V291.get -> Mender.Hl7.V2.Hl7Version
+~override Mender.Hl7.V2.EditResult.Equals(object obj) -> bool
+~override Mender.Hl7.V2.EditResult.ToString() -> string
+~override Mender.Hl7.V2.EncodingCharacters.Equals(object obj) -> bool
+~override Mender.Hl7.V2.Hl7PathGroup.Equals(object obj) -> bool
+~override Mender.Hl7.V2.Hl7PathGroup.ToString() -> string
+~override Mender.Hl7.V2.Hl7SegmentHandle.Equals(object obj) -> bool
+~override Mender.Hl7.V2.Hl7TextToken.Equals(object obj) -> bool
+~override Mender.Hl7.V2.Hl7TextToken.ToString() -> string
+~override Mender.Hl7.V2.Hl7Version.Equals(object obj) -> bool

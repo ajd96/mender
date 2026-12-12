@@ -194,6 +194,7 @@ The highlighted packages form the M1 spine: the v2 core with editing, ACKs, MLLP
 | `Mender.Hl7.Transport.Mllp` | V2, Ack | MLLP client and server | M1 |
 | `Mender.Hl7.Hosting` | Transports, Microsoft.Extensions.\* | DI, hosted listeners, health checks | M1 |
 | `Mender.Hl7.Testing` | – | Message builders, golden-file asserts, in-memory MLLP | M1 |
+| `Mender.Hl7.Testing.Verify` | Verify | Verify snapshot helpers for messages (ADR-022) | M1 |
 | `Mender.Hl7.V2.Transform` | V2 | Declarative transforms and bulk replacement; applies write policies when a spec metadata package is installed | M2 core |
 | `Mender.Hl7.V2.Anonymisation` | V2.Transform | Pseudonymisation and test-data profiles | M2 core |
 | `Mender.Hl7.Transport.File` | V2, Ack | File-drop exchange | M2 core |

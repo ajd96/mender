@@ -1,0 +1,55 @@
+#nullable enable
+const Mender.Hl7.Hl7Telemetry.Name = "Mender.Hl7" -> string!
+Mender.Hl7.Hl7Diagnostic
+Mender.Hl7.Hl7Diagnostic.<Clone>$() -> Mender.Hl7.Hl7Diagnostic!
+Mender.Hl7.Hl7Diagnostic.Code.get -> string!
+Mender.Hl7.Hl7Diagnostic.Code.init -> void
+Mender.Hl7.Hl7Diagnostic.Deconstruct(out string! Code, out Mender.Hl7.Hl7DiagnosticSeverity Severity, out string! Message, out string? Location) -> void
+Mender.Hl7.Hl7Diagnostic.Equals(Mender.Hl7.Hl7Diagnostic? other) -> bool
+Mender.Hl7.Hl7Diagnostic.Hl7Diagnostic(string! Code, Mender.Hl7.Hl7DiagnosticSeverity Severity, string! Message, string? Location = null) -> void
+Mender.Hl7.Hl7Diagnostic.Location.get -> string?
+Mender.Hl7.Hl7Diagnostic.Location.init -> void
+Mender.Hl7.Hl7Diagnostic.Message.get -> string!
+Mender.Hl7.Hl7Diagnostic.Message.init -> void
+Mender.Hl7.Hl7Diagnostic.SensitiveArguments.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string?>?
+Mender.Hl7.Hl7Diagnostic.SensitiveArguments.init -> void
+Mender.Hl7.Hl7Diagnostic.Severity.get -> Mender.Hl7.Hl7DiagnosticSeverity
+Mender.Hl7.Hl7Diagnostic.Severity.init -> void
+Mender.Hl7.Hl7DiagnosticSeverity
+Mender.Hl7.Hl7DiagnosticSeverity.Error = 2 -> Mender.Hl7.Hl7DiagnosticSeverity
+Mender.Hl7.Hl7DiagnosticSeverity.Information = 0 -> Mender.Hl7.Hl7DiagnosticSeverity
+Mender.Hl7.Hl7DiagnosticSeverity.Warning = 1 -> Mender.Hl7.Hl7DiagnosticSeverity
+Mender.Hl7.Hl7Telemetry
+Mender.Hl7.IPhiRedactor
+Mender.Hl7.IPhiRedactor.Redact(System.ReadOnlySpan<char> value, string? category = null) -> string!
+Mender.Hl7.MaskingPhiRedactor
+Mender.Hl7.MaskingPhiRedactor.MaskingPhiRedactor() -> void
+Mender.Hl7.MaskingPhiRedactor.Redact(System.ReadOnlySpan<char> value, string? category = null) -> string!
+Mender.Hl7.Result<T>
+Mender.Hl7.Result<T>.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>!
+Mender.Hl7.Result<T>.HasErrors.get -> bool
+Mender.Hl7.Result<T>.IsSuccess.get -> bool
+Mender.Hl7.Result<T>.Result() -> void
+Mender.Hl7.Result<T>.TryGetValue(out T value) -> bool
+Mender.Hl7.Result<T>.Value.get -> T?
+override Mender.Hl7.Hl7Diagnostic.Equals(object? obj) -> bool
+override Mender.Hl7.Hl7Diagnostic.GetHashCode() -> int
+override Mender.Hl7.Hl7Diagnostic.ToString() -> string!
+override Mender.Hl7.Result<T>.ToString() -> string!
+static Mender.Hl7.Hl7Diagnostic.Error(string! code, string! message, string? location = null) -> Mender.Hl7.Hl7Diagnostic!
+static Mender.Hl7.Hl7Diagnostic.Info(string! code, string! message, string? location = null) -> Mender.Hl7.Hl7Diagnostic!
+static Mender.Hl7.Hl7Diagnostic.operator !=(Mender.Hl7.Hl7Diagnostic? left, Mender.Hl7.Hl7Diagnostic? right) -> bool
+static Mender.Hl7.Hl7Diagnostic.operator ==(Mender.Hl7.Hl7Diagnostic? left, Mender.Hl7.Hl7Diagnostic? right) -> bool
+static Mender.Hl7.Hl7Diagnostic.Warning(string! code, string! message, string? location = null) -> Mender.Hl7.Hl7Diagnostic!
+static Mender.Hl7.Hl7Telemetry.AcksSent.get -> System.Diagnostics.Metrics.Counter<long>!
+static Mender.Hl7.Hl7Telemetry.ActivitySource.get -> System.Diagnostics.ActivitySource!
+static Mender.Hl7.Hl7Telemetry.EditChanges.get -> System.Diagnostics.Metrics.Counter<long>!
+static Mender.Hl7.Hl7Telemetry.MessagesParsed.get -> System.Diagnostics.Metrics.Counter<long>!
+static Mender.Hl7.Hl7Telemetry.Meter.get -> System.Diagnostics.Metrics.Meter!
+static Mender.Hl7.Hl7Telemetry.MllpActiveConnections.get -> System.Diagnostics.Metrics.UpDownCounter<long>!
+static Mender.Hl7.Hl7Telemetry.MllpProcessingDuration.get -> System.Diagnostics.Metrics.Histogram<double>!
+static Mender.Hl7.Hl7Telemetry.ParseErrors.get -> System.Diagnostics.Metrics.Counter<long>!
+static Mender.Hl7.MaskingPhiRedactor.Instance.get -> Mender.Hl7.MaskingPhiRedactor!
+static Mender.Hl7.Result<T>.Failure(Mender.Hl7.Hl7Diagnostic! diagnostic) -> Mender.Hl7.Result<T>
+static Mender.Hl7.Result<T>.Failure(System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>! diagnostics) -> Mender.Hl7.Result<T>
+static Mender.Hl7.Result<T>.Success(T value, System.Collections.Generic.IReadOnlyList<Mender.Hl7.Hl7Diagnostic!>? diagnostics = null) -> Mender.Hl7.Result<T>

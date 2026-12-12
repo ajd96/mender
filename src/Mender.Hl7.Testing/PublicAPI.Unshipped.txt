@@ -1,0 +1,17 @@
+#nullable enable
+Mender.Hl7.Testing.Hl7Assert
+Mender.Hl7.Testing.Hl7AssertException
+Mender.Hl7.Testing.Hl7AssertException.Hl7AssertException() -> void
+Mender.Hl7.Testing.Hl7AssertException.Hl7AssertException(string! message) -> void
+Mender.Hl7.Testing.Hl7AssertException.Hl7AssertException(string! message, System.Exception! innerException) -> void
+Mender.Hl7.Testing.SyntheticMessages
+static Mender.Hl7.Testing.Hl7Assert.Er7Equal(string! expected, Mender.Hl7.V2.IReadOnlyHl7Message! actual) -> void
+static Mender.Hl7.Testing.Hl7Assert.RoundTripsExactly(string! er7, Mender.Hl7.V2.IHl7V2Parser? parser = null) -> void
+static Mender.Hl7.Testing.Hl7Assert.UntouchedSegmentsIdentical(string! original, string! edited, params string![]! editedSegmentIds) -> void
+static Mender.Hl7.Testing.SyntheticMessages.AdtA01V251.get -> string!
+static Mender.Hl7.Testing.SyntheticMessages.AdtA01V29.get -> string!
+static Mender.Hl7.Testing.SyntheticMessages.AdtA08V21.get -> string!
+static Mender.Hl7.Testing.SyntheticMessages.All.get -> System.Collections.Generic.IReadOnlyList<string!>!
+static Mender.Hl7.Testing.SyntheticMessages.BatchFile.get -> string!
+static Mender.Hl7.Testing.SyntheticMessages.CustomDelimiters.get -> string!
+static Mender.Hl7.Testing.SyntheticMessages.OruR01V23.get -> string!
