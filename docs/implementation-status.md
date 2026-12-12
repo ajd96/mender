@@ -4,9 +4,9 @@ This file is the live record of what is built. The plan, with every work package
 
 ## Current position
 
-- **Last updated:** 2026-12-11
+- **Last updated:** 2026-12-12
 - **Milestone in progress:** M1 (v2, basic editing and MLLP)
-- **First green build:** not yet. The M1 code was written without a .NET SDK and has never been compiled. The first task for any agent is WP-0.1: get `./build.sh` passing, fix compile errors, and move the written work packages to **Builds**, then **Tests pass**.
+- **First green build:** 2026-12-12. `./build.sh` passes: strict build, 243 tests and the Native AOT smoke test. M1 packages are at **Tests pass**; each still needs its section 17 acceptance criteria checked before **Done**.
 - **External blocker:** none for M1 or the M2 core. The optional typed-models track needs the HL7 v2 database for WP-2.2 ([ADR-021](adr/0021-typed-models-optional.md)).
 
 ## Status values
@@ -36,24 +36,24 @@ Use only these values in the Status column.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | In progress | | 2026-12-12 | Claude (project thread) | PublicApiAnalyzers not enabled yet: seed `PublicAPI.Shipped.txt` after the first green build. |
-| 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Written | | 2026-12-11 | | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. |
-| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | Written | | 2026-12-11 | | `SyntheticMessages`, `Hl7Assert`. Verify snapshot helpers not added yet. |
-| 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | Written | | 2026-12-11 | | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list not added yet. |
-| 1.1 | `EncodingCharacters` and all escapes | 0.2 | Written | | 2026-12-11 | |  |
-| 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | Written | | 2026-12-11 | |  |
-| 1.3 | Generic model, paths, `Freeze` | 1.2 | Written | | 2026-12-11 | |  |
-| 1.4 ∥ | ER7 serializer | 1.3 | Written | | 2026-12-11 | |  |
-| 1.5 ∥ | MSH-18 character sets and byte input | 1.2 | Written | | 2026-12-11 | |  |
-| 1.6 ∥ | Batch and file streaming | 1.3 | Written | | 2026-12-11 | | One encoding per batch file; per-message MSH-18 inside a batch is not honoured. |
-| 1.7 ∥ | SharpFuzz harnesses | 1.2 | Written | | 2026-12-11 | | Harnesses in `fuzz/`; nightly CI job not scheduled yet. |
-| 1.8 | Value edit layer: field overlay, `Set`, `Clear`, `SetNull`, value states, auto-expansion, `EditResult`, change log | 1.3, 1.4 | Written | | 2026-12-11 | | Overlay stores values as strings, not pooled buffers. Measure NF-EDIT-02 before optimising. |
-| 1.9 | Structural edits: segment handles, insert, remove, move, repetitions, `Clone`, `RevertAll`, `ChangeEncodingCharacters`, `ChangeVersion`, `OriginalHeader`, `Freeze` with edits | 1.8 | Written | | 2026-12-11 | |  |
-| 4.2 | ACK factory, original and enhanced modes, built from `OriginalHeader` | 1.9 | Written | | 2026-12-11 | |  |
-| 3.1 | MLLP framer, Release 1 and 2 | 1.2 | Written | | 2026-12-11 | |  |
-| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | Written | | 2026-12-11 | | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter not included. |
-| 3.3 ∥ | MLLP client: pooling, correlation, retry, circuit breaker | 3.1 | Written | | 2026-12-11 | |  |
-| 3.5 | Hosting, Options, OpenTelemetry, health checks | 3.2, 3.3 | Written | | 2026-12-11 | |  |
+| 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Tests pass | | 2026-12-12 | Claude (project thread) | First green build on .NET SDK 10.0.1xx. Still missing for Done: PublicApiAnalyzers (seed `PublicAPI.Shipped.txt`), package versions in `Directory.Packages.props` are still the offline picks. |
+| 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Tests pass | | 2026-12-12 | | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. |
+| 0.3 ∥ | Testing kit: Verify helpers, synthetic v2 builder | 0.1 | Tests pass | | 2026-12-12 | | `SyntheticMessages`, `Hl7Assert`. Verify snapshot helpers not added yet. |
+| 0.4 ∥ | Analyzers `MENDER001` and `MENDER002`, banned-API list | 0.1 | Tests pass | | 2026-12-12 | | Packed into `Mender.Hl7.V2`; used by `samples/MllpEcho`. Banned-API list not added yet. |
+| 1.1 | `EncodingCharacters` and all escapes | 0.2 | Tests pass | | 2026-12-12 | |  |
+| 1.2 | Span-based lazy ER7 indexer and `ParserLimits` | 1.1 | Tests pass | | 2026-12-12 | |  |
+| 1.3 | Generic model, paths, `Freeze` | 1.2 | Tests pass | | 2026-12-12 | |  |
+| 1.4 ∥ | ER7 serializer | 1.3 | Tests pass | | 2026-12-12 | |  |
+| 1.5 ∥ | MSH-18 character sets and byte input | 1.2 | Tests pass | | 2026-12-12 | |  |
+| 1.6 ∥ | Batch and file streaming | 1.3 | Tests pass | | 2026-12-12 | | One encoding per batch file; per-message MSH-18 inside a batch is not honoured. |
+| 1.7 ∥ | SharpFuzz harnesses | 1.2 | Tests pass | | 2026-12-12 | | Harnesses in `fuzz/`; nightly CI job not scheduled yet. |
+| 1.8 | Value edit layer: field overlay, `Set`, `Clear`, `SetNull`, value states, auto-expansion, `EditResult`, change log | 1.3, 1.4 | Tests pass | | 2026-12-12 | | Overlay stores values as strings, not pooled buffers. Measure NF-EDIT-02 before optimising. |
+| 1.9 | Structural edits: segment handles, insert, remove, move, repetitions, `Clone`, `RevertAll`, `ChangeEncodingCharacters`, `ChangeVersion`, `OriginalHeader`, `Freeze` with edits | 1.8 | Tests pass | | 2026-12-12 | | `ChangeEncodingCharacters` now decodes delimiter escapes (`\F\`, `\S\`, ...) and re-escapes for the new set, so every value keeps its text. Other escapes keep their content. |
+| 4.2 | ACK factory, original and enhanced modes, built from `OriginalHeader` | 1.9 | Tests pass | | 2026-12-12 | |  |
+| 3.1 | MLLP framer, Release 1 and 2 | 1.2 | Tests pass | | 2026-12-12 | |  |
+| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | Tests pass | | 2026-12-12 | | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter not included. |
+| 3.3 ∥ | MLLP client: pooling, correlation, retry, circuit breaker | 3.1 | Tests pass | | 2026-12-12 | |  |
+| 3.5 | Hosting, Options, OpenTelemetry, health checks | 3.2, 3.3 | Tests pass | | 2026-12-12 | |  |
 
 ## M2 core: transforms, anonymisation and file transport
 
@@ -117,6 +117,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-12 | 0.1, 1.9, M1 | First green build: fixed restore errors (NU1510, NU1701, NU1902/3), `ChangeEncodingCharacters` keeps value text, async disposal in a hosting test. M1 moved to Tests pass. | |
 | 2026-12-11 | 0.1 | Added `ArchitectureTests` enforcing ADR-021 (core never depends on optional typed-model packages). Written, not yet run. | |
 | 2026-12-11 | 2.x, 4.x | Typed models, spec metadata, validation and v2.xml moved to an optional M2 track (ADR-021); M2 split into core and optional; WP-4.9 added. | |
 | 2026-12-11 | – | Project renamed Mender; FHIR, CDA and mapping deferred (ADR-020); M3 and M4 removed from the plan. | |
