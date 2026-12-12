@@ -273,7 +273,7 @@ public sealed partial class Hl7Message
 
     /// <summary>
     /// Changes the delimiters (MSH-1 and MSH-2). Every value is re-escaped for the new delimiters on output;
-    /// escape sequences keep their meaning.
+    /// every value keeps its text.
     /// </summary>
     public EditResult ChangeEncodingCharacters(EncodingCharacters delimiters)
     {

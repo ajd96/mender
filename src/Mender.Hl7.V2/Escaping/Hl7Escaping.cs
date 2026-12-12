@@ -287,7 +287,8 @@ public static class Hl7Escaping
 
     /// <summary>
     /// Rewrites one escaped leaf value from one set of delimiters to another.
-    /// Escape sequences keep their meaning; literal characters that clash with the new delimiters are escaped.
+    /// Delimiter escapes are decoded and re-escaped for the new delimiters, so the text is unchanged;
+    /// other escape sequences keep their content; literal characters that clash with the new delimiters are escaped.
     /// </summary>
     internal static string ConvertDelimiters(ReadOnlySpan<char> raw, EncodingCharacters from, EncodingCharacters to)
     {
@@ -306,6 +307,16 @@ public static class Hl7Escaping
                 var close = raw[(i + 1)..].IndexOf(from.Escape);
                 if (close >= 0)
                 {
+                    // A delimiter escape (\F\, \S\, \T\, \R\, \E\, \P\) stands for the old delimiter character.
+                    // Decode it and re-escape for the new delimiters, so the value's text is unchanged.
+                    if (close == 1 && DelimiterFor(raw[i + 1], from) is { } literal)
+                    {
+                        AppendEscapedChar(sb, literal, to);
+                        i += close + 2;
+                        continue;
+                    }
+
+                    // Other escapes (formatting, hex, character set) keep their content.
                     sb.Append(to.Escape).Append(raw.Slice(i + 1, close)).Append(to.Escape);
                     i += close + 2;
                     continue;
@@ -320,6 +331,17 @@ public static class Hl7Escaping
 
         return sb.ToString();
     }
+
+    private static char? DelimiterFor(char code, EncodingCharacters d) => code switch
+    {
+        'F' => d.Field,
+        'S' => d.Component,
+        'T' => d.SubComponent,
+        'R' => d.Repetition,
+        'E' => d.Escape,
+        'P' => d.Truncation,
+        _ => null,
+    };
 
     private static void AppendEscapedChar(StringBuilder sb, char c, EncodingCharacters d)
     {
