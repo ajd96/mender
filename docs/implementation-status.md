@@ -37,9 +37,6 @@ Use only these values in the Status column.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-13 | 3.2, 8.3, 8.5 | Paced MLLP latency test added to the nightly benchmarks job (4-core free runner). 8.5 merged (Done). 8.3 claimed. | |
-| 2026-12-13 | 8.5 | Kestrel adapter `UseHl7Mllp()` in a new package, shared `MllpConnectionProcessor`, sample host. Tests pass. | #12 |
-| 2026-12-13 | 2.4, 8.5 | 2.4 merged (Done). 8.5 claimed. 2.3 waits for the v2.xml XSDs (not reachable from the build container). | |
 | 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | First green build on .NET SDK 10.0.1xx. PublicApiAnalyzers and BannedApiAnalyzers added (ADR-022); package versions checked and updated; `dotnet test` uses Microsoft.Testing.Platform (`global.json`). RS0026/RS0027 off until the WP-8.4 API review. |
 | 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. Pooled buffers live in `Mender.Hl7.V2` internals (`SharedText`, `ArrayPool`), not as a public Abstractions type. Success path proven allocation-free by test. |
 | 0.3 ∥ | Testing kit: golden-file helpers, synthetic v2 builder | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | `SyntheticMessages`, `Hl7Assert`, `Hl7Snapshot`, `Hl7Assert.MatchesGoldenFile`; self-tests in `tests/Mender.Hl7.Testing.Tests`. Verify dropped by owner decision on 2026-12-12 (licence declaration needed in every consuming build); built-in golden-file helpers instead (ADR-022). |
@@ -101,7 +98,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 8.1 | Performance pass | M1, M2 core | Not started | |  | |  |
 | 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | Not started | |  | |  |
-| 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | In progress | | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). |
+| 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Tests pass | #14 | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). Markdown in `docs/` only, no site (Ashleigh, 2026-12-13). Recipes live in `tests/Mender.Hl7.Docs.Tests`; `MENDER_ACCEPT_GOLDEN=1` copies them into the docs. Revisit before 1.0 for API changes from 8.1 and 8.4. |
 | 8.4 | API freeze, signing, SBOM | 8.1, 8.2, 8.3 | Not started | |  | |  |
 | 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Done | #12 | 2026-12-13 | Claude (M2 core thread) | New package `Mender.Hl7.Transport.Mllp.Kestrel` (`UseHl7Mllp()`), using the ASP.NET Core shared framework. The connection loop moved to the public `MllpConnectionProcessor` in Transport.Mllp, shared with `MllpServer`. 12 tests run an ASP.NET Core host (ACKs, AE, ordering, split and oversize frames, idle timeout, TLS via `UseHttps`, loopback rule, DI). Sample `samples/KestrelMllp`. |
 
@@ -121,6 +118,10 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-13 | 3.2, 8.3 | PR #13 merged. Docs as Markdown in the repo: index, getting started, concepts, cookbook, diagnostics reference, nHapi migration guide; samples compiled and checked by `Mender.Hl7.Docs.Tests`. Moved three change-log lines that had landed in the M1 table. Tests pass. | #14 |
+| 2026-12-13 | 3.2, 8.3, 8.5 | Paced MLLP latency test added to the nightly benchmarks job (4-core free runner). 8.5 merged (Done). 8.3 claimed. | |
+| 2026-12-13 | 8.5 | Kestrel adapter `UseHl7Mllp()` in a new package, shared `MllpConnectionProcessor`, sample host. Tests pass. | #12 |
+| 2026-12-13 | 2.4, 8.5 | 2.4 merged (Done). 8.5 claimed. 2.3 waits for the v2.xml XSDs (not reachable from the build container). | |
 | 2026-12-13 | 2.4 | v2+ importer for segments and data types; IR allows withdrawn elements without a data type and the `Varies` type. Tests pass. | #11 |
 | 2026-12-13 | 2.4 | THO v2 tables committed with checksums; `import-tho` importer and tests. v2+ importer still to do. | #10 |
 | 2026-12-13 | 2.1, 2.4 | 2.1 merged (Done). 2.4 claimed. | #10 |

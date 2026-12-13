@@ -4,6 +4,8 @@ An open-source HL7 v2 library for .NET 10. It parses, edits and writes HL7 v2 me
 
 Mender focuses on HL7 v2. FHIR, CDA and mapping are out of scope; for FHIR in .NET, use the Firely .NET SDK.
 
+**Documentation:** start with [getting started](docs/getting-started.md), then the [cookbook](docs/cookbook.md), [concepts](docs/concepts.md), the [diagnostics reference](docs/diagnostics.md) and the [nHapi migration guide](docs/migrating-from-nhapi.md). The [docs index](docs/README.md) lists everything.
+
 The design, the plan and the decision records are in [docs/design/system-design.md](docs/design/system-design.md). What is built so far is in [docs/implementation-status.md](docs/implementation-status.md).
 
 ## What's in this release (M1 runtime)
@@ -96,8 +98,8 @@ tests/        xUnit v3 test projects and tests/corpus (synthetic HL7 files, one 
 tools/        analyzers (and, later, the hl7gen code generator)
 benchmarks/   BenchmarkDotNet (performance targets NF-PERF-01, NF-EDIT-02, NF-EDIT-03)
 fuzz/         SharpFuzz harnesses
-samples/      MllpEcho, AotSmoke
-docs/         design document, decision records, implementation status
+samples/      MllpEcho, KestrelMllp, AotSmoke
+docs/         user guides and cookbook, design document, decision records, implementation status
 ```
 
 ## Working rules
