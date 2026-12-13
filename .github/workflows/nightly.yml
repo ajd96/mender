@@ -80,7 +80,15 @@ jobs:
       - name: Run benchmarks
         run: dotnet run -c Release --project benchmarks/Mender.Hl7.Benchmarks -- --filter '*' --exporters json markdown
 
+      # NF-PERF-02 latency (WP-3.2): p99 ACK latency under 5 ms at a steady 5,000 msg/s. Runs on the free
+      # standard Linux runner (4 cores, shared by client and server), not the 8 cores the target names.
+      - name: MLLP latency at 5,000 msg/s
+        run: |
+          mkdir -p BenchmarkDotNet.Artifacts/results
+          dotnet run -c Release --project benchmarks/Mender.Hl7.Benchmarks -- latency --rate 5000 --seconds 60 --warmup 10 --connections 8 --p99-ms 5 --output BenchmarkDotNet.Artifacts/results/mllp-latency.md
+
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: benchmarks
           path: BenchmarkDotNet.Artifacts/results

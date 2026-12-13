@@ -19,10 +19,21 @@ Measured with BenchmarkDotNet 0.15.8 `--job short` on .NET 10.0.1xx, Linux x64, 
 
 NF-EDIT-01 (untouched segments and fields stay byte-identical) is a correctness property; it is checked by the edit property tests, not a benchmark.
 
-NF-PERF-02 also asks for p99 ACK latency under 5 ms at a steady 5,000 messages per second. That needs a paced load test with latency percentiles, which is not written yet; BenchmarkDotNet reports means, not percentiles under a fixed rate.
+## NF-PERF-02 latency (paced load test)
+
+NF-PERF-02 also asks for p99 ACK latency under 5 ms at a steady 5,000 messages per second. BenchmarkDotNet reports means, not percentiles under a fixed rate, so a separate paced load test measures it: `latency` mode of the benchmarks project. It runs an `MllpServer` on loopback, sends at a fixed rate over 8 connections, and fails if p99 is 5 ms or more, the achieved rate is under 98% of the target, or any send fails.
+
+The nightly workflow runs it on GitHub's free standard Linux runner (4 cores, shared by client and server) and uploads `mllp-latency.md` with the benchmark reports. The target names 8 cores; by Ashleigh's decision of 2026-12-13 only the free runner is used, so the result is a pessimistic stand-in.
+
+| Date | Cores | Target msg/s | Achieved msg/s | Connections | Measured | p50 ms | p90 ms | p99 ms | p99.9 ms | max ms | Failures | p99 < limit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-13 | 4 | 5000 | 4999 | 8 | 100000 | 0.11 | 0.17 | 0.30 | 1.07 | 66.19 | 0 | Yes |
+
+The row above is from the 4 vCPU build container (20 s measured after 5 s warm-up), not from a GitHub runner.
 
 ## How to run
 
 ```bash
 dotnet run -c Release --project benchmarks/Mender.Hl7.Benchmarks -- --filter '*'
+dotnet run -c Release --project benchmarks/Mender.Hl7.Benchmarks -- latency --rate 5000 --seconds 60 --warmup 10 --connections 8 --p99-ms 5
 ```
