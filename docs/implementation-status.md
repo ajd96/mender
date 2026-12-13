@@ -74,7 +74,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2.1 ∥ | IR schema, model and validator | 0.1 | Not started | |  | | Can start now; does not need the database. |
+| 2.1 ∥ | IR schema, model and validator | 0.1 | In progress | | 2026-12-13 | Claude (M2 core thread) | Can start now; does not need the database. |
 | 2.2 ∥ | Importer: v2 database export to IR | 2.1 | Blocked | | 2026-12-11 | | Needs the purchased HL7 v2 database export in `spec-sources/private/` (git-ignored). |
 | 2.3 ∥ | Importer: v2.xml XSDs | 2.1 | Not started | |  | | Can start once 2.1 is done; needs the public v2.xml schemas in `spec-sources/`. |
 | 2.4 ∥ | Importer: THO tables and v2+ | 2.1 | Not started | |  | | Can start once 2.1 is done; needs the THO tables and v2+ packages in `spec-sources/`. |
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-13 | 2.1 | PR #8 merged. WP-2.1 claimed. | |
 | 2026-12-13 | 1.7, 3.6 | PR #7 merged: 3.6 Done. Fixed the three crashes from the first nightly fuzz run (MSH-18 read with no field separator, group `[*]` in paths, invalid UTF-8 in transform definitions) with regression tests and seeds. CI now runs on Linux only. 1.7 and 3.1 wait for a clean nightly run. | #8 |
 | 2026-12-13 | 3.6 | Transforms as MLLP and file pipeline stages; hosted file listener. Tests pass. | #7 |
 | 2026-12-13 | 4.8, 3.6 | PR #6 merged: 4.8 Done (PV1-44 and PV1-45 shifted too). WP-3.6 claimed. | |
