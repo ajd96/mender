@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using Mender.Hl7.Transport.Mllp;
 using Mender.Hl7.V2;
 using Mender.Hl7.V2.Ack;
+using Mender.Hl7.V2.Transform;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
@@ -62,7 +63,7 @@ public static class Hl7ServiceCollectionExtensions
         services.AddSingleton<IHostedService>(sp => new MllpServerHostedService(
             name,
             sp.GetRequiredService<IOptionsMonitor<MllpServerOptions>>().Get(name),
-            sp.GetRequiredKeyedService<IHl7MessageHandler>(name),
+            Hl7Pipeline.ResolveHandler(sp, name),
             sp.GetRequiredService<IHl7V2Parser>(),
             sp.GetRequiredService<IAckFactory>(),
             sp.GetRequiredService<ILoggerFactory>(),
@@ -128,6 +129,24 @@ public sealed class Hl7MllpServerBuilder
     {
         ArgumentNullException.ThrowIfNull(factory);
         Services.AddKeyedSingleton(Name, (sp, _) => factory(sp));
+        return this;
+    }
+
+    /// <summary>
+    /// Runs the transform registered as <paramref name="transformName"/> (with <c>AddHl7Transform</c> or
+    /// <c>AddHl7TransformFile</c>) on each message before the handler. Call again to add more; they run in order.
+    /// ACKs still go to the original sender, because they are built from the message as received.
+    /// </summary>
+    public Hl7MllpServerBuilder UseTransform(string transformName)
+    {
+        Hl7Pipeline.AddTransform(Services, Name, transformName);
+        return this;
+    }
+
+    /// <summary>Sets how messages rejected by a transform are acknowledged. Default AR with fixed text.</summary>
+    public Hl7MllpServerBuilder WithTransformStageOptions(TransformStageOptions options)
+    {
+        Hl7Pipeline.SetStageOptions(Services, Name, options);
         return this;
     }
 }

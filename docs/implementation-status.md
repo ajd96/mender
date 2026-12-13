@@ -66,7 +66,7 @@ Needs only M1. Never reference a Model package from these.
 | 4.6 | Transform engine: schema, compiler, predicate language, atomic execution, dry run | 1.9 | Done | #4 | 2026-12-12 | Claude (M2 core thread) | JSON only: YAML needs a package and an ADR. `map` and `replace` are rejected until WP-4.7. Atomic runs use the new `Hl7Message.CreateCheckpoint`/`RestoreCheckpoint`. Fuzz target `transform` added to the nightly job; an in-process mutation test runs in CI. AOT smoke app runs a transform. |
 | 4.7 ∥ | Value maps (memory, CSV with reload) and regex step | 4.6 | Done | #5 | 2026-12-12 | Claude (M2 core thread) | `IValueMap`, `InMemoryValueMap`, `CsvValueMap` (RFC 4180, reload on change, previous table kept on a bad reload); `map` and `replace` steps. A half-written CSV can be read on reload, so files should be replaced atomically. |
 | 4.8 ∥ | Anonymisation package and `uk-test-data` profile | 4.6 | Done | #6 | 2026-12-13 | Claude (M2 core thread) | `Mender.Hl7.V2.Anonymisation`: pseudonymise, shiftDate, generalise, redact, drop; `uk-test-data` profile; leak check with rollback; NHS-number range or invalid check digit; `AnonymisationStep` for transforms. Leak test clean on all synthetic messages and corpus files; determinism and linkage tests. Coverage 95%. |
-| 3.6 | Transforms as MLLP and file pipeline stages | 3.5, 4.6 | In progress | | 2026-12-13 | Claude (M2 core thread) |  |
+| 3.6 | Transforms as MLLP and file pipeline stages | 3.5, 4.6 | Tests pass | #7 | 2026-12-13 | Claude (M2 core thread) | `TransformingMessageHandler` in V2.Transform (rejection acknowledged AR by default, AE configurable); Hosting: `AddHl7Transform`, `AddHl7TransformFile`, `AddHl7TransformCompiler`, `UseTransform` on MLLP and file listeners, hosted `AddHl7FileListener`, file listeners in the health check. Hosting now references V2.Transform and Transport.File. End-to-end MLLP and file tests check that the ACK goes to the original sender after MSH is rewritten. Outbound transforms are a direct `Apply` call; no client-side stage. |
 
 ## M2 optional: typed models, spec metadata and validation
 
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-13 | 3.6 | Transforms as MLLP and file pipeline stages; hosted file listener. Tests pass. | #7 |
 | 2026-12-13 | 4.8, 3.6 | PR #6 merged: 4.8 Done (PV1-44 and PV1-45 shifted too). WP-3.6 claimed. | |
 | 2026-12-12 | 4.8 | Anonymisation package (`Mender.Hl7.V2.Anonymisation`) and `uk-test-data` profile, `HL7V2-ANON-*` diagnostics. Tests pass. | #6 |
 | 2026-12-12 | 4.7, 4.8 | PR #5 merged: 4.7 Done. WP-4.8 claimed. | |
