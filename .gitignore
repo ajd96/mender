@@ -50,5 +50,8 @@ secrets.json
 
 # The purchased HL7 v2 database export must never be committed (see docs/design/system-design.md, section 12).
 spec-sources/private/
+# HL7-licensed specification files are kept local and not committed (decision of 2026-12-13).
+spec-sources/v2xml/
+spec-sources/v2plus/
 *.received
 BenchmarkDotNet.Artifacts/

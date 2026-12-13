@@ -20,3 +20,6 @@
 *.mllp    -text binary
 # Golden files are compared with LF line endings.
 tests/**/golden/*.txt text eol=lf
+
+# Specification sources are checksummed (spec-sources/checksums.txt): keep their bytes exactly.
+spec-sources/** -text
