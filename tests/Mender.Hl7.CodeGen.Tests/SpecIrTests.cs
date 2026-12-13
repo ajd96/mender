@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using Mender.Hl7.CodeGen.Ir;
@@ -9,7 +8,19 @@ namespace Mender.Hl7.CodeGen.Tests;
 /// <summary>WP-2.1 acceptance: schema tests for the Spec IR format, reader, writer and validator.</summary>
 public sealed class SpecIrTests
 {
-    private static string Golden([CallerFilePath] string source = "") => Path.Combine(Path.GetDirectoryName(source)!, "golden", "2.5.1.json");
+    // CallerFilePath is path-mapped to "/_/" in CI (deterministic builds), so find the project folder from the output folder.
+    private static string Golden()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "Mender.Hl7.CodeGen.Tests.csproj")))
+            {
+                return Path.Combine(dir.FullName, "golden", "2.5.1.json");
+            }
+        }
+
+        throw new InvalidOperationException("The test project folder was not found.");
+    }
 
     private static IReadOnlyList<string> Codes(IrVersion version) =>
         SpecIrValidator.Validate(version).Select(d => d.Code).ToList();
