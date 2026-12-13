@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Every code sample in docs/ (getting started, cookbook, migration guide) is compiled and run here (WP-8.3). -->
+  <PropertyGroup>
+    <!-- Samples stay short: xUnit1051 would add test cancellation tokens the docs do not show. -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.Hosting\Mender.Hl7.Hosting.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2.Anonymisation\Mender.Hl7.V2.Anonymisation.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Health check registration (AddHealthChecks) as an ASP.NET Core app has it. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
