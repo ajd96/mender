@@ -471,7 +471,7 @@ Implementation notes (WP-4.8):
 - The change log records paths only during a run, whatever the message's `ChangeLogOptions` say. The message still holds the originals in memory (ADR-014), so callers serialise the output and release the message.
 - `AnonymisationStep` runs an anonymiser as a transform `custom` step; a leak rejects the transform.
 - Diagnostic codes: `HL7V2-ANON-0001` leak detected, `0002` invalid date, `0003` no patient identifier, `0004` invalid postcode, `0005` edit failed.
-- `uk-test-data` additionally pseudonymises PID-18 (account), PID-21 (mother's identifier) and MRG-1 to MRG-4 (so merges still link), and drops PID-40. Episode dates such as PV1-44 are not shifted.
+- `uk-test-data` additionally pseudonymises PID-18 (account), PID-21 (mother's identifier) and MRG-1 to MRG-4 (so merges still link), drops PID-40, and shifts the admission and discharge dates (PV1-44, PV1-45) with the patient's other dates.
 
 ## 9. Validation, ACKs and MLLP transport
 

@@ -14,7 +14,7 @@ public sealed class LeakTests
         "MOTHERID1", "BIRTHVILLE", "200002", "OLDACC1", "OLDPID1", "PRIORNAME", "KINNAME", "JESSIE", "KINTOWN", "TE2 2ND",
         "01000000004", "01000000005", "19820303", "GUAR123", "GUARNAME", "GUARTOWN", "01000000006", "01000000007", "19600606",
         "GSSN999", "INSUREDNAME", "19700707", "INSTOWN", "POLICY8888", "EMPID1", "IN2SSN11", "MEDICARE22", "MEDICAIDNAME",
-        "MEDICAID33", "Free text", "Formatted text", "told nurse", "LOCAL-EXTENSION", "SAFE-CODE",
+        "MEDICAID33", "Free text", "Formatted text", "told nurse", "LOCAL-EXTENSION", "SAFE-CODE", "20240510",
     ];
 
     [Fact]

@@ -37,7 +37,7 @@ public sealed class AnonymisationProfile
 
     /// <summary>
     /// The built-in <c>uk-test-data</c> profile: pseudonymised PID, MRG, NK1, GT1, IN1 and IN2 identifiers;
-    /// redacted names and addresses; shifted dates of birth and death; the PID-11 postcode generalised to its
+    /// redacted names and addresses; shifted dates of birth, death, admission and discharge; the PID-11 postcode generalised to its
     /// outward code; phone numbers, NTE-3 and free-text OBX-5 (TX, FT) dropped; Z-segments removed unless
     /// allow-listed. The leak check looks for the original identifiers, patient and next-of-kin names,
     /// postcode and date of birth.
@@ -117,6 +117,10 @@ public sealed class AnonymisationProfile
 
         rules.Add(AnonymisationRule.Redact("IN2-7").WithLeakCategory(LeakCategory.Name));
         rules.Add(AnonymisationRule.Drop("IN2-63"));
+
+        // Episode dates move with the patient's other dates, so lengths of stay hold.
+        rules.Add(AnonymisationRule.ShiftDate("PV1-44"));
+        rules.Add(AnonymisationRule.ShiftDate("PV1-45"));
 
         // Free text.
         rules.Add(AnonymisationRule.Drop("NTE-3"));

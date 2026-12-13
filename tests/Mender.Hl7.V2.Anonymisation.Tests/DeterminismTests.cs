@@ -58,11 +58,15 @@ public sealed class DeterminismTests
         var dobShift = DayShift("19800101", output.Get("PID-7.1").Text);
         var deathShift = DayShift("20240401", output.Get("PID-29.1").Text);
         var kinShift = DayShift("19820303", output.Get("NK1-16.1").Text);
+        var admitShift = DayShift("20240501", output.Get("PV1-44.1").Text);
+        var dischargeShift = DayShift("20240510", output.Get("PV1-45.1").Text);
 
         Assert.NotEqual(0, dobShift);
         Assert.InRange(Math.Abs(dobShift), 1, 365);
         Assert.Equal(dobShift, deathShift);
         Assert.Equal(dobShift, kinShift);
+        Assert.Equal(dobShift, admitShift);
+        Assert.Equal(dobShift, dischargeShift);
     }
 
     [Fact]
