@@ -120,3 +120,22 @@ Mender.Hl7.Transport.Mllp.TlsMode.Required = 1 -> Mender.Hl7.Transport.Mllp.TlsM
 static Mender.Hl7.Transport.Mllp.MllpFraming.Frame(System.ReadOnlySpan<byte> payload) -> byte[]!
 static Mender.Hl7.Transport.Mllp.MllpFraming.TryReadFrame(ref System.Buffers.ReadOnlySequence<byte> buffer, int maxFrameBytes, out System.Buffers.ReadOnlySequence<byte> payload, out long discardedBytes) -> Mender.Hl7.Transport.Mllp.MllpFrameStatus
 static Mender.Hl7.Transport.Mllp.MllpFraming.WriteFrame(System.Buffers.IBufferWriter<byte>! writer, System.ReadOnlySpan<byte> payload) -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.DefaultEncoding.get -> System.Text.Encoding!
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.DefaultEncoding.set -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.FrameTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.FrameTimeout.set -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.IdleTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.IdleTimeout.set -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.MaxFrameBytes.get -> int
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.MaxFrameBytes.set -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.MllpConnectionOptions() -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.Name.get -> string!
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.Name.set -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.ParseOptions.get -> Mender.Hl7.V2.Hl7ParseOptions!
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.ParseOptions.set -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionOptions.Validate() -> System.Collections.Generic.IReadOnlyList<string!>!
+Mender.Hl7.Transport.Mllp.MllpConnectionProcessor
+Mender.Hl7.Transport.Mllp.MllpConnectionProcessor.MllpConnectionProcessor(Mender.Hl7.Transport.Mllp.MllpConnectionOptions! options, Mender.Hl7.V2.IHl7MessageHandler! handler, Mender.Hl7.V2.IHl7V2Parser? parser = null, Mender.Hl7.V2.Ack.IAckFactory? ackFactory = null, Microsoft.Extensions.Logging.ILogger? logger = null, System.TimeProvider? timeProvider = null) -> void
+Mender.Hl7.Transport.Mllp.MllpConnectionProcessor.Name.get -> string!
+Mender.Hl7.Transport.Mllp.MllpConnectionProcessor.ProcessAsync(System.IO.Pipelines.PipeReader! reader, System.IO.Pipelines.PipeWriter! writer, string! connectionId, System.Net.EndPoint? remote, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!

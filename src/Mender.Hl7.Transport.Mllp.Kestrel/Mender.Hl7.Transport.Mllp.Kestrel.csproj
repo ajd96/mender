@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- WP-8.5 (ADR-007): optional Kestrel adapter. Uses the ASP.NET Core shared framework, not a NuGet package. -->
+  <PropertyGroup>
+    <Description>Runs MLLP for HL7 v2 on a Kestrel endpoint in an ASP.NET Core host: listenOptions.UseHl7Mllp().</Description>
+    <PackageTags>$(PackageTags);kestrel;aspnetcore</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Mender.Hl7.Transport.Mllp\Mender.Hl7.Transport.Mllp.csproj" />
+  </ItemGroup>
+</Project>

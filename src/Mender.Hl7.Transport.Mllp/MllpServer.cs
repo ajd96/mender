@@ -33,6 +33,7 @@ public sealed class MllpServer : IAsyncDisposable
     private CancellationTokenSource? _cts;
     private Task? _acceptLoop;
     private SemaphoreSlim? _slots;
+    private MllpConnectionProcessor? _processor;
     private long _connectionCounter;
 
     /// <summary>Creates a server. Call <see cref="StartAsync"/> to begin listening.</summary>
@@ -81,6 +82,21 @@ public sealed class MllpServer : IAsyncDisposable
         }
 
         _options.TryGetBindAddress(out var address);
+        _processor = new MllpConnectionProcessor(
+            new MllpConnectionOptions
+            {
+                Name = _options.Name,
+                MaxFrameBytes = _options.MaxFrameBytes,
+                IdleTimeout = _options.IdleTimeout,
+                FrameTimeout = _options.FrameTimeout,
+                ParseOptions = _options.ParseOptions,
+                DefaultEncoding = _options.DefaultEncoding,
+            },
+            _handler,
+            _parser,
+            _ackFactory,
+            _logger,
+            _time);
         _allowed.Clear();
         foreach (var a in _options.AllowedRemoteAddresses)
         {
@@ -241,7 +257,7 @@ public sealed class MllpServer : IAsyncDisposable
             var writer = PipeWriter.Create(stream, new StreamPipeWriterOptions(leaveOpen: true));
             try
             {
-                await ProcessConnectionAsync(reader, writer, id, remote, cancellationToken).ConfigureAwait(false);
+                await _processor!.ProcessAsync(reader, writer, id, remote, cancellationToken).ConfigureAwait(false);
             }
             finally
             {
@@ -273,147 +289,6 @@ public sealed class MllpServer : IAsyncDisposable
             Hl7Telemetry.MllpActiveConnections.Add(-1);
             MllpLog.Disconnected(_logger, id);
         }
-    }
-
-    private async Task ProcessConnectionAsync(PipeReader reader, PipeWriter writer, string id, IPEndPoint? remote, CancellationToken cancellationToken)
-    {
-        long pending = 0;
-        while (!cancellationToken.IsCancellationRequested)
-        {
-            ReadResult result;
-            using (var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
-            {
-                timeout.CancelAfter(pending > 0 ? _options.FrameTimeout : _options.IdleTimeout);
-                try
-                {
-                    result = await reader.ReadAsync(timeout.Token).ConfigureAwait(false);
-                }
-                catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
-                {
-                    MllpLog.Timeout(_logger, id);
-                    return;
-                }
-            }
-
-            var buffer = result.Buffer;
-            var close = false;
-            try
-            {
-                while (true)
-                {
-                    var status = MllpFraming.TryReadFrame(ref buffer, _options.MaxFrameBytes, out var payload, out var discarded);
-                    if (discarded > 0)
-                    {
-                        MllpLog.Discarded(_logger, id, discarded);
-                    }
-
-                    if (status == MllpFrameStatus.Incomplete)
-                    {
-                        break;
-                    }
-
-                    if (status == MllpFrameStatus.FrameTooLarge)
-                    {
-                        MllpLog.FrameTooLarge(_logger, id, _options.MaxFrameBytes);
-                        close = true;
-                        break;
-                    }
-
-                    var ack = await ProcessFrameAsync(payload, id, remote, cancellationToken).ConfigureAwait(false);
-                    if (ack is not null)
-                    {
-                        MllpFraming.WriteFrame(writer, ack);
-                        var flush = await writer.FlushAsync(cancellationToken).ConfigureAwait(false);
-                        if (flush.IsCompleted)
-                        {
-                            close = true;
-                            break;
-                        }
-                    }
-                }
-
-                pending = buffer.Length;
-            }
-            finally
-            {
-                reader.AdvanceTo(buffer.Start, buffer.End);
-            }
-
-            if (close || result.IsCompleted)
-            {
-                return;
-            }
-        }
-    }
-
-    private async Task<byte[]?> ProcessFrameAsync(ReadOnlySequence<byte> payload, string id, IPEndPoint? remote, CancellationToken cancellationToken)
-    {
-        var started = _time.GetTimestamp();
-        using var activity = Hl7Telemetry.ActivitySource.StartActivity("hl7.mllp.receive", ActivityKind.Server);
-        activity?.SetTag("hl7.listener", _options.Name);
-
-        var parsed = _parser.Parse(payload, _options.ParseOptions);
-        if (!parsed.IsSuccess)
-        {
-            var code = parsed.Diagnostics.Count > 0 ? parsed.Diagnostics[^1].Code : "unknown";
-            MllpLog.ParseFailed(_logger, id, code);
-            activity?.SetStatus(ActivityStatusCode.Error, code);
-            return null;
-        }
-
-        using var message = parsed.Value;
-        activity?.SetTag("hl7.message_type", message.MessageType);
-        activity?.SetTag("hl7.version", message.Version.ToString());
-
-        HandlerResult result;
-        try
-        {
-            result = await _handler.HandleAsync(new Hl7InboundContext(message, _options.Name, id, remote?.ToString()), cancellationToken).ConfigureAwait(false);
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
-        }
-#pragma warning disable CA1031 // A handler failure must become an error ACK, whatever it is.
-        catch (Exception ex)
-#pragma warning restore CA1031
-        {
-            MllpLog.HandlerFailed(_logger, ex, id, message.MessageType);
-            result = HandlerResult.Error("Application internal error.");
-        }
-
-        var kind = AckFactory.IsEnhancedMode(message) ? AckKind.Commit : AckKind.Application;
-        if (result.CustomAck is null && !AckFactory.ShouldSendAck(message, kind, result.Outcome))
-        {
-            return null;
-        }
-
-        byte[] bytes;
-        if (result.CustomAck is { } custom)
-        {
-            bytes = Encode(custom);
-        }
-        else
-        {
-            using var ack = _ackFactory.Create(message, result.Outcome, new AckOptions
-            {
-                Kind = kind,
-                ErrorText = result.ErrorText,
-                ErrorCode = result.ErrorCode,
-            });
-            bytes = Encode(ack);
-        }
-
-        Hl7Telemetry.MllpProcessingDuration.Record(
-            _time.GetElapsedTime(started).TotalMilliseconds,
-            new KeyValuePair<string, object?>("hl7.listener", _options.Name));
-        return bytes;
-    }
-
-    private byte[] Encode(IReadOnlyHl7Message message)
-    {
-        var encoding = Hl7CharacterSets.ResolveForMessage(message) ?? _options.DefaultEncoding;
-        return encoding.GetBytes(message.ToEr7String());
     }
 
     private static IPAddress Normalize(IPAddress address) =>
