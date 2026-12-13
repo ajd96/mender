@@ -111,6 +111,12 @@ public sealed class Hl7Path : IEquatable<Hl7Path>
                 return false;
             }
 
+            if (index == All)
+            {
+                error = "[*] is not allowed on a group; group steps take a positive index.";
+                return false;
+            }
+
             groups.Add(new Hl7PathGroup(name, index == Unspecified ? 1 : index));
             s = s[(slash + 1)..];
         }

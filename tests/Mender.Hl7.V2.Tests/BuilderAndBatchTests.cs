@@ -232,4 +232,21 @@ public class CharacterSetTests
         Assert.Equal("8859/1", Hl7CharacterSets.ReadMsh18(bytes));
         Assert.Null(Hl7CharacterSets.ReadMsh18(Encoding.ASCII.GetBytes("MSH|^~\\&|A\r")));
     }
+
+    [Theory]
+    [InlineData("MSH")]
+    [InlineData("MSH\r")]
+    [InlineData("XX|MSH\nPID|1")]
+    public void ReadMsh18_without_a_field_separator_finds_nothing(string text) =>
+        Assert.Null(Hl7CharacterSets.ReadMsh18(Encoding.ASCII.GetBytes(text)));
+
+    [Fact]
+    public void Nightly_fuzz_er7_crash_returns_a_result_instead_of_throwing()
+    {
+        // Found by the er7 fuzz target on 2026-12-13: "MSH" directly before a line end.
+        var bytes = Convert.FromBase64String("TVN8SF5cJn58QXz/////Dwz/BwAAAAAAAAAA////////////TVNIDVBJRHwxfHxYODAwMDEzTl5eSE9TUF5NUn40NV5eXkFMVF5QSXx8Q3xeflwmfEF8QnxDfER8MjAyCjQwNTAxCjExOTk+////Pj4=");
+        var result = Hl7V2Parser.Default.Parse(bytes.AsSpan());
+        Assert.False(result.IsSuccess);
+        Assert.NotEmpty(result.Diagnostics);
+    }
 }

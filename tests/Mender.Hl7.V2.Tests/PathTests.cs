@@ -60,6 +60,25 @@ public class PathTests
         });
     }
 
+    [Theory]
+    [InlineData("ORDER[*]/OBX-5")]
+    [InlineData("A[*]/PID-3")]
+    public void Group_steps_take_no_wildcard(string text)
+    {
+        // Found by the path fuzz target on 2026-12-13: a group [*] was written back as [-1].
+        Assert.False(Hl7Path.TryParse(text, out _, out var error));
+        Assert.Contains("group", error, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("ORDER_OBSERVATION[2]/OBSERVATION/OBX[*]-5[1].2.3")]
+    [InlineData("PATIENT/PID[3]-3[+]")]
+    public void Paths_round_trip_through_text(string text)
+    {
+        var path = Hl7Path.Parse(text);
+        Assert.Equal(path, Hl7Path.Parse(path.ToString()));
+    }
+
     [Fact]
     public void ParseRelative_prefixes_segment()
     {
