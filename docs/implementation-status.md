@@ -77,7 +77,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 | 2.1 ∥ | IR schema, model and validator | 0.1 | Done | #9 | 2026-12-13 | Claude (M2 core thread) | `tools/Mender.Hl7.CodeGen` (`hl7gen`): IR model (`IrVersion` and items), source-generated JSON reader and canonical writer, `SpecIrValidator` (`HL7GEN-IR-0001` to `0019`), `hl7gen validate-ir`. Schema in `spec-ir/schema/spec-ir.schema.json`; one file per version, `spec-ir/<version>.json`. No IR files yet (WP-2.2 to 2.4). Repetitions: `maxRepetitions` 1 or more, -1 for unbounded. Message structures keep groups as nested elements; the state machine is built by the emitter (WP-2.6). |
 | 2.2 ∥ | Importer: v2 database export to IR | 2.1 | Blocked | | 2026-12-11 | | Needs the purchased HL7 v2 database export in `spec-sources/private/` (git-ignored). |
 | 2.3 ∥ | Importer: v2.xml XSDs | 2.1 | Not started | |  | | Can start once 2.1 is done; needs the public v2.xml schemas in `spec-sources/`. |
-| 2.4 ∥ | Importer: THO tables and v2+ | 2.1 | In progress | #10 | 2026-12-13 | Claude (M2 core thread) | THO part in #10: `hl7gen import-tho` reads the committed THO v2 tables (`spec-sources/tho`, CC0, checksummed) into a tables-only IR per version, with `HL7GEN-THO-0001` to `0007`. Next: v2+ importer; v2+ files stay local (git-ignored). |
+| 2.4 ∥ | Importer: THO tables and v2+ | 2.1 | Tests pass | #10, #11 | 2026-12-13 | Claude (M2 core thread) | `hl7gen import-tho` (#10) reads the committed THO v2 tables (`spec-sources/tho`, CC0, checksummed) into a tables-only IR per version (`HL7GEN-THO-0001` to `0007`). `hl7gen import-v2plus` (#11) reads v2+ segments and data types from the local, git-ignored `spec-sources/v2plus` (`HL7GEN-V2P-0001` to `0006`); structures and events are not imported. Tables reconcile: every v2+ data type reference resolves; 207 v2+ table references are missing from THO, left for the reconciler (2.5). |
 | 2.5 | Reconciler and `diff-ir` | 2.2, 2.3, 2.4 | Not started | |  | |  |
 | 2.6 | v2 emitter: types, segments, groups, state machines, registry | 2.5, 1.3 | Not started | |  | |  |
 | 2.7 ∥ | Generate all 15 version packages (one agent per 3 or 4 versions) | 2.6 | Not started | |  | |  |
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-13 | 2.4 | v2+ importer for segments and data types; IR allows withdrawn elements without a data type and the `Varies` type. Tests pass. | #11 |
 | 2026-12-13 | 2.4 | THO v2 tables committed with checksums; `import-tho` importer and tests. v2+ importer still to do. | #10 |
 | 2026-12-13 | 2.1, 2.4 | 2.1 merged (Done). 2.4 claimed. | #10 |
 | 2026-12-13 | 2.1 | Spec IR model, schema, canonical JSON and validator in the new `hl7gen` tool. Tests pass. | #9 |

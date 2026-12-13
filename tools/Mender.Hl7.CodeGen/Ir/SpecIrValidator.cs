@@ -27,7 +27,7 @@ public static partial class SpecIrValidator
     [GeneratedRegex("^[A-Z][A-Z0-9]{2}$")]
     private static partial Regex SegmentId();
 
-    [GeneratedRegex("^[A-Z][A-Z0-9_]{1,7}$")]
+    [GeneratedRegex("^([A-Z][A-Z0-9_]{1,7}|Varies)$")]
     private static partial Regex DataTypeCode();
 
     [GeneratedRegex("^[A-Z0-9]{3}(_[A-Z0-9]{3})?$")]
@@ -209,7 +209,7 @@ public static partial class SpecIrValidator
                 var cat = $"{at}.components[{component.Position}]";
                 CheckItem(component, cat);
                 CheckName(component.Name, cat);
-                CheckTypeRef(component.DataType, cat);
+                CheckTypeRef(component.DataType, component.Usage, cat);
                 CheckPositiveLength(component.Length, cat + ".length");
                 CheckConformanceLength(component.ConformanceLength, cat);
                 CheckTableRef(component.Table, cat);
@@ -227,7 +227,7 @@ public static partial class SpecIrValidator
                 var fat = $"{at}.fields[{field.Seq}]";
                 CheckItem(field, fat);
                 CheckName(field.Name, fat);
-                CheckTypeRef(field.DataType, fat);
+                CheckTypeRef(field.DataType, field.Usage, fat);
                 CheckPositiveLength(field.Length, fat + ".length");
                 CheckConformanceLength(field.ConformanceLength, fat);
                 CheckTableRef(field.Table, fat);
@@ -341,11 +341,14 @@ public static partial class SpecIrValidator
             }
         }
 
-        private void CheckTypeRef(string code, string at)
+        private void CheckTypeRef(string? code, IrUsage usage, string at)
         {
             if (string.IsNullOrEmpty(code))
             {
-                Error(IrDiagnosticCodes.MissingValue, "A data type is required.", at + ".dataType");
+                if (usage != IrUsage.W)
+                {
+                    Error(IrDiagnosticCodes.MissingValue, "A data type is required unless the element is withdrawn.", at + ".dataType");
+                }
             }
             else if (!_types.ContainsKey(code))
             {
@@ -410,7 +413,7 @@ public static partial class SpecIrValidator
                 state[code] = 1;
                 foreach (var component in _types[code].Components)
                 {
-                    if (_types.ContainsKey(component.DataType))
+                    if (component.DataType is not null && _types.ContainsKey(component.DataType))
                     {
                         Visit(component.DataType);
                     }

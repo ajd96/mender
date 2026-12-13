@@ -38,7 +38,7 @@
       "additionalProperties": false,
       "required": ["code", "name", "kind", "sources", "lineageKey"],
       "properties": {
-        "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,7}$" },
+        "code": { "type": "string", "pattern": "^([A-Z][A-Z0-9_]{1,7}|Varies)$" },
         "name": { "type": "string", "minLength": 1 },
         "kind": { "enum": ["Primitive", "Composite"] },
         "maxLength": { "$ref": "#/$defs/length" },
@@ -50,11 +50,11 @@
     "component": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["position", "name", "dataType", "sources", "lineageKey"],
+      "required": ["position", "name", "sources", "lineageKey"],
       "properties": {
         "position": { "type": "integer", "minimum": 1 },
         "name": { "type": "string", "minLength": 1 },
-        "dataType": { "type": "string", "minLength": 1 },
+        "dataType": { "type": "string", "minLength": 1, "description": "Omitted only for a withdrawn element (usage W) that has no data type." },
         "usage": { "$ref": "#/$defs/usage" },
         "length": { "$ref": "#/$defs/length" },
         "conformanceLength": { "$ref": "#/$defs/conformanceLength" },
@@ -78,11 +78,11 @@
     "field": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["seq", "name", "dataType", "sources", "lineageKey"],
+      "required": ["seq", "name", "sources", "lineageKey"],
       "properties": {
         "seq": { "type": "integer", "minimum": 1 },
         "name": { "type": "string", "minLength": 1 },
-        "dataType": { "type": "string", "minLength": 1 },
+        "dataType": { "type": "string", "minLength": 1, "description": "Omitted only for a withdrawn element (usage W) that has no data type." },
         "usage": { "$ref": "#/$defs/usage" },
         "maxRepetitions": { "type": "integer", "description": "1 or more, or -1 for unbounded.", "anyOf": [{ "minimum": 1 }, { "const": -1 }] },
         "length": { "$ref": "#/$defs/length" },

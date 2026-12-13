@@ -130,8 +130,8 @@ public sealed record IrComponent : IrItem
     /// <summary>The name.</summary>
     public string Name { get; init; } = string.Empty;
 
-    /// <summary>The component's data type code.</summary>
-    public string DataType { get; init; } = string.Empty;
+    /// <summary>The component's data type code. Null only for a withdrawn component (usage <see cref="IrUsage.W"/>) that has none.</summary>
+    public string? DataType { get; init; }
 
     /// <summary>Optionality.</summary>
     public IrUsage Usage { get; init; } = IrUsage.O;
@@ -171,8 +171,8 @@ public sealed record IrField : IrItem
     /// <summary>The name.</summary>
     public string Name { get; init; } = string.Empty;
 
-    /// <summary>The field's data type code.</summary>
-    public string DataType { get; init; } = string.Empty;
+    /// <summary>The field's data type code. Null only for a withdrawn field (usage <see cref="IrUsage.W"/>) that has none.</summary>
+    public string? DataType { get; init; }
 
     /// <summary>Optionality.</summary>
     public IrUsage Usage { get; init; } = IrUsage.O;
