@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "version": "2.5.1",
+  "sources": [
+    {
+      "id": "v2db",
+      "release": "test fixture"
+    },
+    {
+      "id": "v2xml",
+      "release": "2.5.1",
+      "checksum": "sha256:0000"
+    }
+  ],
+  "dataTypes": [
+    {
+      "code": "CX",
+      "name": "Extended Composite ID with Check Digit",
+      "kind": "Composite",
+      "components": [
+        {
+          "position": 1,
+          "name": "ID Number",
+          "dataType": "ST",
+          "usage": "R",
+          "sources": [
+            "v2db"
+          ],
+          "lineageKey": "c1"
+        },
+        {
+          "position": 2,
+          "name": "Check Digit",
+          "dataType": "ST",
+          "usage": "O",
+          "sources": [
+            "v2db"
+          ],
+          "lineageKey": "c2"
+        },
+        {
+          "position": 3,
+          "name": "Check Digit Scheme",
+          "dataType": "ID",
+          "usage": "O",
+          "table": "0061",
+          "sources": [
+            "v2db"
+          ],
+          "lineageKey": "c3"
+        },
+        {
+          "position": 4,
+          "name": "Assigning Authority",
+          "dataType": "HD",
+          "usage": "O",
+          "sources": [
+            "v2db"
+          ],
+          "lineageKey": "c4"
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "CX"
+    },
+    {
+      "code": "DTM",
+      "name": "Date/Time",
+      "kind": "Primitive",
+      "maxLength": 24,
+      "components": [],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "DTM"
+    },
+    {
+      "code": "HD",
+      "name": "Hierarchic Designator",
+      "kind": "Composite",
+      "components": [
+        {
+          "position": 1,
+          "name": "Namespace ID",
+          "dataType": "IS",
+          "usage": "O",
+          "table": "0300",
+          "sources": [
+            "v2db"
+          ],
+          "lineageKey": "c1"
+        },
+        {
+          "position": 2,
+          "name": "Universal ID",
+          "dataType": "ST",
+          "usage": "O",
+          "sources": [
+            "v2db"
+          ],
+          "lineageKey": "c2"
+        },
+        {
+          "position": 3,
+          "name": "Universal ID Type",
+          "dataType": "ID",
+          "usage": "O",
+          "table": "0301",
+          "sources": [
+            "v2db"
+          ],
+          "lineageKey": "c3"
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "HD"
+    },
+    {
+      "code": "ID",
+      "name": "Coded Value for HL7 Tables",
+      "kind": "Primitive",
+      "components": [],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "ID"
+    },
+    {
+      "code": "IS",
+      "name": "Coded Value for User-Defined Tables",
+      "kind": "Primitive",
+      "components": [],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "IS"
+    },
+    {
+      "code": "SI",
+      "name": "Sequence ID",
+      "kind": "Primitive",
+      "components": [],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "SI"
+    },
+    {
+      "code": "ST",
+      "name": "String Data",
+      "kind": "Primitive",
+      "components": [],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "ST"
+    }
+  ],
+  "segments": [
+    {
+      "id": "EVN",
+      "name": "Event Type",
+      "fields": [
+        {
+          "seq": 1,
+          "name": "Event Type Code",
+          "dataType": "ID",
+          "usage": "B",
+          "maxRepetitions": 1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f1"
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "EVN"
+    },
+    {
+      "id": "MSH",
+      "name": "Message Header",
+      "fields": [
+        {
+          "seq": 1,
+          "name": "Field Separator",
+          "dataType": "ST",
+          "usage": "R",
+          "maxRepetitions": 1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f1"
+        },
+        {
+          "seq": 2,
+          "name": "Encoding Characters",
+          "dataType": "ST",
+          "usage": "R",
+          "maxRepetitions": 1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f2"
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "MSH"
+    },
+    {
+      "id": "NK1",
+      "name": "Next of Kin / Associated Parties",
+      "fields": [
+        {
+          "seq": 1,
+          "name": "Set ID - NK1",
+          "dataType": "SI",
+          "usage": "R",
+          "maxRepetitions": 1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f1"
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "NK1"
+    },
+    {
+      "id": "PID",
+      "name": "Patient Identification",
+      "fields": [
+        {
+          "seq": 1,
+          "name": "Set ID - PID",
+          "dataType": "SI",
+          "usage": "O",
+          "maxRepetitions": 1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f1"
+        },
+        {
+          "seq": 2,
+          "name": "Patient ID",
+          "dataType": "CX",
+          "usage": "B",
+          "maxRepetitions": 1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f2"
+        },
+        {
+          "seq": 3,
+          "name": "Patient Identifier List",
+          "dataType": "CX",
+          "usage": "R",
+          "maxRepetitions": -1,
+          "length": 250,
+          "dataElementId": "00106",
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "00106"
+        },
+        {
+          "seq": 4,
+          "name": "Alternate Patient ID - PID",
+          "dataType": "CX",
+          "usage": "B",
+          "maxRepetitions": -1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f4"
+        },
+        {
+          "seq": 5,
+          "name": "Patient Name",
+          "dataType": "ST",
+          "usage": "R",
+          "maxRepetitions": -1,
+          "length": 250,
+          "conformanceLength": "250#",
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f5"
+        },
+        {
+          "seq": 6,
+          "name": "Mother\u0027s Maiden Name",
+          "dataType": "ST",
+          "usage": "O",
+          "maxRepetitions": -1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f6"
+        },
+        {
+          "seq": 7,
+          "name": "Date/Time of Birth",
+          "dataType": "DTM",
+          "usage": "O",
+          "maxRepetitions": 1,
+          "length": 250,
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f7"
+        },
+        {
+          "seq": 8,
+          "name": "Administrative Sex",
+          "dataType": "IS",
+          "usage": "O",
+          "maxRepetitions": 1,
+          "length": 250,
+          "table": "0001",
+          "sources": [
+            "v2db",
+            "v2xml"
+          ],
+          "lineageKey": "f8"
+        }
+      ],
+      "sources": [
+        "v2db",
+        "v2xml"
+      ],
+      "lineageKey": "PID"
+    }
+  ],
+  "messageStructures": [
+    {
+      "id": "ACK",
+      "elements": [
+        {
+          "kind": "Segment",
+          "name": "MSH",
+          "optional": false,
+          "repeating": false,
+          "children": []
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "ACK"
+    },
+    {
+      "id": "ADT_A01",
+      "elements": [
+        {
+          "kind": "Segment",
+          "name": "MSH",
+          "optional": false,
+          "repeating": false,
+          "children": []
+        },
+        {
+          "kind": "Segment",
+          "name": "EVN",
+          "optional": false,
+          "repeating": false,
+          "children": []
+        },
+        {
+          "kind": "Segment",
+          "name": "PID",
+          "optional": false,
+          "repeating": false,
+          "children": []
+        },
+        {
+          "kind": "Segment",
+          "name": "NK1",
+          "optional": true,
+          "repeating": true,
+          "children": []
+        },
+        {
+          "kind": "Group",
+          "name": "PROCEDURE",
+          "optional": true,
+          "repeating": true,
+          "children": [
+            {
+              "kind": "Segment",
+              "name": "NK1",
+              "optional": false,
+              "repeating": false,
+              "children": []
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "ADT_A01"
+    }
+  ],
+  "events": [
+    {
+      "code": "A01",
+      "description": "Admit/visit notification",
+      "messages": [
+        {
+          "messageType": "ADT",
+          "structure": "ADT_A01",
+          "ackStructure": "ACK"
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "A01"
+    }
+  ],
+  "tables": [
+    {
+      "number": "0001",
+      "name": "Administrative Sex",
+      "type": "User",
+      "values": [
+        {
+          "code": "F",
+          "display": "Female",
+          "deprecated": false
+        },
+        {
+          "code": "M",
+          "display": "Male",
+          "deprecated": false
+        },
+        {
+          "code": "U",
+          "display": "Unknown",
+          "deprecated": false
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "0001"
+    },
+    {
+      "number": "0061",
+      "name": "Check Digit Scheme",
+      "type": "Hl7",
+      "values": [
+        {
+          "code": "M10",
+          "display": "Mod 10 algorithm",
+          "deprecated": false
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "0061"
+    },
+    {
+      "number": "0300",
+      "name": "Namespace ID",
+      "type": "User",
+      "values": [],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "0300"
+    },
+    {
+      "number": "0301",
+      "name": "Universal ID Type",
+      "type": "Hl7",
+      "values": [
+        {
+          "code": "DNS",
+          "deprecated": true
+        },
+        {
+          "code": "ISO",
+          "deprecated": false
+        }
+      ],
+      "sources": [
+        "v2db"
+      ],
+      "lineageKey": "0301"
+    }
+  ]
+}

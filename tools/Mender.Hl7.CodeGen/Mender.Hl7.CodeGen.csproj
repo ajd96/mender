@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The hl7gen code generator (design section 12). Build-time tool only; never shipped in a runtime package. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>hl7gen</AssemblyName>
+    <RootNamespace>Mender.Hl7.CodeGen</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>hl7gen: imports HL7 v2 specification sources into the Spec IR, validates it and generates typed models.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mender.Hl7.CodeGen.Tests" />
+  </ItemGroup>
+</Project>
