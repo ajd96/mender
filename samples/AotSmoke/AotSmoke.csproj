@@ -17,6 +17,7 @@
     <ProjectReference Include="..\..\src\Mender.Hl7.V2.Ack\Mender.Hl7.V2.Ack.csproj" />
     <ProjectReference Include="..\..\src\Mender.Hl7.Transport.Mllp\Mender.Hl7.Transport.Mllp.csproj" />
     <ProjectReference Include="..\..\src\Mender.Hl7.V2.Transform\Mender.Hl7.V2.Transform.csproj" />
+    <ProjectReference Include="..\..\src\Mender.Hl7.V2.Anonymisation\Mender.Hl7.V2.Anonymisation.csproj" />
     <ProjectReference Include="..\..\src\Mender.Hl7.Testing\Mender.Hl7.Testing.csproj" />
   </ItemGroup>
 </Project>

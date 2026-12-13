@@ -4,6 +4,7 @@ using Mender.Hl7.Testing;
 using Mender.Hl7.Transport.Mllp;
 using Mender.Hl7.V2;
 using Mender.Hl7.V2.Ack;
+using Mender.Hl7.V2.Anonymisation;
 using Mender.Hl7.V2.Transform;
 
 // NF-AOT-01 smoke test: exercises parsing, editing, writing, ACKs and MLLP framing under Native AOT.
@@ -68,6 +69,14 @@ using (var oru = Hl7V2Parser.Default.Parse(SyntheticMessages.OruR01V23).Value!)
     Check(oru.Get("OBX[2]-6.3").Text == "UCUM" && oru.Get("PID-2.1").Text == "200002", "transform result");
     var rejected = new TransformCompiler().Compile("""{"transform":"r","steps":[{"set":{"path":"MSH-6","value":"X"}},{"set":{"path":"PID-5.1","value":"\"\""}}]}""").Value!.Apply(oru);
     Check(rejected.Outcome == TransformOutcome.Rejected && oru.Get("MSH-6").Text == "HOSP", "transform rollback");
+}
+
+using (var adt = Hl7V2Parser.Default.Parse(SyntheticMessages.AdtA01V251).Value!)
+{
+    var anonymiser = new Anonymiser(AnonymisationProfile.UkTestData(), new AnonymiserOptions(AnonymisationKey.FromBytes(new byte[32])));
+    var anonymised = anonymiser.Anonymise(adt);
+    Check(anonymised.Succeeded && adt.Get("PID-5.1").Text == "REDACTED" && adt.Get("PID-11.5").Text == "TE1", "anonymise");
+    Check(adt.Get("PID-3.1").Text.Length == 6 && adt.Get("PID-3.1").Text != "100001" && !adt.ToEr7String().Contains("ZPI"), "anonymise identifiers");
 }
 
 Check(Hl7DateTime.TryParse("20240501123045.1234+0100", out var dt) && dt.ToString() == "20240501123045.1234+0100", "date/time");

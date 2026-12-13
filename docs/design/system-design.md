@@ -461,6 +461,18 @@ cmp   := path ('==' | '!=' | 'startsWith' | 'matches') literal
 - **Output:** a report of fields changed with counts, no values, plus an optional leak check that fails any message still containing an original identifier, name, postcode or birth date.
 - Anonymisation reduces risk but does not guarantee anonymity. Output needs information governance sign-off before it leaves a controlled environment.
 
+Implementation notes (WP-4.8):
+
+- `Anonymiser(profile, options).Anonymise(message)` changes the message in place and returns a report: values changed per rule, segments removed, leaks (field and category) and diagnostics, never values. A failed run (a leak or a failed edit) returns the message to its state before the call, through an edit checkpoint.
+- Rules take segment paths. A path without a segment index applies to every occurrence, and without a repetition to every repetition. `pseudonymise` and `redact` change every non-empty leaf (component and subcomponent) under the path; date rules take component 1 only, so a TS field's degree-of-precision component stays. `drop` of a whole field removes every repetition. `When("2", "TX", "FT")` limits a rule to segments whose field holds one of the values.
+- Pseudonyms: HMAC-SHA256 over a domain label and the value, extended with a counter. Digits stay digits and letters keep their case; other characters are kept. Any ten-digit result is NHS-number-shaped: it comes from `NhsNumberRange` with a valid Modulus 11 check digit when one is configured, and otherwise gets an invalid check digit.
+- Date offset: HMAC of the first `PID-3.1` (read before any rule runs), nonzero, within `MaxDateShiftDays` (default 365). All dates of one patient move together, so intervals hold. Only the date part changes: time, fraction and offset text stay as written. A value that is not a date is cleared with a warning; with no patient identifier the key's fallback offset is used with a warning.
+- Leak check: originals are collected as rules run. Identifiers and names are matched word by word (words of three or more characters), postcodes with spaces removed, and birth dates as the start of any date. Street and town words are redacted but not checked, because they match unrelated text.
+- The change log records paths only during a run, whatever the message's `ChangeLogOptions` say. The message still holds the originals in memory (ADR-014), so callers serialise the output and release the message.
+- `AnonymisationStep` runs an anonymiser as a transform `custom` step; a leak rejects the transform.
+- Diagnostic codes: `HL7V2-ANON-0001` leak detected, `0002` invalid date, `0003` no patient identifier, `0004` invalid postcode, `0005` edit failed.
+- `uk-test-data` additionally pseudonymises PID-18 (account), PID-21 (mother's identifier) and MRG-1 to MRG-4 (so merges still link), drops PID-40, and shifts the admission and discharge dates (PV1-44, PV1-45) with the patient's other dates.
+
 ## 9. Validation, ACKs and MLLP transport
 
 ACK generation and MLLP ship in M1; the validation engine is part of the optional M2 typed-models track.
