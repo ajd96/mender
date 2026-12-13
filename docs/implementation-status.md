@@ -37,6 +37,7 @@ Use only these values in the Status column.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-13 | 3.2, 8.3, 8.5 | Paced MLLP latency test added to the nightly benchmarks job (4-core free runner). 8.5 merged (Done). 8.3 claimed. | |
 | 2026-12-13 | 8.5 | Kestrel adapter `UseHl7Mllp()` in a new package, shared `MllpConnectionProcessor`, sample host. Tests pass. | #12 |
 | 2026-12-13 | 2.4, 8.5 | 2.4 merged (Done). 8.5 claimed. 2.3 waits for the v2.xml XSDs (not reachable from the build container). | |
 | 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | First green build on .NET SDK 10.0.1xx. PublicApiAnalyzers and BannedApiAnalyzers added (ADR-022); package versions checked and updated; `dotnet test` uses Microsoft.Testing.Platform (`global.json`). RS0026/RS0027 off until the WP-8.4 API review. |
@@ -54,7 +55,7 @@ Use only these values in the Status column.
 | 1.9 | Structural edits: segment handles, insert, remove, move, repetitions, `Clone`, `RevertAll`, `ChangeEncodingCharacters`, `ChangeVersion`, `OriginalHeader`, `Freeze` with edits | 1.8 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | `ChangeEncodingCharacters` decodes delimiter escapes (`\F\`, `\S\`, ...) and re-escapes for the new set, so every value keeps its text. Other escapes keep their content. |
 | 4.2 | ACK factory, original and enhanced modes, built from `OriginalHeader` | 1.9 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Golden ACKs in `tests/Mender.Hl7.V2.Ack.Tests/golden/`. |
 | 3.1 | MLLP framer, Release 1 and 2 | 1.2 | Tests pass | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Partial, garbage and oversize frame tests pass. Done after the first clean nightly run of the `mllp` fuzz harness. |
-| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | Tests pass | #3 | 2026-12-12 | Claude (M1 acceptance thread) | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter not included. Mutual TLS and chaos tests pass; throughput about 77,000 msg/s on 4 cores. Still missing: p99 ACK latency under 5 ms at 5,000 msg/s on 8 cores (needs a paced load test). |
+| 3.2 | MLLP server: TLS, Pipelines, Channels, limits | 3.1, 4.2 | Tests pass | #3 | 2026-12-13 | Claude (M1 acceptance thread) | One message at a time per connection (natural backpressure) instead of a bounded channel. Kestrel adapter in WP-8.5. Mutual TLS and chaos tests pass; throughput about 77,000 msg/s on 4 cores. Latency: paced load test (`Mender.Hl7.Benchmarks latency`) runs nightly on the free standard Linux runner, 4 cores rather than 8 (Ashleigh, 2026-12-13); local 4-core run: p99 0.30 ms at 5,000 msg/s. Done after the first nightly pass. |
 | 3.3 ∥ | MLLP client: pooling, correlation, retry, circuit breaker | 3.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) |  |
 | 3.5 | Hosting, Options, OpenTelemetry, health checks | 3.2, 3.3 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Traces and metrics captured in `TelemetryTests`; MllpEcho smoke test in CI. |
 
@@ -100,9 +101,9 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 8.1 | Performance pass | M1, M2 core | Not started | |  | |  |
 | 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | Not started | |  | |  |
-| 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Not started | |  | |  |
+| 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | In progress | | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). |
 | 8.4 | API freeze, signing, SBOM | 8.1, 8.2, 8.3 | Not started | |  | |  |
-| 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Tests pass | #12 | 2026-12-13 | Claude (M2 core thread) | New package `Mender.Hl7.Transport.Mllp.Kestrel` (`UseHl7Mllp()`), using the ASP.NET Core shared framework. The connection loop moved to the public `MllpConnectionProcessor` in Transport.Mllp, shared with `MllpServer`. 12 tests run an ASP.NET Core host (ACKs, AE, ordering, split and oversize frames, idle timeout, TLS via `UseHttps`, loopback rule, DI). Sample `samples/KestrelMllp`. |
+| 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Done | #12 | 2026-12-13 | Claude (M2 core thread) | New package `Mender.Hl7.Transport.Mllp.Kestrel` (`UseHl7Mllp()`), using the ASP.NET Core shared framework. The connection loop moved to the public `MllpConnectionProcessor` in Transport.Mllp, shared with `MllpServer`. 12 tests run an ASP.NET Core host (ACKs, AE, ordering, split and oversize frames, idle timeout, TLS via `UseHttps`, loopback rule, DI). Sample `samples/KestrelMllp`. |
 
 ## Deferred
 

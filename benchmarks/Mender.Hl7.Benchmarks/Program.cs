@@ -5,7 +5,13 @@ using Mender.Hl7.V2.Ack;
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Running;
 
+if (args.Length > 0 && args[0] == "latency")
+{
+    return await LatencyTest.RunAsync(args[1..]);
+}
+
 BenchmarkSwitcher.FromAssembly(typeof(ParseBenchmarks).Assembly).Run(args);
+return 0;
 
 /// <summary>NF-PERF-01: lazy ER7 parse of a ~2 KB ADT^A01 (target ≤ 2 µs, ≤ 3 allocations).</summary>
 [MemoryDiagnoser]
