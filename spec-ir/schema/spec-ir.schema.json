@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ajd96/mender/spec-ir/schema/spec-ir.schema.json",
+  "title": "Mender Spec IR: one HL7 v2 version",
+  "description": "One file per HL7 v2 version, named <version>.json. Written by hl7gen in canonical order; never edit by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "version", "sources"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "version": { "enum": ["2.1", "2.2", "2.3", "2.3.1", "2.4", "2.5", "2.5.1", "2.6", "2.7", "2.7.1", "2.8", "2.8.1", "2.8.2", "2.9", "2.9.1"] },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "dataTypes": { "type": "array", "items": { "$ref": "#/$defs/dataType" } },
+    "segments": { "type": "array", "items": { "$ref": "#/$defs/segment" } },
+    "messageStructures": { "type": "array", "items": { "$ref": "#/$defs/messageStructure" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "tables": { "type": "array", "items": { "$ref": "#/$defs/table" } }
+  },
+  "$defs": {
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "lineageKey": { "type": "string", "minLength": 1 },
+    "usage": { "enum": ["R", "RE", "O", "C", "CE", "X", "B", "W"] },
+    "length": { "type": "integer", "minimum": 1 },
+    "conformanceLength": { "type": "string", "pattern": "^[0-9]+[=#]?$" },
+    "tableNumber": { "type": "string", "pattern": "^[0-9]{4,5}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "release": { "type": "string" },
+        "checksum": { "type": "string" }
+      }
+    },
+    "dataType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "name", "kind", "sources", "lineageKey"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,7}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["Primitive", "Composite"] },
+        "maxLength": { "$ref": "#/$defs/length" },
+        "components": { "type": "array", "items": { "$ref": "#/$defs/component" } },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "lineageKey": { "$ref": "#/$defs/lineageKey" }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "name", "dataType", "sources", "lineageKey"],
+      "properties": {
+        "position": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "dataType": { "type": "string", "minLength": 1 },
+        "usage": { "$ref": "#/$defs/usage" },
+        "length": { "$ref": "#/$defs/length" },
+        "conformanceLength": { "$ref": "#/$defs/conformanceLength" },
+        "table": { "$ref": "#/$defs/tableNumber" },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "lineageKey": { "$ref": "#/$defs/lineageKey" }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "sources", "lineageKey"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9]{2}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "lineageKey": { "$ref": "#/$defs/lineageKey" }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "name", "dataType", "sources", "lineageKey"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "dataType": { "type": "string", "minLength": 1 },
+        "usage": { "$ref": "#/$defs/usage" },
+        "maxRepetitions": { "type": "integer", "description": "1 or more, or -1 for unbounded.", "anyOf": [{ "minimum": 1 }, { "const": -1 }] },
+        "length": { "$ref": "#/$defs/length" },
+        "conformanceLength": { "$ref": "#/$defs/conformanceLength" },
+        "table": { "$ref": "#/$defs/tableNumber" },
+        "dataElementId": { "type": "string" },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "lineageKey": { "$ref": "#/$defs/lineageKey" }
+      }
+    },
+    "messageStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "elements", "sources", "lineageKey"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z0-9]{3}(_[A-Z0-9]{3})?$" },
+        "elements": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/element" } },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "lineageKey": { "$ref": "#/$defs/lineageKey" }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name"],
+      "properties": {
+        "kind": { "enum": ["Segment", "Group"] },
+        "name": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+        "optional": { "type": "boolean" },
+        "repeating": { "type": "boolean" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/element" } }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "messages", "sources", "lineageKey"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+        "description": { "type": "string" },
+        "messages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/eventMessage" } },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "lineageKey": { "$ref": "#/$defs/lineageKey" }
+      }
+    },
+    "eventMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["messageType", "structure"],
+      "properties": {
+        "messageType": { "type": "string", "pattern": "^[A-Z0-9]{3}$" },
+        "structure": { "type": "string" },
+        "ackStructure": { "type": "string" }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "name", "type", "sources", "lineageKey"],
+      "properties": {
+        "number": { "$ref": "#/$defs/tableNumber" },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["Hl7", "User", "External"] },
+        "values": { "type": "array", "items": { "$ref": "#/$defs/tableValue" } },
+        "sources": { "$ref": "#/$defs/sourceIds" },
+        "lineageKey": { "$ref": "#/$defs/lineageKey" }
+      }
+    },
+    "tableValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "display": { "type": "string" },
+        "deprecated": { "type": "boolean" }
+      }
+    }
+  }
+}
