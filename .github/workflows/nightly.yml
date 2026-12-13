@@ -47,6 +47,7 @@ jobs:
           mkdir -p corpus artifacts
           if [ "${{ matrix.target }}" = "er7" ]; then
             find tests/corpus/v2 -name '*.hl7' -exec cp {} corpus/ \;
+            cp fuzz/seeds/er7/* corpus/
           else
             cp fuzz/seeds/${{ matrix.target }}/* corpus/
           fi

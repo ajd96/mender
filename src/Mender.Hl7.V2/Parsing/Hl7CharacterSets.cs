@@ -116,6 +116,12 @@ public static class Hl7CharacterSets
             segment = segment[..end];
         }
 
+        // "MSH" followed by a line end, or nothing, has no field separator to read.
+        if (segment.Length < 4)
+        {
+            return null;
+        }
+
         var separator = segment[3];
         var componentSeparator = segment.Length > 4 ? segment[4] : (byte)'^';
         var repetitionSeparator = segment.Length > 5 ? segment[5] : (byte)'~';

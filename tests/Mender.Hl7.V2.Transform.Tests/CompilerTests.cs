@@ -165,4 +165,14 @@ public class CompilerTests
         var transform = Steps("""{"set":{"path":"PID-5.1","value":"SECRETNAME"}}""");
         Assert.DoesNotContain("SECRETNAME", transform.ToString(), StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void Invalid_utf8_is_a_diagnostic_not_an_exception()
+    {
+        // Found by the transform fuzz target on 2026-12-13: invalid UTF-8 inside a property name threw.
+        var bytes = "{\"transform\":\"t\",\"steps\":[{\"forEach\":{\"\u00ff\":1}}]}"u8.ToArray();
+        bytes[Array.IndexOf(bytes, (byte)0xC3)] = 0xFF;
+        var result = new TransformCompiler().Compile(bytes);
+        Assert.Equal(TransformDiagnosticCodes.InvalidJson, Assert.Single(result.Diagnostics).Code);
+    }
 }

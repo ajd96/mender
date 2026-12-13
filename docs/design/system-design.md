@@ -752,7 +752,7 @@ Every layer is tested against synthetic data only, with reference implementation
 
 ### CI/CD and release
 
-- CI runs on Linux, Windows and macOS: build (warnings as errors, nullable on), tests, AOT smoke test, benchmarks (nightly or on a label), fuzzing (nightly), pack, sign, publish to NuGet.org.
+- CI runs on Linux only (the standard `ubuntu-latest` runner), to stay within the GitHub free plan: build (warnings as errors, nullable on), tests, AOT smoke test, benchmarks (nightly or on a label), fuzzing (nightly), pack, sign, publish to NuGet.org.
 - **Versioning:** one release train using MinVer or Nerdbank.GitVersioning.
 - **API compatibility:** PublicApiAnalyzers plus package validation against the previous release.
 - **Documentation:** a DocFX site with ADRs, a cookbook, and spec-browser pages generated from the IR.

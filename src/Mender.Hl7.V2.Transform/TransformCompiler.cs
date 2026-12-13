@@ -122,6 +122,14 @@ public sealed class TransformCompiler
 
     private Result<ITransform> CompileCore(byte[] utf8)
     {
+        // JsonDocument checks UTF-8 only when a string is read, which would throw mid-compile.
+        if (!System.Text.Unicode.Utf8.IsValid(utf8))
+        {
+            return Result<ITransform>.Failure(Hl7Diagnostic.Error(
+                TransformDiagnosticCodes.InvalidJson,
+                "The transform definition is not valid UTF-8."));
+        }
+
         JsonDocument document;
         try
         {
