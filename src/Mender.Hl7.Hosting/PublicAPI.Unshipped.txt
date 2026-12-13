@@ -14,3 +14,19 @@ Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions
 static Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions.AddHl7MllpClient(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Mender.Hl7.Transport.Mllp.MllpClientOptions!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
 static Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions.AddHl7MllpServer(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Mender.Hl7.Transport.Mllp.MllpServerOptions!>! configure) -> Mender.Hl7.Hosting.Hl7MllpServerBuilder!
 static Mender.Hl7.Hosting.Hl7ServiceCollectionExtensions.AddHl7V2(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Mender.Hl7.V2.Hl7ParseOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Mender.Hl7.Hosting.Hl7FileListenerBuilder
+Mender.Hl7.Hosting.Hl7FileListenerBuilder.AddHandler(System.Func<System.IServiceProvider!, Mender.Hl7.V2.IHl7MessageHandler!>! factory) -> Mender.Hl7.Hosting.Hl7FileListenerBuilder!
+Mender.Hl7.Hosting.Hl7FileListenerBuilder.AddHandler<THandler>() -> Mender.Hl7.Hosting.Hl7FileListenerBuilder!
+Mender.Hl7.Hosting.Hl7FileListenerBuilder.Name.get -> string!
+Mender.Hl7.Hosting.Hl7FileListenerBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Mender.Hl7.Hosting.Hl7FileListenerBuilder.UseTransform(string! transformName) -> Mender.Hl7.Hosting.Hl7FileListenerBuilder!
+Mender.Hl7.Hosting.Hl7FileListenerBuilder.WithTransformStageOptions(Mender.Hl7.V2.Transform.TransformStageOptions! options) -> Mender.Hl7.Hosting.Hl7FileListenerBuilder!
+Mender.Hl7.Hosting.Hl7ListenerRegistry.FailedFileListeners.get -> System.Collections.Generic.IReadOnlyCollection<string!>!
+Mender.Hl7.Hosting.Hl7ListenerRegistry.FileListeners.get -> System.Collections.Generic.IReadOnlyDictionary<string!, Mender.Hl7.Transport.File.FileListener!>!
+Mender.Hl7.Hosting.Hl7MllpServerBuilder.UseTransform(string! transformName) -> Mender.Hl7.Hosting.Hl7MllpServerBuilder!
+Mender.Hl7.Hosting.Hl7MllpServerBuilder.WithTransformStageOptions(Mender.Hl7.V2.Transform.TransformStageOptions! options) -> Mender.Hl7.Hosting.Hl7MllpServerBuilder!
+Mender.Hl7.Hosting.Hl7PipelineServiceCollectionExtensions
+static Mender.Hl7.Hosting.Hl7PipelineServiceCollectionExtensions.AddHl7FileListener(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Action<Mender.Hl7.Transport.File.FileListenerOptions!>! configure) -> Mender.Hl7.Hosting.Hl7FileListenerBuilder!
+static Mender.Hl7.Hosting.Hl7PipelineServiceCollectionExtensions.AddHl7Transform(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, System.Func<System.IServiceProvider!, Mender.Hl7.V2.Transform.ITransform!>! factory) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Mender.Hl7.Hosting.Hl7PipelineServiceCollectionExtensions.AddHl7TransformCompiler(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Mender.Hl7.V2.Transform.TransformCompilerOptions? options = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static Mender.Hl7.Hosting.Hl7PipelineServiceCollectionExtensions.AddHl7TransformFile(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! name, string! path) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

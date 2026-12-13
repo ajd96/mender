@@ -111,3 +111,16 @@ const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueNotMapped = "HL7V2-X
 override Mender.Hl7.V2.Transform.CsvValueMap.ToString() -> string!
 override Mender.Hl7.V2.Transform.InMemoryValueMap.ToString() -> string!
 static Mender.Hl7.V2.Transform.CsvValueMap.Load(string! name, string! path, Mender.Hl7.V2.Transform.CsvValueMapOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.CsvValueMap!>
+Mender.Hl7.V2.Transform.TransformStageOptions
+Mender.Hl7.V2.Transform.TransformStageOptions.ErrorCode.get -> string!
+Mender.Hl7.V2.Transform.TransformStageOptions.ErrorCode.init -> void
+Mender.Hl7.V2.Transform.TransformStageOptions.OnRejected.get -> Mender.Hl7.V2.Hl7Outcome
+Mender.Hl7.V2.Transform.TransformStageOptions.OnRejected.init -> void
+Mender.Hl7.V2.Transform.TransformStageOptions.RejectionText.get -> string!
+Mender.Hl7.V2.Transform.TransformStageOptions.RejectionText.init -> void
+Mender.Hl7.V2.Transform.TransformStageOptions.TransformStageOptions() -> void
+Mender.Hl7.V2.Transform.TransformingMessageHandler
+Mender.Hl7.V2.Transform.TransformingMessageHandler.HandleAsync(Mender.Hl7.V2.Hl7InboundContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<Mender.Hl7.V2.HandlerResult!>
+Mender.Hl7.V2.Transform.TransformingMessageHandler.TransformingMessageHandler(System.Collections.Generic.IEnumerable<Mender.Hl7.V2.Transform.ITransform!>! transforms, Mender.Hl7.V2.IHl7MessageHandler! inner, Mender.Hl7.V2.Transform.TransformStageOptions? options = null) -> void
+Mender.Hl7.V2.Transform.TransformingMessageHandler.Transforms.get -> System.Collections.Generic.IReadOnlyList<Mender.Hl7.V2.Transform.ITransform!>!
+const Mender.Hl7.V2.Transform.TransformStageOptions.DefaultRejectionText = "The message was rejected by a transform." -> string!

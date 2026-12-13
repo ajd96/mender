@@ -192,7 +192,7 @@ The highlighted packages form the M1 spine: the v2 core with editing, ACKs, MLLP
 | `Mender.Hl7.V2` | Abstractions | Generic message model, ER7 reader and writer, escaping, paths, character sets, editing layer | M1 |
 | `Mender.Hl7.V2.Ack` | V2 | ACK factory | M1 |
 | `Mender.Hl7.Transport.Mllp` | V2, Ack | MLLP client and server | M1 |
-| `Mender.Hl7.Hosting` | Transports, Microsoft.Extensions.\* | DI, hosted listeners, health checks | M1 |
+| `Mender.Hl7.Hosting` | Transports, V2.Transform, Microsoft.Extensions.\* | DI, hosted MLLP and file listeners, transform pipeline stages, health checks | M1 |
 | `Mender.Hl7.Testing` | – | Message builders, golden-file asserts, in-memory MLLP | M1 |
 | `Mender.Hl7.V2.Transform` | V2 | Declarative transforms and bulk replacement; applies write policies when a spec metadata package is installed | M2 core |
 | `Mender.Hl7.V2.Anonymisation` | V2.Transform | Pseudonymisation and test-data profiles | M2 core |
@@ -542,7 +542,15 @@ Enhanced mode separates the commit ACK (CA) from the application ACK. The transp
 - **Outcome.** When every message is accepted the file is archived (name collisions get a timestamp) or deleted. Otherwise the whole file moves to the error directory with `<name>.errors.txt`, which lists each problem by message number and code (`HL7-FILE-nnnn` or the parse code), never values. Accepted messages in a failed file are not undone; the ACK file shows each outcome.
 - A file that cannot be read or moved stays in the inbox and is retried on the next scan.
 - **Outbound.** `FileMessageWriter` writes each file under a hidden temporary name and renames it when complete, so receivers never see a partial file.
-- Hosting registration and transforms as a pipeline stage come with WP-3.6.
+- **Hosting.** `AddHl7FileListener("files-in", o => ...)` runs a listener as a hosted service, with the same `AddHandler` and `UseTransform` builder as MLLP listeners. The health check reports a file listener that stopped unexpectedly; its log line names the exception type only, because I/O messages can carry file names.
+
+### Transforms as pipeline stages (WP-3.6)
+
+- `TransformingMessageHandler` (in `V2.Transform`) wraps any `IHl7MessageHandler`: it runs transforms in order on each inbound message, then calls the handler. A transform that does not apply is skipped.
+- A rejected transform leaves the message unchanged, skips the handler and is acknowledged AR with fixed text and error code 207. `TransformStageOptions` can choose AE (to invite a retry), the text and the code.
+- ACKs are built from `OriginalHeader`, so they reach the original sender even when a transform rewrites MSH-3, MSH-4 or MSH-10.
+- In hosting, `services.AddHl7Transform(name, factory)` or `AddHl7TransformFile(name, path)` registers a transform by name, and `.UseTransform(name)` adds it to an MLLP or file listener; `.WithTransformStageOptions(...)` sets the rejection ACK. Transform files compile once at start-up with a `TransformCompiler` from `AddHl7TransformCompiler(options)`, which picks up `ITransformStep` and `IValueMap` services. An unknown transform name, an untrusted path or a file that fails to compile stops start-up with the name and diagnostic codes.
+- Outbound, call `ITransform.Apply` before sending with `IMllpClient` or `FileMessageWriter`.
 
 ## 10. Deferred: FHIR, CDA and mapping
 

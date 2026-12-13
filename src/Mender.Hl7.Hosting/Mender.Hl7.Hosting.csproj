@@ -1,12 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Description>Microsoft.Extensions integration for the Mender HL7 library: DI registration, hosted MLLP listeners, named MLLP clients and health checks.</Description>
+    <Description>Microsoft.Extensions integration for the Mender HL7 library: DI registration, hosted MLLP and file listeners, transforms as pipeline stages, named MLLP clients and health checks.</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Mender.Hl7.V2\Mender.Hl7.V2.csproj" />
     <ProjectReference Include="..\Mender.Hl7.V2.Ack\Mender.Hl7.V2.Ack.csproj" />
     <ProjectReference Include="..\Mender.Hl7.Transport.Mllp\Mender.Hl7.Transport.Mllp.csproj" />
+    <ProjectReference Include="..\Mender.Hl7.Transport.File\Mender.Hl7.Transport.File.csproj" />
+    <ProjectReference Include="..\Mender.Hl7.V2.Transform\Mender.Hl7.V2.Transform.csproj" />
   </ItemGroup>
 
   <ItemGroup>
