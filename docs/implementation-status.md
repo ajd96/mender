@@ -37,6 +37,8 @@ Use only these values in the Status column.
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-13 | 8.5 | Kestrel adapter `UseHl7Mllp()` in a new package, shared `MllpConnectionProcessor`, sample host. Tests pass. | #12 |
+| 2026-12-13 | 2.4, 8.5 | 2.4 merged (Done). 8.5 claimed. 2.3 waits for the v2.xml XSDs (not reachable from the build container). | |
 | 0.1 | Repo bootstrap: solution, props, central package management, analyzers, CI, AotSmoke | – | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | First green build on .NET SDK 10.0.1xx. PublicApiAnalyzers and BannedApiAnalyzers added (ADR-022); package versions checked and updated; `dotnet test` uses Microsoft.Testing.Platform (`global.json`). RS0026/RS0027 off until the WP-8.4 API review. |
 | 0.2 ∥ | Abstractions: `Result`, diagnostics, redaction, pooled buffers | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | Masking redactor only; Microsoft.Extensions.Compliance.Redaction integration optional later. Pooled buffers live in `Mender.Hl7.V2` internals (`SharedText`, `ArrayPool`), not as a public Abstractions type. Success path proven allocation-free by test. |
 | 0.3 ∥ | Testing kit: golden-file helpers, synthetic v2 builder | 0.1 | Done | #3 | 2026-12-12 | Claude (M1 acceptance thread) | `SyntheticMessages`, `Hl7Assert`, `Hl7Snapshot`, `Hl7Assert.MatchesGoldenFile`; self-tests in `tests/Mender.Hl7.Testing.Tests`. Verify dropped by owner decision on 2026-12-12 (licence declaration needed in every consuming build); built-in golden-file helpers instead (ADR-022). |
@@ -77,7 +79,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 | 2.1 ∥ | IR schema, model and validator | 0.1 | Done | #9 | 2026-12-13 | Claude (M2 core thread) | `tools/Mender.Hl7.CodeGen` (`hl7gen`): IR model (`IrVersion` and items), source-generated JSON reader and canonical writer, `SpecIrValidator` (`HL7GEN-IR-0001` to `0019`), `hl7gen validate-ir`. Schema in `spec-ir/schema/spec-ir.schema.json`; one file per version, `spec-ir/<version>.json`. No IR files yet (WP-2.2 to 2.4). Repetitions: `maxRepetitions` 1 or more, -1 for unbounded. Message structures keep groups as nested elements; the state machine is built by the emitter (WP-2.6). |
 | 2.2 ∥ | Importer: v2 database export to IR | 2.1 | Blocked | | 2026-12-11 | | Needs the purchased HL7 v2 database export in `spec-sources/private/` (git-ignored). |
 | 2.3 ∥ | Importer: v2.xml XSDs | 2.1 | Not started | |  | | Can start once 2.1 is done; needs the public v2.xml schemas in `spec-sources/`. |
-| 2.4 ∥ | Importer: THO tables and v2+ | 2.1 | Tests pass | #10, #11 | 2026-12-13 | Claude (M2 core thread) | `hl7gen import-tho` (#10) reads the committed THO v2 tables (`spec-sources/tho`, CC0, checksummed) into a tables-only IR per version (`HL7GEN-THO-0001` to `0007`). `hl7gen import-v2plus` (#11) reads v2+ segments and data types from the local, git-ignored `spec-sources/v2plus` (`HL7GEN-V2P-0001` to `0006`); structures and events are not imported. Tables reconcile: every v2+ data type reference resolves; 207 v2+ table references are missing from THO, left for the reconciler (2.5). |
+| 2.4 ∥ | Importer: THO tables and v2+ | 2.1 | Done | #10, #11 | 2026-12-13 | Claude (M2 core thread) | `hl7gen import-tho` (#10) reads the committed THO v2 tables (`spec-sources/tho`, CC0, checksummed) into a tables-only IR per version (`HL7GEN-THO-0001` to `0007`). `hl7gen import-v2plus` (#11) reads v2+ segments and data types from the local, git-ignored `spec-sources/v2plus` (`HL7GEN-V2P-0001` to `0006`); structures and events are not imported. Tables reconcile: every v2+ data type reference resolves; 207 v2+ table references are missing from THO, left for the reconciler (2.5). |
 | 2.5 | Reconciler and `diff-ir` | 2.2, 2.3, 2.4 | Not started | |  | |  |
 | 2.6 | v2 emitter: types, segments, groups, state machines, registry | 2.5, 1.3 | Not started | |  | |  |
 | 2.7 ∥ | Generate all 15 version packages (one agent per 3 or 4 versions) | 2.6 | Not started | |  | |  |
@@ -100,7 +102,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 | 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | Not started | |  | |  |
 | 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Not started | |  | |  |
 | 8.4 | API freeze, signing, SBOM | 8.1, 8.2, 8.3 | Not started | |  | |  |
-| 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Not started | |  | |  |
+| 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Tests pass | #12 | 2026-12-13 | Claude (M2 core thread) | New package `Mender.Hl7.Transport.Mllp.Kestrel` (`UseHl7Mllp()`), using the ASP.NET Core shared framework. The connection loop moved to the public `MllpConnectionProcessor` in Transport.Mllp, shared with `MllpServer`. 12 tests run an ASP.NET Core host (ACKs, AE, ordering, split and oversize frames, idle timeout, TLS via `UseHttps`, loopback rule, DI). Sample `samples/KestrelMllp`. |
 
 ## Deferred
 

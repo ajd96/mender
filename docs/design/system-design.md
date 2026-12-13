@@ -192,6 +192,7 @@ The highlighted packages form the M1 spine: the v2 core with editing, ACKs, MLLP
 | `Mender.Hl7.V2` | Abstractions | Generic message model, ER7 reader and writer, escaping, paths, character sets, editing layer | M1 |
 | `Mender.Hl7.V2.Ack` | V2 | ACK factory | M1 |
 | `Mender.Hl7.Transport.Mllp` | V2, Ack | MLLP client and server | M1 |
+| `Mender.Hl7.Transport.Mllp.Kestrel` | Transport.Mllp, ASP.NET Core shared framework | `UseHl7Mllp()` on a Kestrel endpoint | Stretch (WP-8.5) |
 | `Mender.Hl7.Hosting` | Transports, V2.Transform, Microsoft.Extensions.\* | DI, hosted MLLP and file listeners, transform pipeline stages, health checks | M1 |
 | `Mender.Hl7.Testing` | – | Message builders, golden-file asserts, in-memory MLLP | M1 |
 | `Mender.Hl7.V2.Transform` | V2 | Declarative transforms and bulk replacement; applies write policies when a spec metadata package is installed | M2 core |
@@ -530,7 +531,7 @@ Enhanced mode separates the commit ACK (CA) from the application ACK. The transp
 - Pooled persistent connections, with ACK correlation on MSH-10.
 - Jittered retry, circuit breaker and connect timeout. HAPI only added a connect timeout in 2.6.0.
 
-**Kestrel adapter.** An optional `UseHl7Mllp()` on a `ConnectionHandler` lets ASP.NET Core hosts run MLLP.
+**Kestrel adapter.** `Mender.Hl7.Transport.Mllp.Kestrel` adds `listenOptions.UseHl7Mllp(handler?, configure?)`, so an ASP.NET Core host can run MLLP on a Kestrel endpoint next to HTTP. Kestrel owns the socket: TLS comes from `UseHttps` (called first), and connection limits from Kestrel. Each connection runs the same `MllpConnectionProcessor` as `MllpServer`, so framing, ACKs, timeouts, logs and telemetry match. Plain TCP on a non-loopback endpoint is refused unless `AllowInsecureTransport` is set. The handler, parser, ACK factory and logger come from the application's services when not passed. `samples/KestrelMllp` shows a host.
 
 ### File transport (M2 core)
 

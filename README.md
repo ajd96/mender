@@ -14,6 +14,7 @@ The design, the plan and the decision records are in [docs/design/system-design.
 | `Mender.Hl7.V2` | Version-neutral message model, ER7 parser and writer, escaping, paths, MSH-18 character sets, batch files, message editing, the message builder. |
 | `Mender.Hl7.V2.Ack` | ACK generation, original and enhanced mode, version-correct MSA and ERR. |
 | `Mender.Hl7.Transport.Mllp` | MLLP server and client over TCP, TLS and mutual TLS. |
+| `Mender.Hl7.Transport.Mllp.Kestrel` | `listenOptions.UseHl7Mllp()`: MLLP on a Kestrel endpoint in an ASP.NET Core host, next to HTTP. (preview) |
 | `Mender.Hl7.Hosting` | Dependency injection, hosted MLLP and file listeners, transforms as pipeline stages (`UseTransform`), named clients, health checks. |
 | `Mender.Hl7.V2.Transform` | Declarative JSON transforms with conditions, value maps (in memory or CSV) and regex replacement, compiled once; atomic per message, with dry runs. (M2 core, preview) |
 | `Mender.Hl7.V2.Anonymisation` | Test data from live-shaped messages: keyed, shape-keeping pseudonyms, per-patient date shifting, redaction, the `uk-test-data` profile and a leak check. (M2 core, preview) |

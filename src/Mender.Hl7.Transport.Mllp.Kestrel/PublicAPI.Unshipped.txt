@@ -1,0 +1,20 @@
+#nullable enable
+Mender.Hl7.Transport.Mllp.Kestrel.Hl7MllpListenOptionsExtensions
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.AllowInsecureTransport.get -> bool
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.AllowInsecureTransport.set -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.DefaultEncoding.get -> System.Text.Encoding!
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.DefaultEncoding.set -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.FrameTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.FrameTimeout.set -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.IdleTimeout.get -> System.TimeSpan
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.IdleTimeout.set -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.MaxFrameBytes.get -> int
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.MaxFrameBytes.set -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.MllpKestrelOptions() -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.Name.get -> string!
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.Name.set -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.ParseOptions.get -> Mender.Hl7.V2.Hl7ParseOptions!
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.ParseOptions.set -> void
+Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions.Validate() -> System.Collections.Generic.IReadOnlyList<string!>!
+static Mender.Hl7.Transport.Mllp.Kestrel.Hl7MllpListenOptionsExtensions.UseHl7Mllp(this Microsoft.AspNetCore.Server.Kestrel.Core.ListenOptions! listenOptions, Mender.Hl7.V2.IHl7MessageHandler? handler = null, System.Action<Mender.Hl7.Transport.Mllp.Kestrel.MllpKestrelOptions!>? configure = null) -> Microsoft.AspNetCore.Server.Kestrel.Core.ListenOptions!
