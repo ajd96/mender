@@ -1,0 +1,86 @@
+name: Fuzz stage
+
+# One stage of the WP-8.2 fuzz soak: fuzzes every harness for up to five hours, starting from the
+# corpus the previous stage saved, and saves the grown corpus for the next stage. Called by fuzz-soak.yml.
+on:
+  workflow_call:
+    inputs:
+      stage:
+        type: number
+        required: true
+      previous:
+        description: The stage whose corpus to start from (0 = the seeds)
+        type: number
+        required: true
+      seconds:
+        type: number
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    # Free standard runners stop a job at 6 hours; the fuzz time leaves room for setup and upload.
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [er7, escape, mllp, path, transform]
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Build and instrument the harness
+        run: |
+          dotnet tool install --global SharpFuzz.CommandLine
+          dotnet publish fuzz/Mender.Hl7.Fuzz -c Release -o fuzz/out
+          sharpfuzz fuzz/out/Mender.Hl7.V2.dll
+          sharpfuzz fuzz/out/Mender.Hl7.Transport.Mllp.dll
+          sharpfuzz fuzz/out/Mender.Hl7.V2.Transform.dll
+          curl -sSL -o libfuzzer-dotnet https://github.com/Metalnem/libfuzzer-dotnet/releases/latest/download/libfuzzer-dotnet-ubuntu
+          chmod +x libfuzzer-dotnet
+
+      - name: Seed the corpus
+        if: inputs.previous == 0
+        run: |
+          mkdir -p corpus
+          if [ "${{ matrix.target }}" = "er7" ]; then
+            find tests/corpus/v2 -name '*.hl7' -exec cp {} corpus/ \;
+          fi
+          cp fuzz/seeds/${{ matrix.target }}/* corpus/
+
+      - name: Restore the corpus from the previous stage
+        if: inputs.previous != 0
+        uses: actions/download-artifact@v4
+        with:
+          name: soak-corpus-${{ matrix.target }}-${{ inputs.previous }}
+          path: corpus
+
+      - name: Fuzz ${{ matrix.target }} (stage ${{ inputs.stage }})
+        run: |
+          mkdir -p artifacts
+          echo "Corpus entries at start: $(ls corpus | wc -l)"
+          ./libfuzzer-dotnet --target_path=fuzz/out/Mender.Hl7.Fuzz --target_arg=${{ matrix.target }} \
+            -max_total_time=${{ inputs.seconds }} -timeout=10 -rss_limit_mb=2048 \
+            -artifact_prefix=artifacts/ corpus
+          echo "Corpus entries at end: $(ls corpus | wc -l)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: soak-corpus-${{ matrix.target }}-${{ inputs.stage }}
+          path: corpus
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: soak-crashes-${{ matrix.target }}-${{ inputs.stage }}
+          path: artifacts
