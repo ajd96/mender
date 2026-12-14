@@ -20,6 +20,9 @@ Mender is an HL7 v2 library for .NET 10. These pages are plain Markdown and live
 | [Decision records](adr/) | Why each major choice was made. |
 | [Implementation status](implementation-status.md) | Which work packages are done, in progress or blocked. |
 | [Benchmarks](benchmarks.md) | Performance baselines and the MLLP latency check. |
+| [Threat model](security/threat-model.md) | Trust boundaries, threats, controls and residual risks. |
+| [Data protection and the DSPT](security/data-protection.md) | What Mender contributes to a DSPT submission. |
+| [Hazard log template](safety/hazard-log.md) | DCB0129 starting point for systems that use Mender. |
 | [Spec sources](../spec-sources/README.md) | Which HL7 inputs the code generator reads and how they are licensed. |
 
 ## Keeping the docs right
