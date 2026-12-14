@@ -212,13 +212,14 @@ public sealed class MllpServer : IAsyncDisposable
             }
 
             var id = $"{_options.Name}-{Interlocked.Increment(ref _connectionCounter)}";
-            var task = HandleConnectionAsync(client, id, remote, cancellationToken);
+            var lease = new SlotLease(slots);
+            var task = HandleConnectionAsync(client, id, remote, lease, cancellationToken);
             _connections[id] = task;
             _ = task.ContinueWith(
                 completed =>
                 {
                     _connections.TryRemove(id, out _);
-                    slots.Release();
+                    lease.Release();   // normally released already, before the socket closed
                 },
                 CancellationToken.None,
                 TaskContinuationOptions.ExecuteSynchronously,
@@ -226,7 +227,7 @@ public sealed class MllpServer : IAsyncDisposable
         }
     }
 
-    private async Task HandleConnectionAsync(Socket socket, string id, IPEndPoint? remote, CancellationToken cancellationToken)
+    private async Task HandleConnectionAsync(Socket socket, string id, IPEndPoint? remote, SlotLease slot, CancellationToken cancellationToken)
     {
         await Task.Yield();
         Hl7Telemetry.MllpActiveConnections.Add(1);
@@ -285,9 +286,26 @@ public sealed class MllpServer : IAsyncDisposable
         }
         finally
         {
+            // Free the slot before the socket closes: a peer that sees the close and reconnects at once
+            // must not be refused by a slot that is about to be released.
+            slot.Release();
             await stream.DisposeAsync().ConfigureAwait(false);
             Hl7Telemetry.MllpActiveConnections.Add(-1);
             MllpLog.Disconnected(_logger, id);
+        }
+    }
+
+    /// <summary>One connection slot, released at most once.</summary>
+    private sealed class SlotLease(SemaphoreSlim slots)
+    {
+        private int _released;
+
+        public void Release()
+        {
+            if (Interlocked.Exchange(ref _released, 1) == 0)
+            {
+                slots.Release();
+            }
         }
     }
 
