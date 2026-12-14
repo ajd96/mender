@@ -28,6 +28,7 @@ The nightly workflow runs it on GitHub's free standard Linux runner (4 cores, sh
 | Date | Cores | Target msg/s | Achieved msg/s | Connections | Measured | p50 ms | p90 ms | p99 ms | p99.9 ms | max ms | Failures | p99 < limit |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-13 | 4 | 5000 | 4999 | 8 | 100000 | 0.11 | 0.17 | 0.30 | 1.07 | 66.19 | 0 | Yes |
+| 2026-12-14 (nightly, GitHub runner) | 4 | 5000 | 5000 | 8 | 300000 | 0.06 | 0.08 | 0.30 | 0.55 | 4.30 | 0 | Yes |
 
 The row above is from the 4 vCPU build container (20 s measured after 5 s warm-up), not from a GitHub runner.
 
