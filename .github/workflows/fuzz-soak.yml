@@ -1,0 +1,36 @@
+name: Fuzz soak
+
+# WP-8.2: at least 24 hours of libFuzzer per harness. Free standard runners stop a job at 6 hours,
+# so the soak is five chained 5-hour stages (25 hours per harness); each stage starts from the corpus
+# the previous one grew. Harnesses run in parallel. Started by hand; public repositories get these
+# runner minutes free (Ashleigh, 2026-12-14).
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Fuzzing time per harness per stage, in seconds
+        default: '18000'
+
+permissions:
+  contents: read
+
+jobs:
+  stage1:
+    uses: ./.github/workflows/fuzz-stage.yml
+    with: { stage: 1, previous: 0, seconds: '${{ fromJSON(inputs.seconds) }}' }
+  stage2:
+    needs: stage1
+    uses: ./.github/workflows/fuzz-stage.yml
+    with: { stage: 2, previous: 1, seconds: '${{ fromJSON(inputs.seconds) }}' }
+  stage3:
+    needs: stage2
+    uses: ./.github/workflows/fuzz-stage.yml
+    with: { stage: 3, previous: 2, seconds: '${{ fromJSON(inputs.seconds) }}' }
+  stage4:
+    needs: stage3
+    uses: ./.github/workflows/fuzz-stage.yml
+    with: { stage: 4, previous: 3, seconds: '${{ fromJSON(inputs.seconds) }}' }
+  stage5:
+    needs: stage4
+    uses: ./.github/workflows/fuzz-stage.yml
+    with: { stage: 5, previous: 4, seconds: '${{ fromJSON(inputs.seconds) }}' }
