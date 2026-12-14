@@ -92,10 +92,10 @@ These are design targets, checked by benchmarks and tests in CI.
 
 | ID | Target |
 | --- | --- |
-| NF-PERF-01 | Lazy ER7 parse of a \~2 KB ADT^A01: at most 2 µs and 3 allocations. Full typed materialisation (optional typed models): at most 15 µs. |
+| NF-PERF-01 | Lazy ER7 parse of a \~2 KB ADT^A01: at most 2.5 µs on the reference host, with one allocation per segment plus a fixed handful per message ([ADR-023](../adr/0023-performance-targets-after-8-1.md); was 2 µs and 3 allocations). Full typed materialisation (optional typed models): at most 15 µs. |
 | NF-PERF-02 | MLLP node: at least 20,000 small messages per second with ACK on 8 cores; p99 ACK latency under 5 ms at 5,000 messages per second. |
 | NF-EDIT-01 | After any edit, untouched segments are written out byte-identical, and so are untouched fields inside edited segments. |
-| NF-EDIT-02 | One `Set` on a parsed 2 KB message: at most 300 ns and 1 allocation. |
+| NF-EDIT-02 | One `Set` on a parsed 2 KB message: first write to a field at most 1.5 µs and 2 KB; a later write to the same field at most 1 µs and 512 bytes ([ADR-023](../adr/0023-performance-targets-after-8-1.md); was 300 ns and 1 allocation). |
 | NF-EDIT-03 | Serialising a 2 KB message carrying 10 edits: at most 5 µs. |
 | NF-MEM-01 | Bounded buffers: 16 MiB maximum message size by default, configurable. Pooled buffers are returned on every path. |
 | NF-THR-01 | Parsers and serializers are stateless and thread-safe. A message is edited by one thread at a time; `Freeze()` gives an immutable snapshot. |

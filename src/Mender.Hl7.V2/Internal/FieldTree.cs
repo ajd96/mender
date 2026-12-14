@@ -9,31 +9,68 @@ namespace Mender.Hl7.V2.Internal;
 /// </summary>
 internal sealed class ComponentNode
 {
+    // A component read from the original text keeps its raw text and splits it into
+    // sub-components only when one is edited or read on its own.
+    private string? _raw;
+    private List<string>? _subs;
+
     public ComponentNode(List<string> subs, int originalCount)
     {
-        Subs = subs;
+        _subs = subs;
         OriginalCount = originalCount;
     }
 
-    public List<string> Subs { get; private set; }
+    private ComponentNode(string raw, int originalCount)
+    {
+        _raw = raw;
+        OriginalCount = originalCount;
+    }
+
+    /// <summary>The sub-components as raw text. Splits the component on first use.</summary>
+    public List<string> Subs
+    {
+        get
+        {
+            if (_subs is null)
+            {
+                _subs = _separator == '\0' ? [_raw!] : RawNav.Split(_raw!, _separator);
+                _raw = null;
+            }
+
+            return _subs;
+        }
+    }
+
+    private char _separator;
 
     public int OriginalCount { get; private set; }
 
-    public static ComponentNode NewEmpty() => new([string.Empty], 0);
+    /// <summary>A component holding one plain value (no sub-components).</summary>
+    public static ComponentNode Single(string raw) => new(raw, 0);
+
+    public static ComponentNode NewEmpty() => Single(string.Empty);
 
     public static ComponentNode FromRaw(ReadOnlySpan<char> raw, EncodingCharacters d, bool original)
     {
-        var subs = RawNav.Split(raw, d.SubComponent);
-        return new ComponentNode(subs, original ? subs.Count : 0);
+        var count = original ? raw.Count(d.SubComponent) + 1 : 0;
+        return new ComponentNode(raw.IsEmpty ? string.Empty : new string(raw), count) { _separator = d.SubComponent };
     }
 
-    public ComponentNode Clone() => new(new List<string>(Subs), OriginalCount);
+    public ComponentNode Clone() =>
+        _subs is null
+            ? new ComponentNode(_raw!, OriginalCount) { _separator = _separator }
+            : new ComponentNode(new List<string>(_subs), OriginalCount);
 
     public bool IsEmpty
     {
         get
         {
-            foreach (var s in Subs)
+            if (_subs is null)
+            {
+                return _raw!.Length == 0;
+            }
+
+            foreach (var s in _subs)
             {
                 if (s.Length != 0)
                 {
@@ -45,13 +82,25 @@ internal sealed class ComponentNode
         }
     }
 
-    public void ReplaceSubs(List<string> subs) => Subs = subs;
+    public void ReplaceSubs(List<string> subs)
+    {
+        _subs = subs;
+        _raw = null;
+    }
 
     public void Write(StringBuilder sb, EncodingCharacters d)
     {
-        var n = Subs.Count;
+        if (_subs is null)
+        {
+            // Unsplit text is written as received; it holds the separator of the delimiters it was read with,
+            // which are the message's own until the delimiters change (and then ConvertDelimiters splits it).
+            sb.Append(_raw);
+            return;
+        }
+
+        var n = _subs.Count;
         var keep = Math.Max(OriginalCount, 1);
-        while (n > keep && Subs[n - 1].Length == 0)
+        while (n > keep && _subs[n - 1].Length == 0)
         {
             n--;
         }
@@ -63,15 +112,16 @@ internal sealed class ComponentNode
                 sb.Append(d.SubComponent);
             }
 
-            sb.Append(Subs[i]);
+            sb.Append(_subs[i]);
         }
     }
 
     public void ConvertDelimiters(EncodingCharacters from, EncodingCharacters to)
     {
-        for (var i = 0; i < Subs.Count; i++)
+        var subs = Subs;
+        for (var i = 0; i < subs.Count; i++)
         {
-            Subs[i] = Hl7Escaping.ConvertDelimiters(Subs[i], from, to);
+            subs[i] = Hl7Escaping.ConvertDelimiters(subs[i], from, to);
         }
     }
 }

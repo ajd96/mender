@@ -86,4 +86,45 @@ public sealed class PerformanceInternalsTests
         var ids = first.Segments.Concat(second.Segments).Select(s => s.Id).ToList();
         Assert.Equal(ids.Count, ids.Distinct().Count());
     }
+
+    [Fact]
+    public void Repeated_edits_to_one_field_build_on_each_other()
+    {
+        using var message = Hl7V2Parser.Default.Parse(Testing.SyntheticMessages.AdtA01V251).Value!;
+        message.Set("PID-5.1", "ONE").EnsureSucceeded();
+        message.Set("PID-5.2", "TWO|PIPE").EnsureSucceeded();
+        message.Set("PID-5.4.2", "SUB").EnsureSucceeded();
+        message.Set("PID-5.1", "THREE").EnsureSucceeded();
+
+        Assert.Equal("THREE", message.Get("PID-5.1").Text);
+        Assert.Equal("TWO|PIPE", message.Get("PID-5.2").Text);
+        Assert.Equal("SUB", message.Get("PID-5.4.2").Text);
+        Assert.Equal(4, message.Changes.Count);
+        Testing.Hl7Assert.UntouchedSegmentsIdentical(Testing.SyntheticMessages.AdtA01V251, message.ToEr7String(), "PID");
+    }
+
+    [Fact]
+    public void A_rejected_re_edit_leaves_the_field_unchanged()
+    {
+        var options = new Hl7ParseOptions { EditPolicy = EditPolicy.Strict };
+        using var message = Hl7V2Parser.Default.Parse(Testing.SyntheticMessages.AdtA01V251, options).Value!;
+        message.Set("PID-5.1", "ONE").EnsureSucceeded();
+        var before = message.ToEr7String();
+
+        var result = message.Set("PID-5[3].1", "NOPE");
+
+        Assert.False(result.Succeeded);
+        Assert.Equal("HL7V2-EDIT-0004", result.Diagnostic!.Code);
+        Assert.Equal(before, message.ToEr7String());
+    }
+
+    [Fact]
+    public void Components_read_whole_keep_their_sub_components()
+    {
+        using var message = Hl7V2Parser.Default.Parse("MSH|^~\\&|A|B|C|D|20240101||ADT^A01|1|P|2.5.1\rPID|1||X&Y&&Z^^^H||N").Value!;
+        message.Set("PID-3.4", "H2").EnsureSucceeded();
+        Assert.Equal("X&Y&&Z", message.Get("PID-3.1").Raw);
+        Assert.Equal("Z", message.Get("PID-3.1.4").Text);
+        Assert.Contains("PID|1||X&Y&&Z^^^H2||N", message.ToEr7String(), StringComparison.Ordinal);
+    }
 }
