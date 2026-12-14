@@ -97,7 +97,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 8.1 | Performance pass | M1, M2 core | Done | #18, #19 | 2026-12-14 | Claude (M2 core thread) | Part 1 (#18) allocation cuts; part 2 (#19) lazy component trees and in-place re-edits. Targets revised in ADR-023 (Ashleigh chose the middle path, 2026-12-14). Results in docs/benchmarks.md. |
-| 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | In progress | #20, #21 | 2026-12-14 | Claude (M2 core thread) | 24-hour fuzz: `fuzz-soak.yml`, five chained 5-hour stages per harness with the corpus carried over, started by hand on free runners (Ashleigh, 2026-12-14). Threat model, DSPT notes, DCB0129 hazard log template and SECURITY.md in #21. Full soak run 49251759831 started 2026-12-14 09:13 UTC; the 60-second test run 49246556385 proved the chaining. Done after a clean soak and sign-off. |
+| 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | In progress | #20, #21, #22 | 2026-12-14 | Claude (M2 core thread) | 24-hour fuzz: `fuzz-soak.yml`, five chained 5-hour stages per harness with the corpus carried over, started by hand on free runners (Ashleigh, 2026-12-14). Threat model, DSPT notes, DCB0129 hazard log template and SECURITY.md in #21. Full soak run 49251759831 started 2026-12-14 09:13 UTC; the 60-second test run 49246556385 proved the chaining. Maintainer sign-off recorded (Ashleigh, 2026-12-14); exposed-listener limits documented in the cookbook. Done after a clean soak. |
 | 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Done | #14 | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). Markdown in `docs/` only, no site (Ashleigh, 2026-12-13). Recipes live in `tests/Mender.Hl7.Docs.Tests`; `MENDER_ACCEPT_GOLDEN=1` copies them into the docs. Revisit before 1.0 for API changes from 8.1 and 8.4. |
 | 8.4 | API freeze, signing, SBOM | 8.1, 8.2, 8.3 | Not started | |  | |  |
 | 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Done | #12 | 2026-12-13 | Claude (M2 core thread) | New package `Mender.Hl7.Transport.Mllp.Kestrel` (`UseHl7Mllp()`), using the ASP.NET Core shared framework. The connection loop moved to the public `MllpConnectionProcessor` in Transport.Mllp, shared with `MllpServer`. 12 tests run an ASP.NET Core host (ACKs, AE, ordering, split and oversize frames, idle timeout, TLS via `UseHttps`, loopback rule, DI). Sample `samples/KestrelMllp`. |
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-14 | 8.2 | Maintainer sign-off on the threat model and hazard log template; cookbook gives lower MLLP limits for exposed listeners. | #22 |
 | 2026-12-14 | 8.2 | Threat model, data protection (DSPT) notes, DCB0129 hazard log template, SECURITY.md. Full fuzz soak started. | #21 |
 | 2026-12-14 | 8.2 | Fuzz soak workflow: five chained 5-hour stages per harness (25 hours), corpus carried between stages. | #20 |
 | 2026-12-14 | 8.1, 8.2 | PR #19 merged: 8.1 Done. 8.2 claimed. | |

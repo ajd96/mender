@@ -1,6 +1,6 @@
 # Threat model
 
-- **Status:** Draft for the WP-8.2 sign-off
+- **Status:** Signed off by the maintainer (2026-12-14)
 - **Date:** 2026-12-14
 - **Scope:** the runtime packages under `src/` at 1.0: parser and editor, ACKs, MLLP client and server (plain and Kestrel), file transport, hosting, transforms and value maps, anonymisation. The code generator under `tools/` runs at build time on trusted inputs and is out of scope, except where noted.
 - **Method:** STRIDE per trust boundary, then the controls in the code and what is left for the deployer.
@@ -82,7 +82,7 @@ flowchart LR
 | --- | --- | --- |
 | Huge frames or messages. | `MaxFrameBytes` (16 MB default) and parser limits on length, segments, fields and repetitions. | Lower limits to what the feed needs. |
 | Slow or idle connections hold slots. | `FrameTimeout`, `IdleTimeout`, `HandshakeTimeout`, `MaxConnections`. | — |
-| Many connections each sending a large frame. | Per-connection frame limit. **Residual:** the worst case is `MaxConnections × MaxFrameBytes` (100 × 16 MB with defaults). | Lower `MaxConnections` or `MaxFrameBytes` for exposed listeners. |
+| Many connections each sending a large frame. | Per-connection frame limit. **Residual:** the worst case is `MaxConnections × MaxFrameBytes` (100 × 16 MB with defaults). | Lower `MaxConnections` or `MaxFrameBytes` for exposed listeners (see the [cookbook](../cookbook.md#host-listeners-and-clients)). |
 | Pathological input that makes parsing slow or crashes it. | Linear parser, no recursion on input; fuzzed nightly and in a 25-hour soak per harness (er7, escape, mllp, path, transform). | — |
 | Regular expressions with catastrophic backtracking. | Transforms use `RegexOptions.NonBacktracking` with a timeout. | — |
 | A transform that runs forever. | Per-message operation and time budgets (`HL7V2-XFRM-0103`, `0104`). | — |
@@ -100,7 +100,7 @@ flowchart LR
 
 ## Residual risks and follow-ups
 
-1. **Memory under many large frames.** Defaults allow 1.6 GB in flight. Recommend lower limits for internet-facing listeners in the docs (cookbook hosting recipe) before 1.0.
+1. **Memory under many large frames.** Defaults allow 1.6 GB in flight. The cookbook's hosting section now gives lower limits for exposed listeners (2 MB frames, 20 connections: about 40 MB), as Ashleigh agreed on 2026-12-14. The defaults stay as they are, so existing internal feeds with large embedded documents keep working.
 2. **Pooled buffers are not cleared on return.** PHI may stay in process memory until reused. Acceptable for a library in a trusted process; documented here.
 3. **MSH identity is not authenticated.** Deployers must bind certificates to sending systems themselves.
 4. **Supply chain.** Package signing and an SBOM are in WP-8.4.
@@ -109,5 +109,5 @@ flowchart LR
 
 | Role | Name | Date |
 | --- | --- | --- |
-| Maintainer | | |
-| Security reviewer | | |
+| Maintainer | Ashleigh (ajd96) | 2026-12-14 |
+| Security reviewer | Not yet assigned; an independent review is recommended before 1.0 | |
