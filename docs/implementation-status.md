@@ -98,7 +98,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 8.1 | Performance pass | M1, M2 core | Not started | |  | |  |
 | 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | Not started | |  | |  |
-| 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Tests pass | #14 | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). Markdown in `docs/` only, no site (Ashleigh, 2026-12-13). Recipes live in `tests/Mender.Hl7.Docs.Tests`; `MENDER_ACCEPT_GOLDEN=1` copies them into the docs. Revisit before 1.0 for API changes from 8.1 and 8.4. |
+| 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Done | #14 | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). Markdown in `docs/` only, no site (Ashleigh, 2026-12-13). Recipes live in `tests/Mender.Hl7.Docs.Tests`; `MENDER_ACCEPT_GOLDEN=1` copies them into the docs. Revisit before 1.0 for API changes from 8.1 and 8.4. |
 | 8.4 | API freeze, signing, SBOM | 8.1, 8.2, 8.3 | Not started | |  | |  |
 | 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Done | #12 | 2026-12-13 | Claude (M2 core thread) | New package `Mender.Hl7.Transport.Mllp.Kestrel` (`UseHl7Mllp()`), using the ASP.NET Core shared framework. The connection loop moved to the public `MllpConnectionProcessor` in Transport.Mllp, shared with `MllpServer`. 12 tests run an ASP.NET Core host (ACKs, AE, ordering, split and oversize frames, idle timeout, TLS via `UseHttps`, loopback rule, DI). Sample `samples/KestrelMllp`. |
 
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-14 | 3.2, 8.3 | PR #14 merged (8.3 Done). MLLP server frees a connection slot before closing the socket, so a peer that reconnects at once after an idle close is not refused (fixes an intermittent failure of `Connections_over_the_limit_are_refused_until_a_slot_frees` on main). | #15 |
 | 2026-12-13 | 3.2, 8.3 | PR #13 merged. Docs as Markdown in the repo: index, getting started, concepts, cookbook, diagnostics reference, nHapi migration guide; samples compiled and checked by `Mender.Hl7.Docs.Tests`. Moved three change-log lines that had landed in the M1 table. Tests pass. | #14 |
 | 2026-12-13 | 3.2, 8.3, 8.5 | Paced MLLP latency test added to the nightly benchmarks job (4-core free runner). 8.5 merged (Done). 8.3 claimed. | |
 | 2026-12-13 | 8.5 | Kestrel adapter `UseHl7Mllp()` in a new package, shared `MllpConnectionProcessor`, sample host. Tests pass. | #12 |
