@@ -53,6 +53,21 @@ Where the targets stand:
 - **NF-EDIT-02** (≤ 300 ns, 1 allocation): not met. A first write to a field turns that field into an editable tree (field, repetitions, components, sub-component lists), records an `Hl7Change`, and the first edit of a segment creates its overlay. That is about 0.5–1 µs and 10 to 20 small allocations, depending on the field's shape.
 - The `EditBenchmarks` times use `IterationSetup` and are dominated by cold caches on this host, so their times are not comparable between runs; their allocation figures are.
 
+## 2026-12-14: performance pass, part 2 (WP-8.1)
+
+- Components read from the original text keep their raw text and split into sub-components only when one is edited or read on its own.
+- A plain write to one position of a field that is already edited changes the overlay in place instead of a copy.
+
+| Measurement | Part 1 | Part 2 |
+| --- | --- | --- |
+| `EditBenchmarks.SetOneValue` allocated | 1.56 KB | 1.29 KB |
+| `EditBenchmarks.TenEdits` allocated | 12.6 KB | 10.0 KB |
+| `AckBenchmarks.CreateAck` allocated | 12.7 KB | 11.9 KB |
+| `Set("PID-5.1")` after a read (steady state) | 0.70 µs, 1.2 KB | 0.65 µs, 0.9 KB |
+| Second `Set` to the same field (steady state) | 1.13 µs, 0.87 KB | 0.55 µs, 0.17 KB |
+
+With these, NF-PERF-01 and NF-EDIT-02 are met as revised by [ADR-023](adr/0023-performance-targets-after-8-1.md). The original 300 ns and 1-allocation edit target, and the 3-allocation parse target, would need a different editing core; the ADR records why that was not done.
+
 ## NF-PERF-02 latency (paced load test)
 
 NF-PERF-02 also asks for p99 ACK latency under 5 ms at a steady 5,000 messages per second. BenchmarkDotNet reports means, not percentiles under a fixed rate, so a separate paced load test measures it: `latency` mode of the benchmarks project. It runs an `MllpServer` on loopback, sends at a fixed rate over 8 connections, and fails if p99 is 5 ms or more, the achieved rate is under 98% of the target, or any send fails.

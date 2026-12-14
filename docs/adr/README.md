@@ -26,3 +26,4 @@ Each record is accepted as of 11 December 2026. To change a decision, add a new 
 | [020](0020-defer-fhir-cda-and-mapping.md) | Defer FHIR, CDA, v3 and mapping; Mender is an HL7 v2 library |
 | [021](0021-typed-models-optional.md) | Typed models, spec metadata, validation and v2.xml are an optional M2 track; the core never depends on them |
 | [022](0022-public-api-and-banned-api-analyzers.md) | PublicApiAnalyzers and BannedApiAnalyzers on every runtime package |
+| [023](0023-performance-targets-after-8-1.md) | Keep per-segment nodes and the field-tree overlay; revised parse and first-edit targets after WP-8.1 |

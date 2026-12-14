@@ -484,6 +484,22 @@ public sealed partial class Hl7Message
             return Reject(Hl7Diagnostic.Error(Hl7V2DiagnosticCodes.DelimiterFieldNotSettable, "MSH-1 and MSH-2 change only through ChangeEncodingCharacters.", path.ToString()));
         }
 
+        // A plain write to one position of a field that is already in the overlay can't fail part-way
+        // (expansion checks run before anything changes), so it edits the overlay in place instead of a copy.
+        if (!structured && segment.Overlay is not null && segment.Overlay.TryGetValue(path.Field, out var existing)
+            && path.Repetition != Hl7Path.All && path.Repetition != Hl7Path.Append
+            && path.EffectiveRepetition <= _parseOptions.Limits.MaxRepetitionsPerField)
+        {
+            var inPlace = ApplyToField(existing, path, raw, structured: false);
+            if (!inPlace.Succeeded)
+            {
+                return Reject(inPlace.Diagnostic!);
+            }
+
+            Record(kind, path.ToString(), logValue);
+            return inPlace;
+        }
+
         var work = WorkingCopy(segment, path.Field);
         var result = ApplyToField(work, path, raw, structured);
         if (!result.Succeeded)
@@ -518,7 +534,7 @@ public sealed partial class Hl7Message
                 }
                 else
                 {
-                    field.ReplaceRepetitions([new RepetitionNode([new ComponentNode([raw], 0)], 0)]);
+                    field.ReplaceRepetitions([new RepetitionNode([ComponentNode.Single(raw)], 0)]);
                 }
 
                 return EditResult.Ok;
@@ -568,7 +584,7 @@ public sealed partial class Hl7Message
             }
             else
             {
-                rep.ReplaceComponents([new ComponentNode([raw], 0)]);
+                rep.ReplaceComponents([ComponentNode.Single(raw)]);
             }
 
             return EditResult.Ok;
