@@ -96,8 +96,8 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 8.1 | Performance pass | M1, M2 core | Tests pass | #18, #19 | 2026-12-14 | Claude (M2 core thread) | Part 1 (#18) allocation cuts; part 2 (#19) lazy component trees and in-place re-edits. Targets revised in ADR-023 (Ashleigh chose the middle path, 2026-12-14). Results in docs/benchmarks.md. |
-| 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | Not started | |  | |  |
+| 8.1 | Performance pass | M1, M2 core | Done | #18, #19 | 2026-12-14 | Claude (M2 core thread) | Part 1 (#18) allocation cuts; part 2 (#19) lazy component trees and in-place re-edits. Targets revised in ADR-023 (Ashleigh chose the middle path, 2026-12-14). Results in docs/benchmarks.md. |
+| 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | In progress | | 2026-12-14 | Claude (M2 core thread) |  |
 | 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Done | #14 | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). Markdown in `docs/` only, no site (Ashleigh, 2026-12-13). Recipes live in `tests/Mender.Hl7.Docs.Tests`; `MENDER_ACCEPT_GOLDEN=1` copies them into the docs. Revisit before 1.0 for API changes from 8.1 and 8.4. |
 | 8.4 | API freeze, signing, SBOM | 8.1, 8.2, 8.3 | Not started | |  | |  |
 | 8.5 | Stretch: Kestrel `UseHl7Mllp()` adapter | 3.5 | Done | #12 | 2026-12-13 | Claude (M2 core thread) | New package `Mender.Hl7.Transport.Mllp.Kestrel` (`UseHl7Mllp()`), using the ASP.NET Core shared framework. The connection loop moved to the public `MllpConnectionProcessor` in Transport.Mllp, shared with `MllpServer`. 12 tests run an ASP.NET Core host (ACKs, AE, ordering, split and oversize frames, idle timeout, TLS via `UseHttps`, loopback rule, DI). Sample `samples/KestrelMllp`. |
@@ -118,6 +118,7 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-14 | 8.1, 8.2 | PR #19 merged: 8.1 Done. 8.2 claimed. | |
 | 2026-12-14 | 8.1 | Part 2: lazy component trees, in-place re-edits; ADR-023 revises NF-PERF-01 and NF-EDIT-02. Tests pass. | #19 |
 | 2026-12-14 | 8.1 | Performance pass part 1: overlay array, cached path text, copy-free splitting, shared segment IDs, block-reserved segment IDs. Parse 7.3 → 5.5 KB, first Set 2.3 → 1.6 KB. | #18 |
 | 2026-12-14 | 8.1 | PR #17 merged: M1 Done. 8.1 claimed. | |
