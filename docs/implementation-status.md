@@ -96,7 +96,7 @@ Separate packages ([ADR-021](adr/0021-typed-models-optional.md)). They never blo
 
 | WP | Task | Depends on | Status | PR | Updated | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 8.1 | Performance pass | M1, M2 core | Not started | |  | |  |
+| 8.1 | Performance pass | M1, M2 core | In progress | #18 | 2026-12-14 | Claude (M2 core thread) | Part 1 (#18): allocation cuts, results in docs/benchmarks.md. NF-PERF-01 time is at the target within noise; its allocation count and NF-EDIT-02 are not met with the current design; next step waits on Ashleigh's choice (redesign or ADR). |
 | 8.2 ∥ | Threat model, 24-hour fuzz per harness, DSPT and DCB0129 artefacts | M1, M2 core | Not started | |  | |  |
 | 8.3 ∥ | Docs, cookbook, nHapi migration guide | M1, M2 core | Done | #14 | 2026-12-13 | Claude (M2 core thread) | Started before M1 is Done (Ashleigh, 2026-12-13). Markdown in `docs/` only, no site (Ashleigh, 2026-12-13). Recipes live in `tests/Mender.Hl7.Docs.Tests`; `MENDER_ACCEPT_GOLDEN=1` copies them into the docs. Revisit before 1.0 for API changes from 8.1 and 8.4. |
 | 8.4 | API freeze, signing, SBOM | 8.1, 8.2, 8.3 | Not started | |  | |  |
@@ -118,6 +118,8 @@ Newest first. One line per change: date, work packages, what changed, pull reque
 
 | Date | WP | Change | PR |
 | --- | --- | --- | --- |
+| 2026-12-14 | 8.1 | Performance pass part 1: overlay array, cached path text, copy-free splitting, shared segment IDs, block-reserved segment IDs. Parse 7.3 → 5.5 KB, first Set 2.3 → 1.6 KB. | #18 |
+| 2026-12-14 | 8.1 | PR #17 merged: M1 Done. 8.1 claimed. | |
 | 2026-12-14 | 1.7, M1 | Nightly run 49222098984: all five fuzz harnesses (er7 included) clean for one hour each, latency passes. 1.7 Done, so every M1 work package is Done. | #17 |
 | 2026-12-14 | 1.7, 3.1, 3.2 | Nightly run 49209700696 (started by hand; the 02:00 schedule did not fire): latency p99 0.30 ms at 5,000 msg/s on 4 cores, four fuzz harnesses clean. 3.1 and 3.2 Done. er7 seed renamed so Git tracks it; 1.7 waits for a clean er7 run. | #16 |
 | 2026-12-14 | 3.2, 8.3 | PR #14 merged (8.3 Done). MLLP server frees a connection slot before closing the socket, so a peer that reconnects at once after an idle close is not refused (fixes an intermittent failure of `Connections_over_the_limit_are_refused_until_a_slot_frees` on main). | #15 |

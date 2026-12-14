@@ -35,19 +35,55 @@ internal static class RawNav
     /// <summary>Splits into strings.</summary>
     public static List<string> Split(ReadOnlySpan<char> text, char separator)
     {
-        var list = new List<string>(4);
-        var start = 0;
-        while (true)
+        var list = new List<string>(text.Count(separator) + 1);
+        foreach (var part in Parts(text, separator))
         {
-            var rel = text[start..].IndexOf(separator);
-            if (rel < 0)
+            list.Add(part.IsEmpty ? string.Empty : new string(part));
+        }
+
+        return list;
+    }
+
+    /// <summary>Enumerates the parts of <paramref name="text"/> between separators without allocating.</summary>
+    public static PartEnumerator Parts(ReadOnlySpan<char> text, char separator) => new(text, separator);
+
+    /// <summary>Allocation-free enumerator over separated parts; always yields at least one (possibly empty) part.</summary>
+    public ref struct PartEnumerator
+    {
+        private readonly char _separator;
+        private ReadOnlySpan<char> _rest;
+        private bool _done;
+
+        public PartEnumerator(ReadOnlySpan<char> text, char separator)
+        {
+            _rest = text;
+            _separator = separator;
+            _done = false;
+            Current = default;
+        }
+
+        public ReadOnlySpan<char> Current { get; private set; }
+
+        public readonly PartEnumerator GetEnumerator() => this;
+
+        public bool MoveNext()
+        {
+            if (_done)
             {
-                list.Add(new string(text[start..]));
-                return list;
+                return false;
             }
 
-            list.Add(new string(text.Slice(start, rel)));
-            start += rel + 1;
+            var i = _rest.IndexOf(_separator);
+            if (i < 0)
+            {
+                Current = _rest;
+                _done = true;
+                return true;
+            }
+
+            Current = _rest[..i];
+            _rest = _rest[(i + 1)..];
+            return true;
         }
     }
 

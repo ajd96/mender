@@ -19,6 +19,40 @@ Measured with BenchmarkDotNet 0.15.8 `--job short` on .NET 10.0.1xx, Linux x64, 
 
 NF-EDIT-01 (untouched segments and fields stay byte-identical) is a correctness property; it is checked by the edit property tests, not a benchmark.
 
+## 2026-12-14: performance pass, part 1 (WP-8.1)
+
+Allocation-focused changes, no change to behaviour or the public API:
+
+- Edited fields live in a small sorted array (`FieldOverlay`) instead of a `SortedDictionary`.
+- `Hl7Path.ToString()` is computed once per path, not on every edit.
+- Fields are split into repetitions and components without allocating a string per part first.
+- Segment IDs and version numbers share cached strings; each parse reserves its segment IDs with one atomic operation; the segment list is sized up front; the per-segment field-count check runs only on segments long enough to exceed the limit.
+
+Allocations per operation (BenchmarkDotNet, deterministic):
+
+| Benchmark | Before | After |
+| --- | --- | --- |
+| `ParseText` (~2 KB ADT^A01) | 7.34 KB | 5.53 KB |
+| `ParseBytes` | 7.48 KB | 5.67 KB |
+| `EditBenchmarks.SetOneValue` (first write) | 2.27 KB | 1.56 KB |
+| `EditBenchmarks.TenEdits` | 17.6 KB | 12.6 KB |
+| `AckBenchmarks.CreateAck` | 15.9 KB | 12.7 KB |
+
+Time, steady state, on a message that has already been read once (so the lazy index exists), 20,000 fresh messages per run, same 4-vCPU host before and after:
+
+| Operation | Before | After |
+| --- | --- | --- |
+| `Set("PID-5.1", ...)` with a parsed path | 1.84 µs, 2.2 KB | 1.01 µs, 1.3 KB |
+| `Set("PID-5.1", ...)` after a read of the field | 1.11 µs, 2.1 KB | 0.70 µs, 1.2 KB |
+| `Set("PID-8", ...)` after a read | 0.65 µs, 1.2 KB | 0.49 µs, 0.7 KB |
+| `ParseText` (BenchmarkDotNet short job) | 2.26 µs | 2.07–2.17 µs |
+
+Where the targets stand:
+
+- **NF-PERF-01** (≤ 2 µs, ≤ 3 allocations): time is within noise of the target on this shared host. The allocation count is not met: a parse allocates the message, its shared text, three lists and one node per segment. The per-segment node gives every segment a stable handle (design section 7).
+- **NF-EDIT-02** (≤ 300 ns, 1 allocation): not met. A first write to a field turns that field into an editable tree (field, repetitions, components, sub-component lists), records an `Hl7Change`, and the first edit of a segment creates its overlay. That is about 0.5–1 µs and 10 to 20 small allocations, depending on the field's shape.
+- The `EditBenchmarks` times use `IterationSetup` and are dominated by cold caches on this host, so their times are not comparable between runs; their allocation figures are.
+
 ## NF-PERF-02 latency (paced load test)
 
 NF-PERF-02 also asks for p99 ACK latency under 5 ms at a steady 5,000 messages per second. BenchmarkDotNet reports means, not percentiles under a fixed rate, so a separate paced load test measures it: `latency` mode of the benchmarks project. It runs an `MllpServer` on loopback, sends at a fixed rate over 8 connections, and fails if p99 is 5 ms or more, the achieved rate is under 98% of the target, or any send fails.

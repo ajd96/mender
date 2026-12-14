@@ -32,7 +32,7 @@ internal sealed class SegmentNode
     public int[]? ItemStarts { get; set; }
 
     /// <summary>Edited fields, keyed by field number.</summary>
-    public SortedDictionary<int, FieldNode>? Overlay { get; private set; }
+    public FieldOverlay? Overlay { get; private set; }
 
     /// <summary>True when every field must be re-encoded on output (after the delimiters change).</summary>
     public bool ForceRewrite { get; set; }
@@ -44,10 +44,17 @@ internal sealed class SegmentNode
     public static SegmentNode CreateOriginal(string segmentId, int start, int length) =>
         new(Interlocked.Increment(ref s_nextId), segmentId, start, length);
 
+    /// <summary>Creates an original segment with an ID from a block reserved by <see cref="ReserveIds"/>.</summary>
+    public static SegmentNode CreateOriginal(long id, string segmentId, int start, int length) =>
+        new(id, segmentId, start, length);
+
+    /// <summary>Reserves <paramref name="count"/> consecutive segment IDs with one atomic operation; returns the first.</summary>
+    public static long ReserveIds(int count) => Interlocked.Add(ref s_nextId, count) - count + 1;
+
     public static SegmentNode CreateNew(string segmentId) =>
         new(Interlocked.Increment(ref s_nextId), segmentId, -1, 0);
 
-    public SortedDictionary<int, FieldNode> EnsureOverlay() => Overlay ??= new SortedDictionary<int, FieldNode>();
+    public FieldOverlay EnsureOverlay() => Overlay ??= new FieldOverlay();
 
     /// <summary>Deep copy with the same identity (clones and revert keep segment identities).</summary>
     public SegmentNode Clone()

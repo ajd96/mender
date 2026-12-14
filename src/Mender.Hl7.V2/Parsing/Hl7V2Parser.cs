@@ -301,7 +301,9 @@ public sealed class Hl7V2Parser : IHl7V2Parser
         }
 
         // Segment boundaries.
-        var nodes = new List<SegmentNode>(16);
+        var expectedSegments = Math.Min(text[pos..].Count('\r') + 1, limits.MaxSegments + 1);
+        var nodes = new List<SegmentNode>(expectedSegments);
+        var idBase = SegmentNode.ReserveIds(expectedSegments);
         var terminatesLast = false;
         var nonStandardTerminator = false;
         var i = pos;
@@ -317,13 +319,13 @@ public sealed class Hl7V2Parser : IHl7V2Parser
                     return Fail(diagnostics, Hl7V2DiagnosticCodes.TooManySegments, "The message exceeds the segment limit.");
                 }
 
-                if (segment.Count(fieldSeparator) > limits.MaxFieldsPerSegment)
+                if (segment.Length > limits.MaxFieldsPerSegment && segment.Count(fieldSeparator) > limits.MaxFieldsPerSegment)
                 {
                     return Fail(diagnostics, Hl7V2DiagnosticCodes.TooManyFields, "A segment exceeds the field limit.", SafeSegmentId(segment));
                 }
 
                 var idLength = Math.Min(3, segment.Length);
-                var id = new string(segment[..idLength]);
+                var id = ShortStringCache.Get(segment[..idLength]);
                 if (idLength < 3 || !Hl7Path.IsSegmentId(id))
                 {
                     if (strict)
@@ -343,7 +345,9 @@ public sealed class Hl7V2Parser : IHl7V2Parser
                     diagnostics.Add(Hl7Diagnostic.Warning(Hl7V2DiagnosticCodes.MissingFieldSeparator, "The segment ID is not followed by the field separator.", id));
                 }
 
-                nodes.Add(SegmentNode.CreateOriginal(id, i, end - i));
+                nodes.Add(nodes.Count < expectedSegments
+                    ? SegmentNode.CreateOriginal(idBase + nodes.Count, id, i, end - i)
+                    : SegmentNode.CreateOriginal(id, i, end - i));
             }
 
             if (end >= length)
@@ -403,7 +407,7 @@ public sealed class Hl7V2Parser : IHl7V2Parser
         }
         else
         {
-            version = new Hl7Version(new string(versionText));
+            version = new Hl7Version(ShortStringCache.Get(versionText));
             if (!version.IsSupported)
             {
                 diagnostics.Add(Hl7Diagnostic.Info(Hl7V2DiagnosticCodes.UnsupportedVersion, "MSH-12 names a version this library has no model for; the generic model is used.", "MSH-12"));

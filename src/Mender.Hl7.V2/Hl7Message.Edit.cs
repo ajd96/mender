@@ -302,7 +302,7 @@ public sealed partial class Hl7Message
                 }
             }
 
-            foreach (var node in overlay.Values)
+            foreach (var (_, node) in overlay)
             {
                 node.ConvertDelimiters(old, delimiters);
             }

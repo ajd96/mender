@@ -30,6 +30,8 @@ public sealed class Hl7Path : IEquatable<Hl7Path>
     /// <summary>Marker for "not specified".</summary>
     public const int Unspecified = 0;
 
+    private string? _text;
+
     private Hl7Path(
         IReadOnlyList<Hl7PathGroup> groups,
         string segmentId,
@@ -244,7 +246,9 @@ public sealed class Hl7Path : IEquatable<Hl7Path>
     }
 
     /// <summary>Formats the path, e.g. <c>PID[2]-3[1].4</c>.</summary>
-    public override string ToString()
+    public override string ToString() => _text ??= Format();
+
+    private string Format()
     {
         var sb = new StringBuilder();
         foreach (var g in Groups)
