@@ -93,8 +93,8 @@ internal sealed class RepetitionNode
 
     public static RepetitionNode FromRaw(ReadOnlySpan<char> raw, EncodingCharacters d, bool original)
     {
-        var comps = new List<ComponentNode>(4);
-        foreach (var c in RawNav.Split(raw, d.Component))
+        var comps = new List<ComponentNode>(raw.Count(d.Component) + 1);
+        foreach (var c in RawNav.Parts(raw, d.Component))
         {
             comps.Add(ComponentNode.FromRaw(c, d, original));
         }
@@ -179,8 +179,8 @@ internal sealed class FieldNode
 
     public static FieldNode FromRaw(ReadOnlySpan<char> raw, EncodingCharacters d, bool original)
     {
-        var reps = new List<RepetitionNode>(2);
-        foreach (var r in RawNav.Split(raw, d.Repetition))
+        var reps = new List<RepetitionNode>(raw.Count(d.Repetition) + 1);
+        foreach (var r in RawNav.Parts(raw, d.Repetition))
         {
             reps.Add(RepetitionNode.FromRaw(r, d, original));
         }
