@@ -289,6 +289,19 @@ builder.Services.AddHl7MllpClient("epr-out", o =>
 builder.Services.AddHealthChecks().AddCheck<Hl7ListenerHealthCheck>("hl7");
 ```
 
+For a listener that is reachable from outside your own network, tighten the defaults. With the defaults (`MaxFrameBytes` 16 MB, `MaxConnections` 100), up to about 1.6 GB of frames can be in flight at once. Size the limits to the feed:
+
+| Setting | Default | Suggested for an exposed listener |
+| --- | --- | --- |
+| `MaxFrameBytes` | 16 MB | 2 MB, or the largest message the feed really sends (embedded documents in OBX-5 are the usual reason to go higher) |
+| `MaxConnections` | 100 | The number of senders you expect, plus a margin; 20 is plenty for most feeds |
+| `FrameTimeout` | 30 s | 10 s |
+| `IdleTimeout` | 5 min | 1 min, unless senders keep connections open between messages |
+| `AllowedRemoteAddresses` | any | The senders' addresses |
+| `RequireClientCertificate` | off | On, with a `ClientCertificateValidator` that accepts only known senders |
+
+With 2 MB frames and 20 connections, at most about 40 MB of frames can be in flight. Lower the parser limits in `ParseOptions.Limits` to match if messages are small.
+
 Named clients are keyed services:
 
 <!-- recipe: named-client -->

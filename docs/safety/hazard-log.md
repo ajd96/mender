@@ -26,6 +26,12 @@ Copy this log into your own safety case, add your system's hazards, and score th
 - The [threat model](../security/threat-model.md).
 - The change log on every message, for audit.
 
+## Review of this template
+
+| Role | Name | Date |
+| --- | --- | --- |
+| Mender maintainer | Ashleigh (ajd96) | 2026-12-14 |
+
 ## Sign-off (deploying manufacturer)
 
 | Role | Name | Date |
