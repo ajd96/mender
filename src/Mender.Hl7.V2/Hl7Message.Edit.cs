@@ -463,6 +463,13 @@ public sealed partial class Hl7Message
             return false;
         }
 
+        if (path.Field > _parseOptions.Limits.MaxFieldsPerSegment)
+        {
+            segment = null!;
+            failure = Hl7Diagnostic.Error(Hl7V2DiagnosticCodes.PositionOutOfRange, "The position is past the configured limits.", path.ToString());
+            return false;
+        }
+
         if (!TryResolveWriteTarget(path, out segment, out failure))
         {
             return false;
@@ -484,11 +491,23 @@ public sealed partial class Hl7Message
             return Reject(Hl7Diagnostic.Error(Hl7V2DiagnosticCodes.DelimiterFieldNotSettable, "MSH-1 and MSH-2 change only through ChangeEncodingCharacters.", path.ToString()));
         }
 
+        // Check positions before anything is built: an expanding write to PID-3.9999999 or PID-3[999999]
+        // would otherwise allocate every position up to it.
+        var limits = _parseOptions.Limits;
+        if (path.Field > limits.MaxFieldsPerSegment || path.Component > limits.MaxComponents || path.SubComponent > limits.MaxComponents)
+        {
+            return Reject(Hl7Diagnostic.Error(Hl7V2DiagnosticCodes.PositionOutOfRange, "The position is past the configured limits.", path.ToString()));
+        }
+
+        if (path.EffectiveRepetition > limits.MaxRepetitionsPerField)
+        {
+            return Reject(Hl7Diagnostic.Error(Hl7V2DiagnosticCodes.TooManyRepetitions, "The field would exceed the repetition limit.", path.ToString()));
+        }
+
         // A plain write to one position of a field that is already in the overlay can't fail part-way
         // (expansion checks run before anything changes), so it edits the overlay in place instead of a copy.
         if (!structured && segment.Overlay is not null && segment.Overlay.TryGetValue(path.Field, out var existing)
-            && path.Repetition != Hl7Path.All && path.Repetition != Hl7Path.Append
-            && path.EffectiveRepetition <= _parseOptions.Limits.MaxRepetitionsPerField)
+            && path.Repetition != Hl7Path.All && path.Repetition != Hl7Path.Append)
         {
             var inPlace = ApplyToField(existing, path, raw, structured: false);
             if (!inPlace.Succeeded)

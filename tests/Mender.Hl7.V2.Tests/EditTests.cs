@@ -410,4 +410,50 @@ public class EditTests
             Hl7Assert.UntouchedSegmentsIdentical(Original, text, "PID", "PV1", "NK1", "EVN", "ZPI", "OBX");
         }
     }
+
+    [Theory]
+    [InlineData("PID-3.9999996")]
+    [InlineData("PID-3.1.101")]
+    [InlineData("PID-3.101")]
+    [InlineData("PID-1001")]
+    [InlineData("ZPI-5000000")]
+    public void Positions_past_the_limits_are_rejected_without_building_them(string path)
+    {
+        using var m = TestSupport.Adt();
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        var result = m.Set(path, "X");
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Assert.False(result.Succeeded);
+        Assert.Equal(Hl7V2DiagnosticCodes.PositionOutOfRange, result.Diagnostic!.Code);
+        Assert.False(m.IsModified);
+        Assert.Equal(Original, m.ToEr7String());
+        Assert.True(allocated < 64 * 1024, $"allocated {allocated} bytes");
+    }
+
+    [Fact]
+    public void A_repetition_past_the_limit_is_rejected_without_building_it()
+    {
+        using var m = TestSupport.Adt();
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        var result = m.Set("PID-3[999999].1", "X");
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Assert.False(result.Succeeded);
+        Assert.Equal(Hl7V2DiagnosticCodes.TooManyRepetitions, result.Diagnostic!.Code);
+        Assert.Equal(Original, m.ToEr7String());
+        Assert.True(allocated < 64 * 1024, $"allocated {allocated} bytes");
+    }
+
+    [Fact]
+    public void Positions_at_the_limits_are_allowed_and_the_limits_can_be_raised()
+    {
+        using var m = TestSupport.Adt();
+        Assert.True(m.Set("PID-3.100", "X").Succeeded);
+        Assert.True(m.Set("PID-3.1.100", "Y").Succeeded);
+        Assert.Equal("X", m.Get("PID-3.100").Text);
+
+        var options = new Hl7ParseOptions { Limits = new ParserLimits { MaxComponents = 200, MaxFieldsPerSegment = 2000 } };
+        using var wide = Hl7V2Parser.Default.Parse(Original, options).Value!;
+        Assert.True(wide.Set("PID-3.150", "Z").Succeeded);
+        Assert.True(wide.Set("ZPI-1500", "W").Succeeded);
+    }
 }

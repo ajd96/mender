@@ -50,6 +50,7 @@ A rejected edit leaves the message unchanged.
 | `HL7V2-EDIT-0010` | Error | The new encoding characters are not a valid set. | Use five distinct, non-alphanumeric characters. |
 | `HL7V2-EDIT-0011` | Error | The repetition index is out of range. | |
 | `HL7V2-EDIT-0012` | Error | The operation needs a field path, without repetition or component, such as `PID-3`. | |
+| `HL7V2-EDIT-0013` | Error | The field, component or subcomponent position is past the limits (`ParserLimits.MaxFieldsPerSegment`, `MaxComponents`). | Check the path, or raise the limit. |
 
 ## MLLP client (`Mender.Hl7.Transport.Mllp`)
 

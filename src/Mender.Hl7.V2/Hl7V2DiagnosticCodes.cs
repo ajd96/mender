@@ -37,5 +37,6 @@ public static class Hl7V2DiagnosticCodes
     public const string InvalidEncodingCharacters = "HL7V2-EDIT-0010";
     public const string RepetitionOutOfRange = "HL7V2-EDIT-0011";
     public const string InvalidTargetLevel = "HL7V2-EDIT-0012";
+    public const string PositionOutOfRange = "HL7V2-EDIT-0013";
 #pragma warning restore CS1591
 }
