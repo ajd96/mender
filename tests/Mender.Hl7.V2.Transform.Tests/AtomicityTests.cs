@@ -112,6 +112,62 @@ public class AtomicityTests
     }
 
     [Fact]
+    public void The_output_budget_stops_a_replace_that_doubles_a_value()
+    {
+        using var message = Adt();
+        var compiler = new TransformCompiler(new TransformCompilerOptions { DefaultBudget = new TransformBudget { MaxWrittenCharacters = 100_000 } });
+        var doubling = string.Join(",", Enumerable.Repeat("""{"replace":{"path":"PID-5.1","pattern":"(.+)","with":"$1$1"}}""", 40));
+        var transform = Compile(Definition("""{"set":{"path":"PID-5.1","value":"abcdefgh"}},""" + doubling), compiler);
+
+        var result = transform.Apply(message, TestContext.Current.CancellationToken);
+
+        Assert.Equal(TransformOutcome.Rejected, result.Outcome);
+        Assert.Equal(TransformDiagnosticCodes.OutputBudgetExceeded, Assert.Single(result.Diagnostics).Code);
+        Assert.False(message.IsModified);
+    }
+
+    [Fact]
+    public void A_replacement_with_many_substitutions_fails_before_it_is_built()
+    {
+        var compiler = new TransformCompiler(new TransformCompilerOptions { DefaultBudget = new TransformBudget { MaxWrittenCharacters = 100_000 } });
+        var with = string.Concat(Enumerable.Repeat("$0", 5000));
+        var transform = Compile(
+            Definition("{\"set\":{\"path\":\"PID-5.1\",\"value\":\"" + new string('a', 2000) + "\"}},{\"replace\":{\"path\":\"PID-5.1\",\"pattern\":\"a+\",\"with\":\"" + with + "\"}}"),
+            compiler);
+        using var message = Adt();
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        var result = transform.Apply(message, TestContext.Current.CancellationToken);
+        var allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        Assert.Equal(TransformDiagnosticCodes.OutputBudgetExceeded, Assert.Single(result.Diagnostics).Code);
+        // Building the result would take 20 MB (2,000 characters, 5,000 times).
+        Assert.True(allocated < 8_000_000, $"allocated {allocated} bytes");
+        Assert.False(message.IsModified);
+    }
+
+    [Fact]
+    public void The_output_budget_comes_from_the_options_and_a_definition_cannot_raise_it()
+    {
+        var compiler = new TransformCompiler(new TransformCompilerOptions { DefaultBudget = new TransformBudget { MaxWrittenCharacters = 10 } });
+        var transform = Compile(
+            Definition("""{"set":{"path":"MSH-5","value":"ABCDEF"}},{"copy":{"from":"MSH-5","to":"MSH-6"}}""", "\"budget\":{\"maxOperations\":50},"),
+            compiler);
+        using var message = Adt();
+        Assert.Equal(TransformDiagnosticCodes.OutputBudgetExceeded, Assert.Single(transform.Apply(message, TestContext.Current.CancellationToken).Diagnostics).Code);
+        Assert.False(message.IsModified);
+    }
+
+    [Fact]
+    public void Replace_keeps_regex_replace_semantics()
+    {
+        using var message = Adt();
+        var transform = Steps("""{"set":{"path":"PID-5.1","value":"a1b22c"}},{"replace":{"path":"PID-5.1","pattern":"\\d*","with":"[$0]"}}""");
+        Assert.True(transform.Apply(message, TestContext.Current.CancellationToken).Succeeded);
+        Assert.Equal(System.Text.RegularExpressions.Regex.Replace("a1b22c", @"\d*", "[$0]"), message.Get("PID-5.1").Text);
+    }
+
+    [Fact]
     public void Default_budget_comes_from_the_options()
     {
         var compiler = new TransformCompiler(new TransformCompilerOptions { DefaultBudget = new TransformBudget { MaxOperations = 1 } });

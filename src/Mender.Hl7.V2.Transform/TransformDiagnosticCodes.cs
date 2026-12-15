@@ -66,6 +66,9 @@ public static class TransformDiagnosticCodes
     /// <summary>A <c>map</c> step with <c>onMissing: reject</c> found a value that is not in its table.</summary>
     public const string ValueNotMapped = "HL7V2-XFRM-0108";
 
+    /// <summary>The run wrote more characters into the message than <see cref="TransformBudget.MaxWrittenCharacters"/> allows.</summary>
+    public const string OutputBudgetExceeded = "HL7V2-XFRM-0109";
+
     /// <summary>A value map file is not valid CSV, or a row has too few columns.</summary>
     public const string ValueMapInvalid = "HL7V2-XFRM-0201";
 

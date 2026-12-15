@@ -115,4 +115,10 @@ public sealed class TransformBudget
 
     /// <summary>Longest run per message. Default one second.</summary>
     public TimeSpan MaxDuration { get; init; } = TimeSpan.FromSeconds(1);
+
+    /// <summary>
+    /// Most characters one run may write into the message, counted over every value that set, copy, add,
+    /// map and replace steps write. Default 4 Mi. A transform definition can't change it.
+    /// </summary>
+    public int MaxWrittenCharacters { get; init; } = 4 * 1024 * 1024;
 }

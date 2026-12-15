@@ -100,6 +100,7 @@ Codes 0001 to 0013 come from compiling a definition, so they show up at startup.
 | `HL7V2-XFRM-0106` | A custom step reported a failure. |
 | `HL7V2-XFRM-0107` | The message's version or type is not in the transform's `appliesTo`; nothing was changed. |
 | `HL7V2-XFRM-0108` | A `map` step with `onMissing: reject` found a value that is not in its table. |
+| `HL7V2-XFRM-0109` | The run wrote more characters into the message than `TransformBudget.MaxWrittenCharacters` (default 4 Mi) allows, for example a `replace` that doubles a value in a loop. |
 | `HL7V2-XFRM-0201` | A value map file is not valid CSV, or a row has too few columns. |
 | `HL7V2-XFRM-0202` | A key appears on more than one row of a value map file. |
 | `HL7V2-XFRM-0203` | A value map file is larger than its configured limit. |
