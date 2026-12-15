@@ -87,6 +87,8 @@ public class CompilerTests
     [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"x"}}]}""", TransformDiagnosticCodes.MissingProperty)]
     [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"(?=x)","with":""}}]}""", TransformDiagnosticCodes.InvalidRegex)]
     [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"(x","with":""}}]}""", TransformDiagnosticCodes.InvalidRegex)]
+    [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"(.{1,999}){4}","with":""}}]}""", TransformDiagnosticCodes.InvalidRegex)]
+    [InlineData("""{"transform":"t","steps":[{"set":{"path":"MSH-5","value":"A","when":"MSH-5 matches '(.{1,99}){10}'"}}]}""", TransformDiagnosticCodes.InvalidRegex)]
     [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX-5","pattern":"x","with":"","flags":"i"}}]}""", TransformDiagnosticCodes.UnknownProperty)]
     [InlineData("""{"transform":"t","steps":[{"replace":{"path":"OBX[+]-5","pattern":"x","with":""}}]}""", TransformDiagnosticCodes.InvalidPath)]
     public void Invalid_definitions_are_rejected_with_a_stable_code(string json, string code)
@@ -95,6 +97,34 @@ public class CompilerTests
         Assert.False(result.IsSuccess);
         Assert.Contains(code, Codes(result));
     }
+
+    [Theory]
+    [InlineData("(.{1,999}){4}")]
+    [InlineData("(.{1,250}){4}")]
+    [InlineData("(.{1,99}){10}")]
+    [InlineData("(a.{1,999}){4}")]
+    [InlineData("(.*){1000}")]
+    [InlineData("(.{1,999})*")]
+    [InlineData("((.{1,10}){10}){10}")]
+    [InlineData("(?:x|(.{1,50}){7})")]
+    [InlineData("(?<n>[ab]{1,40}){8}?")]
+    public void Nested_repetition_that_multiplies_too_far_is_refused(string pattern) =>
+        Assert.True(Mender.Hl7.V2.Transform.Internal.RegexFactory.IsTooRepetitive(pattern));
+
+    [Theory]
+    [InlineData("[a-z]{1000}")]
+    [InlineData(".{1,2000}")]
+    [InlineData("(ab|cd){1000}")]
+    [InlineData("(.{1,20}){5}")]
+    [InlineData("(.*){100}")]
+    [InlineData(@"(\d{1,3}\.){3}\d{1,3}")]
+    [InlineData(@"\p{L}{500}(x)")]
+    [InlineData("[{(]{1,999}x{2}")]
+    [InlineData(@"[a-z-[aeiou]]{900}")]
+    [InlineData("(?#{9}(){9})a{999}")]
+    [InlineData("a{,5}(b{3,}){3}")]
+    public void Single_or_small_repetition_is_allowed(string pattern) =>
+        Assert.False(Mender.Hl7.V2.Transform.Internal.RegexFactory.IsTooRepetitive(pattern));
 
     [Fact]
     public void Every_error_is_reported_not_just_the_first()
