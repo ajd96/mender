@@ -36,6 +36,12 @@ public sealed class ParserLimits
 
     /// <summary>Most repetitions in one field after an edit. Default 1,000.</summary>
     public int MaxRepetitionsPerField { get; set; } = 1_000;
+
+    /// <summary>
+    /// Highest component position, and highest subcomponent position, that an edit may write. Default 100.
+    /// Edits also may not write past <see cref="MaxFieldsPerSegment"/>.
+    /// </summary>
+    public int MaxComponents { get; set; } = 100;
 }
 
 /// <summary>Options for <see cref="Hl7V2Parser"/>.</summary>

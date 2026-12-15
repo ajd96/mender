@@ -368,6 +368,8 @@ Mender.Hl7.V2.ParserLimits.MaxMessageLength.get -> int
 Mender.Hl7.V2.ParserLimits.MaxMessageLength.set -> void
 Mender.Hl7.V2.ParserLimits.MaxRepetitionsPerField.get -> int
 Mender.Hl7.V2.ParserLimits.MaxRepetitionsPerField.set -> void
+Mender.Hl7.V2.ParserLimits.MaxComponents.get -> int
+Mender.Hl7.V2.ParserLimits.MaxComponents.set -> void
 Mender.Hl7.V2.ParserLimits.MaxSegments.get -> int
 Mender.Hl7.V2.ParserLimits.MaxSegments.set -> void
 Mender.Hl7.V2.ParserLimits.ParserLimits() -> void
@@ -485,3 +487,4 @@ Mender.Hl7.V2.Hl7EditCheckpoint
 Mender.Hl7.V2.Hl7Message.CreateCheckpoint() -> Mender.Hl7.V2.Hl7EditCheckpoint!
 Mender.Hl7.V2.Hl7Message.RestoreCheckpoint(Mender.Hl7.V2.Hl7EditCheckpoint! checkpoint) -> void
 override Mender.Hl7.V2.Hl7EditCheckpoint.ToString() -> string!
+const Mender.Hl7.V2.Hl7V2DiagnosticCodes.PositionOutOfRange = "HL7V2-EDIT-0013" -> string!
