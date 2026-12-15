@@ -8,6 +8,7 @@ internal sealed class ExecutionContext
     private readonly long _started;
     private readonly ChangeLogOptions _baseLog;
     private readonly List<Hl7Diagnostic> _diagnostics = [];
+    private long _written;
 
     public ExecutionContext(Hl7Message message, TransformBudget budget, TimeProvider time, bool strict, CancellationToken cancellationToken)
     {
@@ -71,6 +72,22 @@ internal sealed class ExecutionContext
 
         return true;
     }
+
+    /// <summary>Characters this run may still write before it exceeds its output budget.</summary>
+    public long RemainingWrite => _budget.MaxWrittenCharacters - _written;
+
+    /// <summary>Counts characters about to be written. Returns false (and fails the run) past the output budget.</summary>
+    public bool ChargeWrite(int characters)
+    {
+        _written += characters;
+        return _written <= _budget.MaxWrittenCharacters || FailOutputBudget();
+    }
+
+    public bool FailOutputBudget() =>
+        Fail(Hl7Diagnostic.Error(
+            TransformDiagnosticCodes.OutputBudgetExceeded,
+            "The transform exceeded its output budget.",
+            CurrentLocation));
 
     public bool Fail(Hl7Diagnostic diagnostic)
     {
@@ -154,7 +171,7 @@ internal sealed class ValueStep(string location, string label, Predicate? when, 
                 continue;
             }
 
-            if (!context.Tick())
+            if (!context.Tick() || (operation == ValueOperation.Set && !context.ChargeWrite(value!.Length)))
             {
                 return false;
             }
@@ -200,7 +217,7 @@ internal sealed class CopyStep(string location, string label, Predicate? when, H
         var value = message.Get(source.Segment, source.Relative);
         foreach (var target in targets)
         {
-            if (!context.Tick())
+            if (!context.Tick() || !context.ChargeWrite(value.Raw.Length))
             {
                 return false;
             }
@@ -286,7 +303,7 @@ internal sealed class AddSegmentStep(
 
         foreach (var (relative, value) in fields)
         {
-            if (!context.Tick())
+            if (!context.Tick() || !context.ChargeWrite(value.Length))
             {
                 return false;
             }
@@ -543,7 +560,12 @@ internal abstract class RewriteStep(string location, string label, Predicate? wh
                         continue;
                     }
 
-                    result = replacement!.Length == 0
+                    if (!context.ChargeWrite(replacement!.Length))
+                    {
+                        return false;
+                    }
+
+                    result = replacement.Length == 0
                         ? message.Clear(target.Segment, target.Relative)
                         : message.Set(target.Segment, target.Relative, replacement);
                     break;
@@ -603,12 +625,52 @@ internal sealed class MapStep(
 internal sealed class ReplaceStep(string location, string label, Predicate? when, Hl7Path path, System.Text.RegularExpressions.Regex regex, string with)
     : RewriteStep(location, label, when, path)
 {
+    private readonly int _substitutions = with.AsSpan().Count('$');
+
+    // $_ (whole input), $` (before the match) and $' (after it) are the only substitutions longer than the match.
+    private readonly bool _usesInput = with.Contains("$_", StringComparison.Ordinal)
+        || with.Contains("$`", StringComparison.Ordinal) || with.Contains("$'", StringComparison.Ordinal);
+
     protected override bool Rewrite(ExecutionContext context, string text, out string? replacement, out MissingValueAction action)
     {
         action = MissingValueAction.Default;
         try
         {
-            replacement = regex.Replace(text, with);
+            // Built match by match so a replacement that multiplies the text fails the output budget
+            // instead of growing past what a string can hold.
+            var match = regex.Match(text);
+            if (!match.Success)
+            {
+                replacement = text;
+                return true;
+            }
+
+            // Each substitution adds at most the match (or the whole input for $_, $` and $'), so this bounds
+            // one match's expansion before Match.Result builds it.
+            var limit = context.RemainingWrite;
+            var builder = new System.Text.StringBuilder();
+            var last = 0;
+            while (match.Success)
+            {
+                var perMatch = with.Length + ((long)_substitutions * (_usesInput ? text.Length : match.Length));
+                if (builder.Length + (long)(match.Index - last) + perMatch > limit)
+                {
+                    replacement = null;
+                    return context.FailOutputBudget();
+                }
+
+                builder.Append(text, last, match.Index - last).Append(match.Result(with));
+                last = match.Index + match.Length;
+                if (builder.Length > limit)
+                {
+                    replacement = null;
+                    return context.FailOutputBudget();
+                }
+
+                match = match.NextMatch();
+            }
+
+            replacement = builder.Append(text, last, text.Length - last).ToString();
             return true;
         }
         catch (System.Text.RegularExpressions.RegexMatchTimeoutException)

@@ -255,7 +255,7 @@ public sealed class TransformCompiler
             var defaults = Options.DefaultBudget;
             var operations = PositiveInt(element, "maxOperations", "budget") ?? defaults.MaxOperations;
             var duration = PositiveInt(element, "maxDurationMs", "budget") is { } ms ? TimeSpan.FromMilliseconds(ms) : defaults.MaxDuration;
-            return new TransformBudget { MaxOperations = operations, MaxDuration = duration };
+            return new TransformBudget { MaxOperations = operations, MaxDuration = duration, MaxWrittenCharacters = defaults.MaxWrittenCharacters };
         }
 
         private StepNode[] CompileSteps(JsonElement element, string location, int depth)

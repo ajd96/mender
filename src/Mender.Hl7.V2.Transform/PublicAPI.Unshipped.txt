@@ -10,6 +10,8 @@ Mender.Hl7.V2.Transform.ITransformStep.Name.get -> string!
 Mender.Hl7.V2.Transform.TransformBudget
 Mender.Hl7.V2.Transform.TransformBudget.MaxDuration.get -> System.TimeSpan
 Mender.Hl7.V2.Transform.TransformBudget.MaxDuration.init -> void
+Mender.Hl7.V2.Transform.TransformBudget.MaxWrittenCharacters.get -> int
+Mender.Hl7.V2.Transform.TransformBudget.MaxWrittenCharacters.init -> void
 Mender.Hl7.V2.Transform.TransformBudget.MaxOperations.get -> int
 Mender.Hl7.V2.Transform.TransformBudget.MaxOperations.init -> void
 Mender.Hl7.V2.Transform.TransformBudget.TransformBudget() -> void
@@ -108,6 +110,7 @@ const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueMapInvalid = "HL7V2-
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueMapTooLarge = "HL7V2-XFRM-0203" -> string!
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueMapUnreadable = "HL7V2-XFRM-0204" -> string!
 const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.ValueNotMapped = "HL7V2-XFRM-0108" -> string!
+const Mender.Hl7.V2.Transform.TransformDiagnosticCodes.OutputBudgetExceeded = "HL7V2-XFRM-0109" -> string!
 override Mender.Hl7.V2.Transform.CsvValueMap.ToString() -> string!
 override Mender.Hl7.V2.Transform.InMemoryValueMap.ToString() -> string!
 static Mender.Hl7.V2.Transform.CsvValueMap.Load(string! name, string! path, Mender.Hl7.V2.Transform.CsvValueMapOptions? options = null) -> Mender.Hl7.Result<Mender.Hl7.V2.Transform.CsvValueMap!>

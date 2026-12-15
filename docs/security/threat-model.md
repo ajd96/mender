@@ -85,7 +85,7 @@ flowchart LR
 | Many connections each sending a large frame. | Per-connection frame limit. **Residual:** the worst case is `MaxConnections × MaxFrameBytes` (100 × 16 MB with defaults). | Lower `MaxConnections` or `MaxFrameBytes` for exposed listeners (see the [cookbook](../cookbook.md#host-listeners-and-clients)). |
 | Pathological input that makes parsing slow or crashes it. | Linear parser, no recursion on input; fuzzed nightly and in a 25-hour soak per harness (er7, escape, mllp, path, transform). | — |
 | Regular expressions with catastrophic backtracking. | Transforms use `RegexOptions.NonBacktracking` with a timeout. | — |
-| A transform that runs forever. | Per-message operation and time budgets (`HL7V2-XFRM-0103`, `0104`). | — |
+| A transform that runs forever or grows the message without bound. | Per-message operation, time and output budgets (`HL7V2-XFRM-0103`, `0104`, `0109`); edits past the field, component and repetition limits are refused (`HL7V2-EDIT-0009`, `0013`). | — |
 | Inbox flooded with files. | `MaxFileBytes`, `MaxFilesPerScan`, polling interval. | Disk quotas on the share. |
 | Retry storms against a failing receiver. | Back-off, circuit breaker, no retry after send unless `RetryAfterSend`. | — |
 
