@@ -458,6 +458,11 @@ public sealed class TransformCompiler
                     Error(TransformDiagnosticCodes.InvalidRegex, "The pattern is not a valid non-backtracking regular expression.", at + ".pattern");
                     regex = null;
                 }
+                else if (RegexFactory.IsTooRepetitive(pattern))
+                {
+                    Error(TransformDiagnosticCodes.InvalidRegex, "The pattern repeats too much to run safely.", at + ".pattern");
+                    regex = null;
+                }
                 else if (with is not null && !IsValidReplacement(regex, with))
                 {
                     Error(TransformDiagnosticCodes.InvalidRegex, "The replacement text is not valid for this pattern.", at + ".with");

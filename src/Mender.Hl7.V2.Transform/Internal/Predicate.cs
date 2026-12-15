@@ -366,6 +366,13 @@ internal sealed class PredicateParser
                         "The pattern after 'matches' is not a valid non-backtracking regular expression.");
                 }
 
+                if (RegexFactory.IsTooRepetitive(pattern))
+                {
+                    throw new PredicateSyntaxException(
+                        TransformDiagnosticCodes.InvalidRegex,
+                        "The pattern after 'matches' repeats too much to run safely.");
+                }
+
                 return new ComparisonPredicate(path, ComparisonKind.Matches, [pattern], regex);
             case TokenKind.Word when token.Text == "in":
                 Expect(TokenKind.OpenBracket, "Expected '[' after 'in'.");
@@ -442,6 +449,202 @@ internal sealed class PredicateParser
 
 internal static class RegexFactory
 {
+    /// <summary>
+    /// The largest product of nested repetition counts allowed, such as 30 for <c>(.{1,10}){3}</c>. The
+    /// non-backtracking engine's matching cost grows with this product, and the regex timeout does not
+    /// bound it: <c>(.{1,999}){4}</c> takes seconds on a 300-character value.
+    /// </summary>
+    internal const long MaxNestedRepetition = 300;
+
+    /// <summary>
+    /// True when the pattern nests repetitions whose counts multiply past <see cref="MaxNestedRepetition"/>.
+    /// A single, un-nested repetition such as <c>[a-z]{1000}</c> is allowed. Call it only on a pattern that
+    /// <see cref="TryCreate"/> accepted.
+    /// </summary>
+    public static bool IsTooRepetitive(string pattern)
+    {
+        // Each open group keeps the largest repetition product seen inside it (0 when it holds no
+        // quantifier) and the product of its last atom, which a following quantifier applies to.
+        var maxes = new Stack<long>();
+        long max = 0;
+        long last = -1;
+        var i = 0;
+        while (i < pattern.Length)
+        {
+            var c = pattern[i];
+            switch (c)
+            {
+                case '\\':
+                    i = SkipEscape(pattern, i);
+                    last = 0;
+                    continue;
+                case '[':
+                    i = SkipClass(pattern, i);
+                    last = 0;
+                    continue;
+                case '(':
+                    if (i + 2 < pattern.Length && pattern[i + 1] == '?' && pattern[i + 2] == '#')
+                    {
+                        var close = pattern.IndexOf(')', i);
+                        i = close < 0 ? pattern.Length : close + 1;
+                        continue;
+                    }
+
+                    maxes.Push(max);
+                    max = 0;
+                    last = -1;
+                    i++;
+                    continue;
+                case ')':
+                    var inner = max;
+                    max = Math.Max(maxes.Count > 0 ? maxes.Pop() : 0, inner);
+                    last = inner;
+                    i++;
+                    continue;
+                case '|':
+                    last = -1;
+                    i++;
+                    continue;
+            }
+
+            if (last >= 0 && TryReadQuantifier(pattern, i, out var weight, out var next))
+            {
+                var product = last == 0 ? weight : Math.Min(last * weight, long.MaxValue / 2);
+                if (last > 0 && product > MaxNestedRepetition)
+                {
+                    return true;
+                }
+
+                // A quantified atom cannot be quantified again (a{2}{3} is invalid), so it ends here.
+                max = Math.Max(max, product);
+                last = -1;
+                i = next;
+                continue;
+            }
+
+            last = 0;
+            i++;
+        }
+
+        return false;
+    }
+
+    private static bool TryReadQuantifier(string pattern, int i, out long weight, out int next)
+    {
+        weight = 1;
+        next = i + 1;
+        switch (pattern[i])
+        {
+            case '*':
+            case '+':
+            case '?':
+                break;
+            case '{':
+                var j = i + 1;
+                long low = ReadNumber(pattern, ref j, out var hasLow);
+                if (!hasLow)
+                {
+                    return false;
+                }
+
+                long high = low;
+                if (j < pattern.Length && pattern[j] == ',')
+                {
+                    j++;
+                    high = ReadNumber(pattern, ref j, out var hasHigh);
+                    if (!hasHigh)
+                    {
+                        high = Math.Max(low, 1);
+                    }
+                }
+
+                if (j >= pattern.Length || pattern[j] != '}')
+                {
+                    return false;
+                }
+
+                weight = Math.Max(high, 1);
+                next = j + 1;
+                break;
+            default:
+                return false;
+        }
+
+        if (next < pattern.Length && pattern[next] == '?')
+        {
+            next++;
+        }
+
+        return true;
+    }
+
+    private static long ReadNumber(string pattern, ref int j, out bool found)
+    {
+        long value = 0;
+        found = false;
+        while (j < pattern.Length && char.IsAsciiDigit(pattern[j]))
+        {
+            value = Math.Min(value * 10 + (pattern[j] - '0'), int.MaxValue);
+            found = true;
+            j++;
+        }
+
+        return value;
+    }
+
+    private static int SkipEscape(string pattern, int i)
+    {
+        var j = i + 2;
+        if (i + 1 < pattern.Length && pattern[i + 1] is 'p' or 'P' or 'k' && j < pattern.Length && pattern[j] is '{' or '<' or '\'')
+        {
+            var closer = pattern[j] switch { '{' => '}', '<' => '>', _ => '\'' };
+            var close = pattern.IndexOf(closer, j);
+            return close < 0 ? pattern.Length : close + 1;
+        }
+
+        return Math.Min(j, pattern.Length);
+    }
+
+    private static int SkipClass(string pattern, int i)
+    {
+        var j = i + 1;
+        if (j < pattern.Length && pattern[j] == '^')
+        {
+            j++;
+        }
+
+        if (j < pattern.Length && pattern[j] == ']')
+        {
+            j++;
+        }
+
+        var depth = 1;
+        while (j < pattern.Length)
+        {
+            var c = pattern[j];
+            if (c == '\\')
+            {
+                j = SkipEscape(pattern, j);
+                continue;
+            }
+
+            if (c == '-' && j + 1 < pattern.Length && pattern[j + 1] == '[')
+            {
+                depth++;
+                j += 2;
+                continue;
+            }
+
+            j++;
+            if (c == ']' && --depth == 0)
+            {
+                break;
+            }
+        }
+
+        return j;
+    }
+
     public static bool TryCreate(string pattern, TimeSpan timeout, out Regex regex)
     {
         try

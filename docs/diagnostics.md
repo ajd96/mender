@@ -87,7 +87,7 @@ Codes 0001 to 0013 come from compiling a definition, so they show up at startup.
 | `HL7V2-XFRM-0007` | A step has an unknown kind. |
 | `HL7V2-XFRM-0008` | A path or segment reference does not parse, or is not allowed where it is used. |
 | `HL7V2-XFRM-0009` | A `when` condition does not parse. |
-| `HL7V2-XFRM-0010` | A regular expression is invalid, or uses a construct that non-backtracking mode does not support (lookarounds, backreferences). |
+| `HL7V2-XFRM-0010` | A regular expression is invalid, or uses a construct that non-backtracking mode does not support (lookarounds, backreferences), or nests repetitions whose counts multiply past 300, such as `(.{1,999}){4}`. |
 | `HL7V2-XFRM-0011` | A `custom` step names a step that is not registered. |
 | `HL7V2-XFRM-0012` | A `map` step names a value map that is not registered. |
 | `HL7V2-XFRM-0013` | `forEach` steps are nested more deeply than `TransformCompilerOptions.MaxNesting`. |
